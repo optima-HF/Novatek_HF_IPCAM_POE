@@ -1,3 +1,3 @@
-# RTS3917N_4G
+# Novatek NT98533 SOC
 
-## Base firmware for RTS3917N 4G IPCamera
+## Base firmware for POE IPCamera based on above SOC.
