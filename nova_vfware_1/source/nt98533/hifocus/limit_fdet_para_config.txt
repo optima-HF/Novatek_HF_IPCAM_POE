@@ -1,0 +1,16 @@
+#################### LIMIT_FDET CONFIG ####################
+############################################################
+
+## limit_fdet
+### 1.debug
+[debug_print] = 0
+### 2.
+[detection_threshold] = 0.90
+### 3.
+[cls_0_threshold] = 0.7
+[cls_1_threshold] = 0.7
+[cls_2_threshold] = 0.7
+[cls_3_threshold] = 0.7
+[cls_4_threshold] = 0.7
+[cls_5_threshold] = 0.7
+[cls_6_threshold] = 0.7

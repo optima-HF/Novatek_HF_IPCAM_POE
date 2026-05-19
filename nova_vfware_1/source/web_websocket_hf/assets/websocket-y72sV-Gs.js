@@ -1,0 +1,1 @@
+const s=()=>window.location.hostname,o=()=>window.location.protocol==="https:"?"wss":"ws",t=o()=="wss"?`wss://${s()}:8900`:`ws://${s()}:8899`,w=o()=="wss"?`wss://${s()}:8900`:`ws://${s()}:8899`,n=o()=="wss"?`wss://${s()}:8080`:`ws://${s()}:8080`;export{t as W,w as a,n as b};

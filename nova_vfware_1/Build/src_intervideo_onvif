@@ -1,0 +1,61 @@
+SRCS_onvif = \
+	$(SRCROOT)/Intervideo/onvif/bm/base64.c \
+	$(SRCROOT)/Intervideo/onvif/bm/hxml.c \
+	$(SRCROOT)/Intervideo/onvif/bm/hqueue.c \
+	$(SRCROOT)/Intervideo/onvif/bm/linked_list.c \
+	$(SRCROOT)/Intervideo/onvif/bm/ppstack.c \
+	$(SRCROOT)/Intervideo/onvif/bm/rfc_md5.c \
+	$(SRCROOT)/Intervideo/onvif/bm/sha1.c \
+	$(SRCROOT)/Intervideo/onvif/bm/sys_buf.c \
+	$(SRCROOT)/Intervideo/onvif/bm/sys_log.c \
+	$(SRCROOT)/Intervideo/onvif/bm/sys_os.c \
+	$(SRCROOT)/Intervideo/onvif/bm/util.c \
+	$(SRCROOT)/Intervideo/onvif/bm/word_analyse.c \
+	$(SRCROOT)/Intervideo/onvif/bm/xml_node.c \
+	\
+	$(SRCROOT)/Intervideo/onvif/http/http_auth.c \
+	$(SRCROOT)/Intervideo/onvif/http/http_cln.c \
+	$(SRCROOT)/Intervideo/onvif/http/httpd.c \
+	$(SRCROOT)/Intervideo/onvif/http/http_parse.c \
+	$(SRCROOT)/Intervideo/onvif/http/http_srv.c \
+	\
+	$(SRCROOT)/Intervideo/onvif/onvif/onvif_accessrules.c \
+	$(SRCROOT)/Intervideo/onvif/onvif/onvif_analytics.c \
+	$(SRCROOT)/Intervideo/onvif/onvif/onvif_analytics_api.c \
+	$(SRCROOT)/Intervideo/onvif/onvif/onvif_api.c \
+	$(SRCROOT)/Intervideo/onvif/onvif/onvif.c \
+	$(SRCROOT)/Intervideo/onvif/onvif/onvif_cfg.c \
+	$(SRCROOT)/Intervideo/onvif/onvif/onvif_cm.c \
+	$(SRCROOT)/Intervideo/onvif/onvif/onvif_credential.c \
+	$(SRCROOT)/Intervideo/onvif/onvif/onvif_device.c \
+	$(SRCROOT)/Intervideo/onvif/onvif/onvif_deviceio.c \
+	$(SRCROOT)/Intervideo/onvif/onvif/onvif_doorcontrol.c \
+	$(SRCROOT)/Intervideo/onvif/onvif/onvif_event.c \
+	$(SRCROOT)/Intervideo/onvif/onvif/onvif_image.c \
+	$(SRCROOT)/Intervideo/onvif/onvif/onvif_media2.c \
+	$(SRCROOT)/Intervideo/onvif/onvif/onvif_media.c \
+	$(SRCROOT)/Intervideo/onvif/onvif/onvif_pkt.c \
+	$(SRCROOT)/Intervideo/onvif/onvif/onvif_probe.c \
+	$(SRCROOT)/Intervideo/onvif/onvif/onvif_ptz.c \
+	$(SRCROOT)/Intervideo/onvif/onvif/onvif_receiver.c \
+	$(SRCROOT)/Intervideo/onvif/onvif/onvif_recording.c \
+	$(SRCROOT)/Intervideo/onvif/onvif/onvif_schedule.c \
+	$(SRCROOT)/Intervideo/onvif/onvif/onvif_thermal.c \
+	$(SRCROOT)/Intervideo/onvif/onvif/onvif_timer.c \
+	$(SRCROOT)/Intervideo/onvif/onvif/onvif_utils.c \
+	$(SRCROOT)/Intervideo/onvif/onvif/JSON_checker.c \
+	$(SRCROOT)/Intervideo/onvif/onvif/soap.c \
+	$(SRCROOT)/Intervideo/onvif/onvif/soap_parser.c \
+	$(SRCROOT)/Intervideo/onvif/OnvifCamVideo.cpp \
+	$(SRCROOT)/Intervideo/onvif/Onvif_Server_Function.cpp \
+	$(SRCROOT)/Intervideo/onvif/Onvif_Server_SDK.cpp \
+	$(SRCROOT)/Intervideo/onvif/Onvif_Server_Api.cpp
+	
+	
+	
+	
+      
+
+
+
+

@@ -1,0 +1,12 @@
+#!/bin/sh
+
+#ai
+#insmod /lib/modules/$KERVER/hdal/kdrv_ai/kdrv_ai.ko
+#insmod /lib/modules/$KERVER/hdal/kflow_ai/kflow_ai.ko
+
+#if [[ ! -d /sys/firmware/devicetree/base/hd_devnum ]]; then
+#mknod /dev/nvt_ai_module0 c `cat /sys/class/kdrv_ai/nvt_ai_module0/dev | sed "s/:/\ /g"`
+#mknod /dev/kflow_ai_net c `cat /sys/class/kflow_ai_net/kflow_ai_net/dev | sed "s/:/\ /g"`
+#mknod /dev/kflow_ai_net1 c `cat /sys/class/kflow_ai_net/kflow_ai_net1/dev | sed "s/:/\ /g"`
+#mknod /dev/kflow_ai_net129 c `cat /sys/class/kflow_ai_net/kflow_ai_net129/dev | sed "s/:/\ /g"`
+#fi

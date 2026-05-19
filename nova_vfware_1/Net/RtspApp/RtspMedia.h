@@ -1,0 +1,348 @@
+/*!*******************************************************************
+**                  Rtsp Module for General Network
+*********************************************************************
+**
+**        (c)Copyright 2010,Visiondigi Technology Stock Co.Ltd.
+**                          All Rights Reserved
+**
+**File Name:              RtspMedia.h
+**Version:                  Version 0.01
+**Author:                  
+**Created:                2010-5-6   16:40
+**Modified:               
+**Modify Reason: 
+**Description:            ;CRtspRtp
+**                        CVapVedio
+*********************************************************************/
+
+#ifndef __RTSP_MEDIA_VEDIO_H__
+#define __RTSP_MEDIA_VEDIO_H__
+
+#include <deque>
+#include "Devices/DevHDiskReader.h"
+#include "System/Object.h"
+#include "MultiTask/Mutex.h"
+#include "MultiTask/Thread.h"
+#include "Configs/ConfigEncode.h"
+#include "ez_libs/ez_socket/ez_socket.h"
+#include "System/ABuffer.h"
+#include "TaskTimer.h"
+#include "FrameGeneral.h"
+#include "nal_decode.h"
+#include "Functions/jpeg.h"
+#include "System/Packet.h"
+
+class CRtspSession;
+
+#define EXTRA_STREAM_NUM CHL_FUNCTION_NUM  //
+
+
+typedef enum
+{
+    HanderRtsp   = 0,
+	HanderVRtp,
+    HanderVRtcp,
+    HanderARtp,
+    HanderARtcp,
+    HanderABackRtp,
+    HanderABackRtcp,
+    HanderRtspNr,
+}eRtspHandler;
+
+typedef enum
+{
+    RtspVedio   = 0,
+    RtspAudio   = 1,
+    RtspAudioBack   = 2,
+    RtspMediaNr = 3,
+}eRtspMedia;
+
+typedef enum
+{
+    RTP_OVER_TCP = 0,
+    RTP_OVER_UDP = 1,
+    RTP_OVER_MULTI_CAST = 2,
+    RTP_OVER_NR  = 3,
+}eRtpModle;
+
+typedef enum
+{   
+    MEDIA_VEDIO = 0,
+    MEDIA_PLAY = 1,
+    MEDIA_DOWNLOAD =2,
+}eMediaType;
+
+typedef struct _RTPHDR_
+{
+    // little endian
+    unsigned char csrccount:4;
+    unsigned char extension:1;
+    unsigned char padding:1;
+    unsigned char version:2;
+    
+    unsigned char payloadtype:7;
+    unsigned char marker:1;
+    
+    unsigned short seqnum;
+
+    unsigned int timestamp;
+    unsigned int ssrc;
+
+}RTPHDR;
+#define RTPHDR_SIZE (sizeof(RTPHDR))
+
+#define GET_MEDIA_TYPE(x)           (*((uchar *)(x->GetBuffer())))
+#define SET_MEDIA_TYPE(x,y)         (*((uchar *)(x->GetBuffer())) = y)
+#define GET_MEDIA_BUF(x)            (x->GetBuffer() + MEDIA_TYPE_OFF)  
+#define GET_MEDIA_BUF_LEN(x)        (x->GetLength() - MEDIA_TYPE_OFF)
+#define MEDIA_TYPE_OFF 4
+#define BEGIN_VRTP(x)  (x-1)
+#define END_VRTP(x)    (x+1)
+
+
+typedef enum 
+{
+    SPEED_SLOW_T16    = 0,
+    SPEED_SLOW_T8     = 1,
+    SPEED_SLOW_T4     = 2,
+    SPEED_SLOW_T2     = 3,
+    SPEED_NORMAL      = 4,
+    SPEED_QUICK_T2    = 5,
+    SPEED_QUICK_T4    = 6,
+    SPEED_QUICK_T8    = 7,
+    SPEED_QUICK_T16   = 8,
+    SPEED_NR          = 9,
+}ePlaySpeed;
+
+const double g_PlaySpeed[SPEED_NR] =
+{
+    0.0625,
+    0.125,
+    0.25,
+    0.5,// 1/2
+    1,
+    2,
+    4,
+    8,
+    16,
+};
+
+class CRtspMedia : public CObject
+{
+public:
+    #define MAX_BUFFER_LEN (1024 * 1024)     //1M
+    #define MAX_PACK_LEN (600)     //
+    typedef std::deque<CPacket *> RtpQueue;
+    
+public:
+    CRtspMedia(CRtspSession *rtspsession);
+    virtual ~CRtspMedia();
+    
+    virtual bool StartMedia() = 0;
+    virtual bool StopMedia() = 0;
+    
+    virtual void OnCapture(int iChannel, uint iCodeType, CPacket *pPacket);
+    virtual VD_BOOL DoMediaTask(int media);
+    virtual int GetChannel();
+    virtual int SetChannel(int Channel);
+    virtual int GetVideoFormat();
+    virtual int GetStreamType();
+    virtual int SetStreamType(int dwStreamType);
+    virtual VD_BOOL IsAudioOn();
+    virtual void SetSSRC(unsigned long ssrc, int mediaType = RtspVedio);//eRtspMedia
+    virtual int GetResolution() = 0;
+    virtual VD_BOOL SetInterleaved(eRtspHandler type,int value);
+    virtual VD_BOOL SetRtspModel(eRtpModle mode);
+    virtual eRtpModle GetRtspModel();
+
+    virtual VD_BOOL SetMediaType(eMediaType mediaType);
+    virtual eMediaType GetMediaType();
+    virtual VD_BOOL SetVedioTime(char *strTime);
+    virtual void SetQueueReleaseFlag(VD_BOOL flag);
+    
+    virtual void OnConfig(const char *cmd, char *para);
+	
+    ushort SendFrame( uint ts, uint ssrc,
+                   uchar *jpeg_data, int len, uchar type,
+                   uchar typespec, int width, int height, int dri,
+                   uchar q, uchar *lqt, uchar *cqt);
+    virtual void ClearQueue(int media);  
+protected:
+    virtual void PrcocessVideo(int iCh, CPacket *pPacket,uint iCodeType);
+    virtual void PrcocessH265Video(int iCh, CPacket *pPacket,uint iCodeType);
+	//
+    virtual void PrcocessJpegVideo(int iCh, CPacket *pPacket,uint iCodeType);
+
+    virtual void PrcocessMultiVideo(int iCh, CPacket *pPacket,uint iCodeType);
+    virtual void PrcocessDigiChVideo(int iCh, CPacket *pPacket,uint iCodeType);
+    virtual int PrcocessSliceInfo();
+    virtual int PrcocessH265SliceInfo();
+       
+    volatile int m_iFPS;
+    int m_Resolution ;
+    SYSTEM_TIME m_StartTime;
+    SYSTEM_TIME m_EndTime;
+
+    volatile bool m_bMonitor;    //
+    bool m_bFistIFrame;
+    uchar m_stFrameType; //
+    char m_jpgrtpbuffer[JPEG_MAX_PAYLOAD_LEN];
+    //rtsprtsp
+    CRtspSession *m_RtspSession;  
+    
+protected:
+    virtual void PacketFU_A(char* pBuffer, int iLen, bool bFlags , unsigned char nal_header ,int Nums);
+    virtual int sendFU_A(int iCh,char* fui,char* fuh,char* data, int len, bool bMarker);
+    virtual void PacketH265FU(char* pBuffer, int iLen, bool bFlags , unsigned char nal_header ,int Nums);
+    virtual int sendH265FU(int iCh,H265FU_Indicator *fui,char* fuh,char* data, int len, bool bMarker);
+    virtual void SetTimestamp(int mediaType, int timeOff);
+    virtual VD_BOOL SendPacket(CPacket *ptk, int mediaType);
+    //virtual void ClearQueue(int media);
+    virtual unsigned short getSequenceNum(int mediaType = RtspVedio);
+    virtual int sendAudio(int iCh, char* data, int len, bool bMarker);
+
+    virtual int parse_DQT( struct rtp_jpeg *out, char *d, int len );
+    virtual int parse_SOF( struct rtp_jpeg *out, char *d, int len );
+    virtual int parse_DHT( struct rtp_jpeg *out, char *d, int len );
+    virtual int jpeg_process_frame( struct frame *f, void *d );
+    
+    virtual void rtp_jpeg_init(void * _p);
+    virtual void jpeg_packet_rtp(char *_pInputBuffer, int _iLength);
+    
+    bool m_flag;
+    int m_iSplitNo;
+    bool m_bSplit1toNext;
+
+    unsigned long m_ulRtpTimestamp[RtspMediaNr];
+    unsigned long m_ulSSRC[RtspMediaNr];
+    unsigned short m_usSeq[RtspMediaNr];
+    
+    int m_iChannel;
+    int m_videoformat;
+    int m_iStreamType;
+    VD_BOOL m_bAudioOn;
+
+    //rtp over rtsp(TCP) 1,UDP 2
+    eRtpModle m_rtpModel;
+    
+    //RTSP over tcpID
+    int m_Interleaved[HanderRtspNr];
+    int m_Magic;
+    
+    //Rtp
+    CABuffer  m_cabRtpPacket;
+
+	CABuffer	m_ptkBufAudio;//,320,160
+
+	unsigned char m_frame_bufOut[1024];
+	
+    RtpQueue m_RtpQueue[HanderRtspNr];
+    CMutex m_szMutex[HanderRtspNr];
+	CMutex m_MediaMutex;//,
+    
+    //
+    unsigned long   m_iDataLen[HanderRtspNr]; 
+    
+    //rtspSessionx(ms).
+    //rtspSesionSetMaxPeriodTime.
+    CTaskTimer m_TaskTimer;
+
+    VD_BOOL m_QueueReleaseFlag;//,VD_FALSE;
+    eMediaType m_MediaType;
+
+    int m_iFrameHeadLen;
+	int m_nal_rtp_packet_size;//,
+	bool m_sendFailedFlag;//,,IPC
+};
+
+class CRtspMediaVideo : public CRtspMedia
+{
+public:
+    CRtspMediaVideo(CRtspSession *rtspsession) ;
+    virtual ~CRtspMediaVideo();
+    
+    virtual bool StartMedia();
+    virtual bool StopMedia();
+    virtual int GetResolution();
+private:
+    CConfigEncode* m_pCfgEncode;
+    virtual void OnEncodeChange(CConfigEncode *pConfigEncode, int &ret);
+};
+
+/*  */
+class CRtspMediaVideoMulti : public CRtspMediaVideo
+{
+public:
+    CRtspMediaVideoMulti(CRtspSession *rtspsession);
+    virtual ~CRtspMediaVideoMulti();
+    
+    VD_BOOL GetLocalPort(VD_UINT16 &usLocalPort);
+    VD_VOID SetLocalPort(VD_UINT16 usLocalPort);
+    VD_BOOL CreateUdp();
+    
+protected:
+    void PrcocessMultiVideo(int iCh, CPacket *pPacket,uint iCodeType);
+
+private:
+    VD_INT32 m_iSocket;
+    VD_INT8  m_acPeerIp[16];
+    
+    VD_UINT16 m_usRemotePort;
+    VD_UINT16 m_usLocalPort;
+};
+
+class CRtspMediaVideoMultiManager:public CObject
+{
+public:
+    PATTERN_SINGLETON_DECLARE(CRtspMediaVideoMultiManager);
+
+    CRtspMediaVideoMultiManager();
+    virtual ~CRtspMediaVideoMultiManager();
+
+    /* : ich  iFlag 0  1  */
+    CRtspMediaVideoMulti *GetRtspMedia(CRtspSession *rtspsession,VD_INT32 iCh,VD_INT32 iFlag);
+    VD_BOOL  ReleaseRtspMedia(CRtspMediaVideoMulti * pRtspMediaVideo);
+
+private:
+    CMutex m_Mutex;
+    CRtspMediaVideoMulti *m_apRtspMedia[N_SYS_CH*2];
+    VD_INT32 m_iRefNum[N_SYS_CH*2];
+
+};
+
+#define g_RtspMediaVideoMultiManager (*CRtspMediaVideoMultiManager::instance())
+   
+class CRtspMediaRecord : public CRtspMedia
+{
+public:
+    CRtspMediaRecord(CRtspSession *rtspsession);
+    virtual ~CRtspMediaRecord();
+    
+    bool StartMedia();
+    bool StopMedia();
+    int GetResolution();    
+    void TestVideoFile();
+    VD_BOOL SetSpeed(ePlaySpeed speed);
+    
+private:
+    void OnRecord(int iCMD, CPacket *pPacket, int iCh);
+    void OnRecordYY(int iCMD, CPacket *pPacket, int iCh);
+    void OnReSolution(int iCMD, CPacket *pPacket, int iCh);
+    void OnConfig(const char *cmd, char *para);
+    
+    CFrameGeneral *m_FrameParse;
+    CDevHDiskReader *m_DiskReader;
+    uint GetTimeStamp(uchar *datebuf);
+    
+    uint m_RecTimeOff;        //
+    uint m_BeginTime;
+    int m_Speed; // > 1< 0,= 0 = 1
+    int m_SleepTime;
+#ifdef RTSP_RECORD_TEST
+    uint m_RecTimeStamp;
+    uint m_CurrentTime;
+#endif
+};
+
+#endif
+

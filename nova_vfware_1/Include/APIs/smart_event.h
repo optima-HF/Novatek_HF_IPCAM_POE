@@ -1,0 +1,115 @@
+#ifndef SMART_EVENT_H
+#define SMART_EVENT_H
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#include <stdio.h>
+
+#define SMARTEV_CRL_MAX_NUMS  1     /* smartev_state_t 32 */
+#define SMARTEV_REG_MAX_NUMS  1     /* smartev_state_t 32 */
+#define SMARTEV_RES_MAX_NUMS  32    /* 32 */
+#define SMARTEV_MOTION_MAX_NUMS 1   /* smartev_state_t 32 */
+
+/*  */
+#define SMARTEV_COLOR_RED     "\033[1;31m"
+#define SMARTEV_COLOR_GREEN   "\033[1;32m"
+#define SMARTEV_COLOR_YELLOW  "\033[1;33m"
+#define SMARTEV_COLOR_RESET   "\033[0m"
+#define SMARTEV_ERROR(fmt, ...)\
+    do {\
+        printf(SMARTEV_COLOR_RED "[smartev] <%s:%d> " fmt SMARTEV_COLOR_RESET, __FILE__, __LINE__, ##__VA_ARGS__);\
+    } while(0)
+#define SMARTEV_WARN(fmt, ...)\
+    do {\
+        printf(SMARTEV_COLOR_YELLOW "[smartev] <%s:%d> " fmt SMARTEV_COLOR_RESET, __FILE__, __LINE__, ##__VA_ARGS__);\
+    } while(0)
+#define SMARTEV_INFO(fmt, ...)\
+    do {\
+        printf(SMARTEV_COLOR_GREEN "[smartev] " fmt SMARTEV_COLOR_RESET, ##__VA_ARGS__);\
+    } while(0)
+
+/*  */
+typedef unsigned int  smartev_coord_t;      /*  */
+typedef unsigned char smartev_sens_t;       /*  */
+typedef unsigned char smartev_bool_t;       /*  */
+typedef signed long smartev_category_t;     /*  */
+typedef float smartev_score_t;              /*  */
+typedef unsigned long long smartev_tick_t;  /*  */
+typedef unsigned short smartev_tcd_t;       /*  */
+
+typedef enum {
+	SMARTEV_TYPE_PVDCNN = (1 << 0),
+	SMARTEV_TYPE_MOTION = (1 << 1)
+} smartev_type_t;
+
+/* web 0-8192 */
+typedef struct {
+    smartev_coord_t x;
+    smartev_coord_t y;
+} smartev_pt_t;
+
+/*  */
+typedef struct {
+    smartev_category_t category;    /*  */
+	smartev_score_t 	score;      /*  */
+	int x1; /* x */
+	int y1; /* y */
+	int x2; /* x */
+	int y2; /* y */
+} smartev_result_t;
+
+/*  */
+typedef struct {
+    smartev_tick_t timestamp;   /*  */
+    unsigned int state;         /*  */
+} smartev_state_t;
+
+/*  */
+/**
+ * 
+ * 
+ * outin
+ * outin
+*/
+typedef enum {
+    SMARTEV_CRL_DIR_ALL         = 0x0,  /* (sdksdk) */
+    SMARTEV_CRL_DIR_IN_TO_OUT   = 0x1,  /*  */
+    SMARTEV_CRL_DIR_OUT_TO_IN   = 0x2   /*  */
+} smartev_dir_t;
+
+/*  */
+typedef struct {
+    smartev_bool_t enable;          /* 01 */
+    smartev_sens_t sensitivity;     /* (1-100)bsp */
+    smartev_dir_t dir;              /*  */
+    smartev_pt_t pt[2];             /* ( 0-8192)bsp */
+} smartev_crl_rule_t;
+
+/*  */
+typedef struct {
+    smartev_bool_t enable;          /* 01 */
+    smartev_sens_t sensitivity;     /* (1-100)bsp */
+    smartev_dir_t dir;              /*  */
+    smartev_tcd_t time_cooldown;    /*  */
+    smartev_pt_t pt[4];         /* ( 0-8192)bsp */
+} smartev_reg_rule_t;
+
+/******* Fuction *******/
+int smartev_init(void);
+int smartev_destroy(void);
+int smartev_pvdcnn_open(void);
+int smartev_pvdcnn_close(void);
+int smartev_pvdcnn_det(smartev_result_t *ev_r, int *out_num);
+int smartev_motion_open(void);
+int smartev_motion_close(void);
+int smartev_motion_det();
+int smartev_crossline_det(smartev_crl_rule_t *rules, int rules_num, smartev_result_t *ev_r, int det_num, smartev_state_t *state);
+int smartev_region_det(smartev_reg_rule_t *rules, int rules_num, smartev_result_t *ev_r, int det_num, smartev_state_t *state);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif
