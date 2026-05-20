@@ -1,3 +1,39 @@
-# Novatek NT98533 SOC
+# NT98533 HiFocus
 
-## Base firmware for POE IPCamera based on above SOC.
+Layout matches `/home/share/ljx/real/hf-ipcam`: `vfware/` (build), `pak/FS_NT98533/` (firmware), `3lib/` (optional TLS/libs archives).
+
+**Scope:** `IPC_NT98533HIFOCUS` only — no third-party cloud (EDMP/HDMP/TUTK) or other customer platforms. **ONVIF + Web/WebSocket + RTSP.**
+
+## Build
+
+```bash
+cd vfware/Build/IPC_NT_98533_HF_C001
+make clean && make
+```
+
+Output: `vfware/demo/IPC_NT98533HIFOCUS/ipcam` (links `Build/Platform/IPC_NT98533/libpak.a`).
+
+Delivery tree is mostly headers + prebuilt `libpak.a`. To rebuild the library you need full vfware sources and `make pakLib && make`.
+
+## Pack
+
+```bash
+cd pak/FS_NT98533
+./packagingPack-hf.sh
+```
+
+Needs built `ipcam`, BSP under `source/nt98533/`, and `vfware/daemon_mbedtls` (symlink to `nova_vfware_1/daemon_mbedtls`).
+
+Firmware: `pak/FS_NT98533/pak/release/<VERINFO>/`.
+
+## Paths
+
+| Path | Role |
+|------|------|
+| `vfware/Build/IPC_NT_98533_HF_C001/` | Product config |
+| `vfware/Build/Platform/IPC_NT98533/` | `libpak.a`, platform libs |
+| `pak/FS_NT98533/` | Pack script, BSP `source/`, tools |
+| `3lib/` | Optional mbedtls/openssl/safeclib archives |
+
+Reference: `../nova_vfware_1/` (`build_delivery.sh`, `UPLOAD.md`).
+
