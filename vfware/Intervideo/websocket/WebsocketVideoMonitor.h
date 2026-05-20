@@ -1,0 +1,483 @@
+#ifndef __WEBSOCKET_VIDEO_MONITOR_H__
+#define __WEBSOCKET_VIDEO_MONITOR_H__
+
+#include "MultiTask/Thread.h"
+#include "System/Object.h"
+#include "Configs/ConfigManager.h"
+#include "System/DevSearch.h"
+#include "Functions/Snap.h"
+#include "System/ABuffer.h"
+#include "Devices/DevHDiskReader.h"
+#include "Configs/ConfigRecord.h"
+
+#if defined(EDMPCLOUD) || defined(TUTK)
+#include "libwebsockets_edmp/libwebsockets.h"
+#include "libwebsockets_edmp/lws_config.h"
+#else
+#include "libwebsockets.h"
+#include "lws_config.h"
+#endif
+
+using std::string;
+
+class WebSocketVideoMonitor;
+class WebSocketRecordPlaybackCli;
+class WebSocketRecordDownloadCli;
+
+
+typedef enum{
+    WEB_RET_OK              = 0,  /**/
+    WEB_RET_FAILURE         = 1,  /**/
+    WEB_RET_ERR_PWD         = 2,  /**/
+    WEB_RET_CMD_UNKNOW      = 3,  /**/
+    WEB_RET_CMD_JSON_ERROR      = 4,  /*Json*/
+ 	WEB_RET_CMD_NO_LOGIN      = 5,  /**/
+ 	WEB_RET_CMD_ERR_DEVMAX      = 6,  /**/
+ 	WEB_RET_CMD_NOT_SUPPORT 	= 7, /**/
+ 	WEB_RET_CMD_OK_REBOOT 	= 8, /*,*/
+ 	WEB_RET_CMD_USERNAME_ERROR 	= 9, /**/
+ 	WEB_RET_CMD_UPLOADING 	= 10, /**/
+ 	WEB_RET_CMD_CONNECTED_TIMEOUT 	= 11, /**/
+ 	WEB_RET_CMD_UPGRADE_FAILURE 	= 12, /**/
+ 	WEB_RET_CMD_UPGRADE_INVALID 	= 13, /**/
+ 	WEB_RET_CMD_CHANNEL_ISPLAYING 	= 14, /**/
+ 	WEB_RET_CMD_LOGOUT 	= 15, /*web*/
+}WEBSOCKET_RET_CODE;
+
+typedef enum{
+	WEB_PTZ_STOP = 0,
+	WEB_PTZ_UP = 1,
+	WEB_PTZ_DOWN = 2,
+	WEB_PTZ_RIGHT = 3,
+	WEB_PTZ_LEFT = 4,
+}WEB_CMD_PTZ;
+
+
+//
+typedef enum {
+	WEBSOCKET_CMD_NONE = 0,
+	//
+	WEBSOCKET_CMD_GET_CAMERA_ENCODE = 1, //
+	
+	WEBSOCKET_CMD_GET_CAMERA_PRIVACY_MASK = 2, //
+	WEBSOCKET_CMD_SET_CAMERA_PRIVACY_MASK = 3, //
+	
+	WEBSOCKET_CMD_GET_CAMERA_MOTION_DETECT = 4,	//
+	WEBSOCKET_CMD_SET_CAMERA_MOTION_DETECT = 5,	//
+
+	WEBSOCKET_CMD_GET_CAMERA_OVERLAY = 22,//
+	WEBSOCKET_CMD_MODIFY_CAMERA_OVERLAY = 23,//
+
+	WEBSOCKET_CMD_SET_CAMERA_PTZ_CTRL = 24, //
+
+	//
+	WEBSOCKET_CMD_EXPORT_SYS_CONFIG_PACK = 259,//
+	//
+	WEBSOCKET_CMD_IMPORT_SYS_CONFIG = 261,//
+	WEBSOCKET_CMD_IMPORT_SYS_CONFIG_PROGRESS = 262,//
+
+	//
+	WEBSOCKET_CMD_REMOTE_UPGRADE = 270,//
+	WEBSOCKET_CMD_REMOTE_UPGRADE_PROGRESS = 271,//
+
+	//
+	WEBSOCKET_CMD_REQUEST_VIDEO_PLAY = 800, //
+	
+	//
+	WEBSOCKET_CMD_REQUEST_RECORD_PLAY = 900, //
+	WEBSOCKET_CMD_SYNC_RECORD_TIMETICK = 901, //
+	WEBSOCKET_CMD_RECORD_PLAY_CONTROL = 902, //
+	WEBSOCKET_CMD_RECORD_PLAY_END = 903, //
+
+	//
+	WEBSOCKET_CMD_RECORD_DOWLOAD = 910, //
+	WEBSOCKET_CMD_RECORD_DOWLOAD_END = 911, //
+
+	WEBSOCKET_CMD_REQ_CLOSE_SOCKET = 999, //
+}WEBSOCKET_CMDID;
+
+
+typedef struct{
+	bool bTransmitBinary;
+	char cFilename[128];
+	int iFileType; /*0:   1:NVR      2:IPC*/
+	int allRcvSize;
+	void *pContext;
+}StFileTransmitInfo;
+
+
+/**/
+typedef struct{
+	struct lws *wsi;
+	int socket_fd;
+	int isPreview; /*1 2 3*/
+	char clientIP[32];
+	WebSocketRecordPlaybackCli *pVideoRecordPlayer;
+	WebSocketRecordDownloadCli *pVideoRecordDownload;
+	StFileTransmitInfo stFileTransmitInfo;
+}StWebClientInfo;
+
+typedef struct _overlay_rect{
+	int x;
+	int y;
+	int w;
+	int h;
+}StOverlayRect;
+
+
+
+class CWebSocketServerManage:public CThread
+{
+public:
+	PATTERN_SINGLETON_DECLARE(CWebSocketServerManage);
+	CWebSocketServerManage();
+	~CWebSocketServerManage();
+
+	bool Start();
+	bool Stop(bool bWaited = false);
+
+public:	
+	static int callback_minimal_server_echo(struct lws *wsi, enum lws_callback_reasons reason, void *user, void *in, size_t len);
+	static void __minimal_destroy_message(void *_msg);
+
+	int LWSL_SendTextMessage(int cmd, struct lws *wsi, const char *data, int size);
+	
+	int LWSL_SendBinaryMessage(struct lws *wsi, unsigned char *data, int size);
+	
+	bool WebSocket_Api_RetMessage(struct lws *wsi, int cmd, WEBSOCKET_RET_CODE ret, string message, Json::Value &data);
+	
+private:
+	void ThreadProc();
+
+	//
+	bool OnMessageProcess(struct lws *wsi, string &reqData);
+
+
+	//
+	bool WebSocket_Api_RequestPlayVideo(struct lws *wsi, string &reqData, string &rspData);
+
+	//
+	bool WebSocket_Api_GetCameraEncodeInfo(struct lws *wsi, string &reqData, string &rspData);
+
+	//
+	bool WebSocket_Api_RequestPlayRecord(struct lws *wsi, string &reqData, string &rspData);
+
+	//
+	bool WebSocket_Api_PlayRecordControl(struct lws *wsi, string &reqData, string &rspData);
+
+	bool WebSocket_Api_SetVideoOSDPosition(struct lws *wsi, string &reqData, string &rspData);
+
+	bool WebSocket_Api_GetVideoOSDPosition(struct lws *wsi, string &reqData, string &rspData);
+
+	//
+	bool WebSocket_Api_RequestRecordDownload(struct lws *wsi, string &reqData, string &rspData);
+
+	bool WebSocket_Api_GetVideoMotionDetect(struct lws *wsi, string &reqData, string &rspData);
+	
+	bool WebSocket_Api_SetVideoMotionDetect(struct lws *wsi, string &reqData, string &rspData);
+
+	bool WebSocket_Api_SetCameraPTZCtrl(struct lws *wsi, string &reqData, string &rspData);
+	bool WebSocket_Api_RemoteUpgrade(struct lws *wsi, string &reqData, string &rspData);
+	bool WebSocket_Api_Import_Cfg(struct lws *wsi, string &reqData, string &rspData);
+	bool WebSocket_Api_Export_Cfg(struct lws *wsi, string &reqData, string &rspData);
+	bool WebSocket_Binary_ImportSystemConfig(struct lws *wsi, char *buffer, int size, int flag,unsigned int totalSize,void * pContext);
+
+
+	// WSS (WebSocket Secure) 
+	bool isWSSConnection(struct lws *wsi);
+	bool checkAppwebHttpsStatus();
+
+private:
+	bool _isJsonData(string &data);
+	StOverlayRect _getCameraOverlayDevToWebMappingRange(StOverlayRect rect, bool isTimeSet, int sStringLen);
+	StOverlayRect _getCameraOverlayWebToDevMappingRange(StOverlayRect rect, bool isTimeSet, int sStringLen);
+	bool OnBinaryProcess(struct lws *wsi, char *buffer, int size, int flag) ;
+	bool WebSocket_Binary_UpgradeIPCSystem(struct lws *wsi, char *buffer, int size, int flag, const string &filename);
+	int UpgradeSystem(string &filepath);
+
+private:
+	static std::map<int, StWebClientInfo> m_webclientMap; //
+	static CMutex m_mutex;
+	CMutex m_binaryWriteMute; 
+};
+
+#define g_CWebSocketServerManage (*CWebSocketServerManage::instance())
+
+// WSS
+class CWebSocketServerManageWSS : public CThread
+{
+public:
+	PATTERN_SINGLETON_DECLARE(CWebSocketServerManageWSS);
+	
+	CWebSocketServerManageWSS();
+	~CWebSocketServerManageWSS();
+
+	bool Start();
+	bool Stop(bool bWaited = false);
+
+private:
+	virtual void ThreadProc() override;
+	
+	struct lws_context *m_wss_context;
+};
+
+#define g_CWebSocketServerManageWSS (*CWebSocketServerManageWSS::instance())
+
+/***************************************************************************************************************/
+// Frame type
+typedef enum
+{
+    WEB_E_VIDEO_PB_FRAME = 0,
+    WEB_E_VIDEO_I_FRAME,
+    WEB_E_VIDEO_TS_FRAME,
+    WEB_E_AUDIO_FRAME,
+    WEB_E_MEDIA_FRAME_TYPE_MAX
+}WEB_MEDIA_FRAME_TYPE_E;
+
+
+class WebSocketVideoMonitor:public CThread
+{
+		/*socket*/
+	typedef struct{
+		struct lws *wsi;
+		int socket_fd;
+		int streamType;
+		bool needKeyFrame;
+		unsigned long long startTimeTick;//,10
+	}StReqSocketInfo;
+
+	typedef struct PACKET_CAPTURE {
+		int chn;
+		CPacket* pPacket;
+		uint dwStreamType;
+	}PACKET_CAPTURE;
+
+	typedef std::list<PACKET_CAPTURE> PACKET_LIST;
+	
+public:
+	PATTERN_SINGLETON_DECLARE(WebSocketVideoMonitor);
+	
+	WebSocketVideoMonitor();
+	~WebSocketVideoMonitor();
+	
+	bool StartPlay(struct lws * wsi, int streamType, int fd);
+
+	bool PopSocketFromList(int socketfd, struct lws *wsi);
+
+	void Stop(void);
+	
+private:	
+	bool Start(void);
+
+	virtual void ThreadProc();
+
+	bool StartStreamCapture();
+
+	bool StopStreamCapture();
+
+	int OnVideoData(int iChannel, uint iCodeType, CPacket *pPacket);
+	
+	void OnCapture(int iChannel, uint iStreamType, CPacket *pPacket);
+
+	int ClearPacketList();
+
+	int SendVideoData(uchar *pData, unsigned int iLen, unsigned char iChannel, unsigned char iStreamType, unsigned char FrameType);
+
+	void onConfigEncode(CConfigEncode& cConfigEncode, int& iRet);
+
+private:
+	int m_streamType;
+	bool m_exit;
+	CMutex m_Mutex;
+	std::list<StReqSocketInfo> m_socketList; //socket
+
+	uint		m_packet_count;
+	PACKET_LIST m_packet_list;
+	CMutex		m_mutex_list;
+
+	bool		m_bMainStreamStart;//
+	bool		m_bSubStreamStart;//
+
+	unsigned int m_MainPts; //,
+	unsigned int m_AudioPts; //,
+	unsigned int m_SubPts; //,
+
+	CConfigEncode	m_cCfgEncode;
+	int			m_MainFps;  //
+	int			m_MainAudio;//
+
+	int			m_SubFps;  //
+	int			m_SubAudio;//
+	
+	CABuffer	m_ptkBufMain;
+	CABuffer	m_ptkBufSub;
+	CABuffer	m_ptkBufAudio;//,320
+	CABuffer	m_ptkBufAudioTmp;//
+
+private:
+	int m_encodeType;
+
+};
+
+#define g_WebSocketVideoMonitor (*WebSocketVideoMonitor::instance())
+
+/***********************************************************************************************************************************************/
+
+
+typedef enum web_play_speed
+{
+	WEB_SPEED_NORMAL = 4,
+	WEB_SPEED_FAST_1 = 5,
+	WEB_SPEED_FAST_2 = 6,
+	WEB_SPEED_FAST_3 = 7,
+	WEB_SPEED_FAST_4 = 8,
+	WEB_SPEED_SLOW_1 = 3,
+	WEB_SPEED_SLOW_2 = 2,
+	WEB_SPEED_SLOW_3 = 1,
+	WEB_SPEED_SLOW_4 = 0,
+	WEB_SPEED_NUM = 9
+}WEB_PLAY_SPEED;
+
+typedef enum web_play_status
+{
+	WEB_STATUS_START,
+	WEB_STATUS_PAUSE,
+	WEB_STATUS_RESUME,
+	WEB_STATUS_STOP,
+	WEB_STATUS_NR
+}WEB_PLAY_STATUS;
+
+
+typedef enum web_play_mode
+{
+	WEB_MODE_NAME,
+	WEB_MODE_TIME,
+	WEB_MODE_NR
+}WEB_PLAY_MODE;
+	
+static int S_PLAY_SPEED[WEB_SPEED_NUM] = {200, 160, 120, 80, 27, 15, 400, 200, 100}; //
+class WebSocketRecordPlaybackCli:public CThread
+{
+	typedef enum web_play_control
+	{
+		// 1: 2:  3: 4: 5:
+		WEB_CONTROL_NONE = 0,
+		WEB_CONTROL_PLAY,
+		WEB_CONTROL_PAUSE,
+		WEB_CONTROL_STOP,  
+		WEB_CONTROL_SLOW,
+		WEB_CONTROL_FAST,
+		WEB_CONTROL_NR
+	}WEB_PLAY_CONTROL;
+
+public:
+	WebSocketRecordPlaybackCli(struct lws * wsi, int fd);
+	~WebSocketRecordPlaybackCli();
+	bool Start(SYSTEM_TIME startTime, int playMode = WEB_MODE_TIME, int recordType = ANY_FILE_TYPE, int chn = 0);
+
+	bool ReStart(SYSTEM_TIME startTime, int recordType, int chn);
+
+	bool Stop(bool bWaited = false);
+
+	bool PlayBackControl(int type);
+	
+private:
+	virtual void ThreadProc();
+
+	bool GetFirstRecord(int recordType = ANY_FILE_TYPE, uint hint = 0, uint driver_type = 3);
+
+	bool StartDiskReader(int channel = 0);
+
+	bool StopDiskReader(int channel = 0);
+
+	void OnPlayback(int iCMD, CPacket *pPacket, int iCh);
+
+	void SendVideoFrame(int FrameType, uchar *buf, int size);
+
+	bool Finish();
+
+	bool PlayNextRecord();
+
+	uint GetTimeStamp(uchar *datebuf);
+
+	void GetFormatTimeSt(time_t t, SYSTEM_TIME &st);
+	
+private:
+	struct lws * m_wsi;
+	CMutex m_Mutex;
+	
+	int m_chn;
+	int m_recordType;
+	FILE_INFO				m_fileInfo;
+	SYSTEM_TIME				m_startTime;//
+	SYSTEM_TIME				m_endTime;//
+
+	SYSTEM_TIME				m_searchEndTime;//
+	
+	CABuffer				m_videoParsePtk;//
+	CABuffer				m_audioParsePtk;//
+
+	int						m_iFPS;
+	uint					m_iMaxFPS;
+
+	unsigned long long int	m_VideoTimeStamp;//,
+	unsigned long long int	m_AudioTimeStamp;//,
+
+	int						m_playStatus;	//
+	int						m_playSpeed;	//
+	int						m_playMode; 	//
+	int						m_exitFlag;
+	
+	CDevHDiskReader			*m_pHDiskReader;
+	bool					m_bStart; //
+	bool					m_bIFrame;//I
+	bool					m_bFinish; //
+
+	int m_hour , m_minute, m_second;  //
+	int m_width, m_height;  //
+	int m_streamType;  //
+
+	unsigned long long m_timetick;
+};
+
+/********************************************************************************************************************************/
+
+class WebSocketRecordDownloadCli:public CThread
+{
+public:
+	WebSocketRecordDownloadCli(struct lws * wsi, int fd);
+	~WebSocketRecordDownloadCli();
+	
+	bool Start(SYSTEM_TIME startTime, SYSTEM_TIME endTime);
+
+	bool Stop(bool bWaited = false);
+
+private:
+	virtual void ThreadProc();
+
+	bool GetFirstRecord(uint hint = 0, uint driver_type = 3);
+
+	bool StartDiskReader(int channel = 0);
+
+	bool StopDiskReader(int channel = 0);
+
+	void OnPlayback(int iCMD, CPacket *pPacket, int iCh);
+
+	bool Finish();
+	
+private:
+	struct lws * m_wsi;
+	bool m_bFinish;
+	int m_exitFlag;
+	SYSTEM_TIME				m_startTime;//
+	SYSTEM_TIME				m_endTime;//
+
+	int						m_playStatus;	//
+	CDevHDiskReader			*m_pHDiskReader;
+	FILE_INFO				m_fileInfo;
+	
+};
+
+
+#endif
+

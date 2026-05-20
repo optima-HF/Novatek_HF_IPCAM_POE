@@ -1,0 +1,217 @@
+SRCS_sys =						 \
+		$(SRCROOT)/MultiTask/MsgQue.cpp		 \
+		$(SRCROOT)/MultiTask/Thread.cpp		 \
+		$(SRCROOT)/MultiTask/Timer.cpp		 \
+		$(SRCROOT)/System/AppConfig.cpp		 \
+		$(SRCROOT)/System/AppEvent.cpp		 \
+		$(SRCROOT)/System/CMOS.cpp		 	 \
+		$(SRCROOT)/System/MediaStream.cpp	 \
+		$(SRCROOT)/System/DHFile.cpp		 \
+		$(SRCROOT)/System/Log.cpp		 	 \
+		$(SRCROOT)/System/Packet.cpp		 \
+		$(SRCROOT)/System/Parse.cpp		 	 \
+		$(SRCROOT)/System/pool_allocator.cpp	 \
+		$(SRCROOT)/System/User.cpp		 \
+		$(SRCROOT)/System/UserManager.cpp	 \
+		$(SRCROOT)/System/Support.cpp		 \
+		$(SRCROOT)/System/Version.cpp		 \
+		$(SRCROOT)/System/Locales.cpp		 \
+		$(SRCROOT)/System/ZipFile.cpp		 \
+		$(SRCROOT)/System/ABuffer.cpp		 \
+		$(SRCROOT)/System/BigNumber.cpp		 \
+		$(SRCROOT)/System/File.cpp		 	 \
+		$(SRCROOT)/System/Console.cpp		 \
+		$(SRCROOT)/System/Tlv.cpp		 	 \
+		$(SRCROOT)/System/DigestAuthenticator.cpp\
+		$(SRCROOT)/Net/RtspApp/PortPool.cpp	 \
+		$(SRCROOT)/Media/CCapture.cpp		 \
+		$(SRCROOT)/System/LogChannel.cpp	 \
+		$(SRCROOT)/System/LogConsoleChannel.cpp	 \
+		$(SRCROOT)/System/LogFileChannel.cpp	 \
+		$(SRCROOT)/System/Logger.cpp		 \
+		$(SRCROOT)/System/ZxCCInterface.cpp	 \
+		$(SRCROOT)/System/Inifile.cpp		 \
+		$(SRCROOT)/System/System.cpp
+
+SRCS_dev =					     \
+		$(SRCROOT)/Devices/DevAlarm.cpp	     \
+		$(SRCROOT)/Devices/DevAudioIn.cpp    \
+		$(SRCROOT)/Devices/DevAudioOut.cpp   \
+		$(SRCROOT)/Devices/DevCapBuf.cpp     \
+		$(SRCROOT)/Devices/DevCapture.cpp    \
+		$(SRCROOT)/Devices/DevExCapture.cpp  \
+		$(SRCROOT)/Devices/DevComm.cpp	     \
+		$(SRCROOT)/Devices/DevDetect.cpp     \
+		$(SRCROOT)/Devices/DeviceManager.cpp \
+		$(SRCROOT)/Devices/DevVideo.cpp	     \
+		$(SRCROOT)/Devices/DevHDiskReader.cpp\
+		$(SRCROOT)/Devices/DevMetaDataIn.cpp
+
+# HiFocus NT98533: no third-party cloud / other-customer optional modules in default list
+SRCS_fun =						      \
+		$(SRCROOT)/Functions/Alarm.cpp		      \
+		$(SRCROOT)/Functions/CommFactory.cpp	      \
+		$(SRCROOT)/Functions/Comm_Normal.cpp	      \
+		$(SRCROOT)/Functions/Comm_Base.cpp	      \
+		$(SRCROOT)/Functions/Comm.cpp		      \
+		$(SRCROOT)/Functions/AutoMaintain.cpp	      \
+		$(SRCROOT)/Functions/Daylight.cpp	      \
+		$(SRCROOT)/Functions/General.cpp	      \
+		$(SRCROOT)/Functions/DriverManager.cpp	      \
+		$(SRCROOT)/Functions/Linkage.cpp	      \
+		$(SRCROOT)/Functions/Encode.cpp		      \
+		$(SRCROOT)/Functions/Record.cpp		      \
+		$(SRCROOT)/Functions/SDRecord.cpp	      \
+		$(SRCROOT)/Functions/Snap.cpp		      \
+		$(SRCROOT)/Functions/WatchDogTime.cpp	      \
+		$(SRCROOT)/Functions/AudioManager.cpp	      \
+		$(SRCROOT)/Functions/InExport.cpp	      \
+		$(SRCROOT)/Functions/Upgrader.cpp		      \
+		$(SRCROOT)/Functions/Camera.cpp		      \
+		$(SRCROOT)/Functions/ReadFile.cpp	      \
+		$(SRCROOT)/Functions/G711_util.cpp	      \
+		$(SRCROOT)/Functions/BMPHelper.cpp	      \
+		$(SRCROOT)/Functions/base64.c		      \
+		$(SRCROOT)/Functions/WifiManageTool.cpp	      \
+		$(SRCROOT)/Functions/Rijndael.c		      \
+		$(SRCROOT)/Functions/MbedtlsTool.cpp	      \
+		$(SRCROOT)/Functions/SecureBootManager.cpp    \
+		$(SRCROOT)/Functions/InfoReporting.cpp
+
+SRCS_net =						      \
+		$(SRCROOT)/Net/NetApp.cpp		      \
+		$(SRCROOT)/Net/NetConfig.cpp		      \
+		$(SRCROOT)/Net/INet/NetInterFace.cpp	      \
+		$(SRCROOT)/Net/AMessage.cpp		      \
+		$(SRCROOT)/Net/NetWorkService.cpp	      \
+		$(SRCROOT)/Net/libftp/FtpProtocol.cpp	      \
+		$(SRCROOT)/Net/libftp/IFtp.cpp		      \
+		$(SRCROOT)/Net/libftp/FtpDownBreak.cpp	      \
+		$(SRCROOT)/Net/libftp/FtpUploadBreak.cpp      \
+		$(SRCROOT)/Net/NetCore.cpp		      \
+		$(SRCROOT)/Net/VideoMonitor.cpp		      \
+		$(SRCROOT)/Net/Dlg/dhcp/dhcp.c		      \
+		$(SRCROOT)/Net/Dlg/dhcp/DhcpProtocol.cpp      \
+		$(SRCROOT)/Net/Dlg/upnp/UpnpClient.cpp	      \
+		$(SRCROOT)/Net/Dlg/upnp/libUpnp/upnp.cpp      \
+		$(SRCROOT)/Net/Dlg/upnp/NetComm.cpp	      \
+		$(SRCROOT)/Net/Dlg/upnp/UpnpForPortMapping.cpp\
+		$(SRCROOT)/Net/Dlg/DlgSmtpCli.cpp	      \
+		$(SRCROOT)/Net/Dlg/DlgNtpCli.cpp	      \
+		$(SRCROOT)/Net/Dlg/DlgDDNSCli.cpp	      \
+		$(SRCROOT)/Net/Dlg/DlgDhcpCli.cpp	      \
+		$(SRCROOT)/Net/Dlg/FtpClient.cpp	      \
+		$(SRCROOT)/Net/Dlg/FtpUpgrade.cpp	      \
+		$(SRCROOT)/Net/OprPdu/FilterHelper.cpp	      \
+		$(SRCROOT)/Net/OprPdu/IVNAlmState.cpp	      \
+		$(SRCROOT)/Net/OprPdu/IVNConfig.cpp	      \
+		$(SRCROOT)/Net/OprPdu/IVNControl.cpp	      \
+		$(SRCROOT)/Net/OprPdu/IVNLogState.cpp	      \
+		$(SRCROOT)/Net/OprPdu/IVnPdu.cpp	      \
+		$(SRCROOT)/Net/OprPdu/IVNUser.cpp	      \
+		$(SRCROOT)/Net/OprPdu/IVNSysConfig.cpp	      \
+		$(SRCROOT)/Net/OprPdu/IVNSystemUp.cpp	      \
+		$(SRCROOT)/Net/OprPdu/IVNFactory.cpp	      \
+		$(SRCROOT)/Net/UDPApp/UDPApp.cpp	      \
+		$(SRCROOT)/Net/Teldebug/Telnet.cpp	      \
+		$(SRCROOT)/Net/Teldebug/UDPTelNetProcess.cpp
+
+SRCS_InterVideo = $(SRCROOT)/Intervideo/InterVideo.cpp
+
+SRCS_config =						 \
+		$(SRCROOT)/Configs/ConfigAutoMaintain.cpp\
+		$(SRCROOT)/Configs/ConfigBase.cpp	 \
+		$(SRCROOT)/Configs/ConfigChannelTitle.cpp\
+		$(SRCROOT)/Configs/ConfigComm.cpp	 \
+		$(SRCROOT)/Configs/ConfigConversion.cpp	 \
+		$(SRCROOT)/Configs/ConfigEncode.cpp	 \
+		$(SRCROOT)/Configs/ConfigEvents.cpp	 \
+		$(SRCROOT)/Configs/ConfigGeneral.cpp	 \
+		$(SRCROOT)/Configs/ConfigLocation.cpp	 \
+		$(SRCROOT)/Configs/ConfigManager.cpp	 \
+		$(SRCROOT)/Configs/ConfigNet.cpp	 \
+		$(SRCROOT)/Configs/ConfigPlay.cpp	 \
+		$(SRCROOT)/Configs/ConfigRecord.cpp	 \
+		$(SRCROOT)/Configs/ConfigVideoColor.cpp	 \
+		$(SRCROOT)/Configs/ConfigVideoWidget.cpp \
+		$(SRCROOT)/Configs/ConfigWorksheet.cpp	 \
+		$(SRCROOT)/Configs/ConfigSupport.cpp	 \
+		$(SRCROOT)/Configs/ConfigCamera.cpp	 \
+		$(SRCROOT)/Configs/ConfigOnvif.cpp
+
+SRCS_Rtsp =						      \
+		$(SRCROOT)/Net/RtspApp/RtspThread.cpp	      \
+		$(SRCROOT)/Net/RtspApp/RtspSession.cpp	      \
+		$(SRCROOT)/Net/RtspApp/OnvifRtsp.cpp	      \
+		$(SRCROOT)/Net/RtspApp/OnvifStreamMedia.cpp   \
+		$(SRCROOT)/Net/RtspApp/RtspMediaService.cpp   \
+		$(SRCROOT)/Net/RtspApp/RtspMedia.cpp	      \
+		$(SRCROOT)/Net/RtspApp/TaskTimer.cpp	      \
+		$(SRCROOT)/Net/RtspApp/FrameGeneral.cpp	      \
+		$(SRCROOT)/Net/RtspApp/Tplayer/ITPObject.cpp  \
+		$(SRCROOT)/Net/RtspApp/Tplayer/TPTCPServer.cpp\
+		$(SRCROOT)/Net/RtspApp/Tplayer/TPTCPClient.cpp\
+		$(SRCROOT)/Net/RtspApp/Tplayer/TPUDPClient.cpp\
+		$(SRCROOT)/Net/RtspApp/BaseFunc/VDDebug.cpp   \
+		$(SRCROOT)/Net/RtspApp/BaseFunc/HashTable.cpp \
+		$(SRCROOT)/Net/RtspApp/OprPdu/RtspPdu.cpp     \
+		$(SRCROOT)/Net/RtspApp/OprPdu/RtspHttp.cpp    \
+		$(SRCROOT)/Net/RtspApp/Tplayer/TPUDPServer.cpp\
+		$(SRCROOT)/Net/RtspApp/RtpUdp.cpp
+
+ifeq ($(SUPPORTPTZ),ON)
+    SRCS_dev += $(SRCROOT)/Devices/DevPtz.cpp
+    SRCS_fun += $(SRCROOT)/Functions/Ptz.cpp
+    SRCS_config += $(SRCROOT)/Configs/ConfigPTZ.cpp
+endif
+
+SRCS_gbl = $(SRCROOT)/Main/Main.cpp
+
+ifeq ($(COMTRANSPIC),ON)
+	SRCS_fun += $(SRCROOT)/Functions/Comm_TransPic.cpp
+endif
+
+ifeq ($(FACECAPTURE),ON)
+	SRCS_fun += $(SRCROOT)/Functions/FaceCapture.cpp
+	SRCS_fun += $(SRCROOT)/Functions/FaceMetaData.cpp
+endif
+
+ifeq ($(VOICEPROMPTS),ON)
+	SRCS_fun += $(SRCROOT)/Functions/VoicePrompts.cpp
+endif
+
+ifeq ($(CUSTOMSNAP),ON)
+	SRCS_fun += $(SRCROOT)/Functions/CustomSnap.cpp
+endif
+
+ifeq ($(HTTP_SNAP),ON)
+	SRCS_fun += $(SRCROOT)/Functions/HttpSnap.cpp
+endif
+
+ifeq ($(ZBARQRCODE_WIFI),ON)
+	SRCS_fun += $(SRCROOT)/Functions/ZbarQRcodeScan.cpp
+endif
+
+ifeq ($(WIFI_QUICKCONNECT),ON)
+	SRCS_fun += $(SRCROOT)/Functions/WifiQuickConnect.cpp
+endif
+
+ifeq ($(SIGNALINKS_WIFI),ON)
+	SRCS_fun += $(SRCROOT)/Functions/SignaLinksWifiModules.cpp
+endif
+
+ifeq ($(BLUETOOTH_WIFI),ON)
+	SRCS_fun += $(SRCROOT)/Functions/Bluetooth.cpp
+endif
+
+ifeq ($(INTERCOM_SERVER),ON)
+	SRCS_fun += $(SRCROOT)/Functions/IntercomServer.cpp
+endif
+
+ifeq ($(COOLVIEW),ON)
+	SRCS_fun += $(SRCROOT)/Functions/Minimad.cpp
+endif
+
+ifeq ($(SUPPLYLIGHT),ON)
+	SRCS_fun += $(SRCROOT)/Functions/Temperature.cpp
+endif

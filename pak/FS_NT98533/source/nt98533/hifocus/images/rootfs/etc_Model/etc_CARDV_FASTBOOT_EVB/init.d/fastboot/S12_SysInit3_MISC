@@ -1,0 +1,18 @@
+#!/bin/sh
+
+# isf vdodec
+insmod /lib/modules/$KERVER/hdal/kflow_videodec/unit/kflow_videodec.ko
+
+if [[ -f /lib/modules/$KERVER/hdal/comm/usb2dev/nvt_usb2dev.ko ]]; then
+insmod /lib/modules/$KERVER/hdal/comm/uvcp/nvt_uvcp.ko
+insmod /lib/modules/$KERVER/hdal/comm/usb2dev/nvt_usb2dev.ko
+fi
+
+#tse
+if [ "${TSE}" == "enable" ]; then
+    insmod /lib/modules/$KERVER/hdal/comm/tse/nvt_tse.ko
+fi
+
+if [[ -f /lib/modules/$KERVER/extra/crypto/cryptodev-linux/cryptodev.ko ]]; then
+insmod /lib/modules/$KERVER/extra/crypto/cryptodev-linux/cryptodev.ko
+fi

@@ -1,0 +1,6 @@
+#!/bin/sh
+
+#mcu
+if [ "${MCU}" != "MCU_NONE" ]; then
+insmod /lib/modules/$KERVER/hdal/at80c51/nvt_at80c51.ko
+fi

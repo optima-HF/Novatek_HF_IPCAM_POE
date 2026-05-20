@@ -1,0 +1,9 @@
+country=IN
+state=Tamilnadu
+city=Chennai
+organization=Hifocus Electronics India pvt ltd
+organizationalUnit=Hifocus
+commonName=192.168.1.2
+email=
+validDays=3650
+keySize=2048

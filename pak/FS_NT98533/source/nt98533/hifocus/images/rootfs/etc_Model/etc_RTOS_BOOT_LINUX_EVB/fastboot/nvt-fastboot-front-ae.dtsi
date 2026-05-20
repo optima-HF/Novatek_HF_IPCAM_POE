@@ -1,0 +1,19 @@
+/*
+ * Novatek Ltd. NVT9856x ISP part of dts
+ */
+
+&fastboot {
+	front_ae_0 {
+		fast_enable = <1>;
+		bright_enable = <0>;
+		skip_frame = <3>;
+		down_speed = <1000>;
+		up_speed1 = <900>;
+		up_speed2 = <900>;
+		p_down = <32>;
+		d_down = <0>;
+		p_up = <32>;
+		d_up = <0>;
+	};
+};
+

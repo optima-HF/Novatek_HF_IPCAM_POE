@@ -1,0 +1,20 @@
+Version=P03V300R135C000B010
+
+#lua Language/TimeZone/VideoStand/ShowLogo/
+# Language options: English, SimpChinese
+SupportedLanguageDefault=English
+# TimeZone: 0-32 (GMT table); default 8 = +5:30 Mumbai
+TimeZoneDefault=8
+# Video standard: PAL, NTSC
+SupportedVideoStandDefault=PAL
+# Logo: 0 = off for neutral builds
+ShowLogo=0
+
+# high temperature logic
+HighTemp=0
+
+# lamp source: 0=IR hard, 1=dual, 2=IR soft, 3=warm
+DefaultLampSourceMode=2
+
+# audio default: 0=off, 1=on
+DefaultAudioEnable=1
