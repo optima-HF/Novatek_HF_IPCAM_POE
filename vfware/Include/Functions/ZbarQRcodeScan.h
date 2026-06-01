@@ -160,11 +160,7 @@ typedef struct Zbar_wifi_info {
     int         	 noise_level;    /**< dBm*/
 }ZBAR_WIFI_INFO;
 
-#ifdef TUTK
-#define ZBAR_WIFI_INFO_MAX 40
-#else
 #define ZBAR_WIFI_INFO_MAX 10
-#endif
 
 typedef struct Zbar_wifi_s{
     int   count;                     /**< wifi */

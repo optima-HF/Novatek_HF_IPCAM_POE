@@ -314,42 +314,14 @@ private:
 #if defined(WIFI_QUICKCONNECT) || defined(SIGNALINKS_WIFI)
 	CConfigWifiPair m_WifiPair;
 #endif
-#ifdef SHARPI
-	CConfigSharpIOTA m_sharpiOTA;
-#endif
-
-#ifdef TIANYING
-	CConfigTianYingOTA m_tiantingOTA;
-#endif
-
-#ifdef NEWWAYP2P
-	CConfigNEWWAYCloud m_NEWWAYCloud;
-#endif
 
 #ifdef RTMP_CLIENT
 	CConfigRTMPClient m_RTMPClient;
 #endif
 
-#ifdef ACCUMSMART
-	CConfigAccumSmartPost m_AccumSmartPost;
-#endif
-
 #ifdef PPCSP2P
 	CConfigPPCSPwd m_PPCSPwd;
 #endif
-
-#ifdef TUTK
-	CConfigTUTKPwd m_TUTKPwd;
-#endif
-
-#if defined(JIUANYS) || defined(EDMPCLOUD)
-	CConfigJiuanYsCfg m_JiuanYsCfg;
-#endif
-
-#if defined(HDMPCLOUD)
-	CConfigHdmpCfg m_HdmpCfg;
-#endif
-
 
 	CTimer m_Timer;
 	std::string m_stream;	// 

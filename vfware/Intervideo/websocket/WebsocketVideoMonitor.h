@@ -10,13 +10,8 @@
 #include "Devices/DevHDiskReader.h"
 #include "Configs/ConfigRecord.h"
 
-#if defined(EDMPCLOUD) || defined(TUTK)
-#include "libwebsockets_edmp/libwebsockets.h"
-#include "libwebsockets_edmp/lws_config.h"
-#else
 #include "libwebsockets.h"
 #include "lws_config.h"
-#endif
 
 using std::string;
 

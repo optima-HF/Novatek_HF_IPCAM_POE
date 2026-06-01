@@ -20,6 +20,5 @@ dir:
 	@mkdir -p $(INTERMEDIATEDIR)/System
 	@mkdir -p $(INTERMEDIATEDIR)/Allocator
 	@mkdir -p $(INTERMEDIATEDIR)/Configs
-	@mkdir -p $(INTERMEDIATEDIR)/Intervideo/SHDXF 
 
 	

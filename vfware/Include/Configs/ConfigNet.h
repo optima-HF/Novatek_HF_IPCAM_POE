@@ -717,18 +717,7 @@ typedef struct tagSTORAGE_PATH_CFG
 }STORAGE_PATH_CFG;
 
 enum p2p_access {
-	P2P_NULL = 0,	// 
-	P2P_HSD,		// 
-	P2P_WORTHCLOUD, // 
-	P2P_TUYA,		// 
-	P2P_QIPC,		// 360
-	P2P_CLOSELI,	// 
-	P2P_PPCS,		// 
-	P2P_NEWWAY,		// 
-	P2P_YSCLOUD,		// 
-	P2P_EDMPCLOUD,		// 
-	P2P_TUTKCLOUD,		// TUTK
-    P2P_HDMPCLOUD,      //  hifocus
+	P2P_NULL = 0,
 };
 
 typedef struct _cloud 
@@ -813,34 +802,6 @@ typedef struct _CONFIG_WIFI_PAIR
 }CONFIG_WIFI_PAIR;
 #endif
 
-#ifdef SHARPI
-typedef struct _CONFIG_SharpI_OTA
-{
-	int enableUpgrade;	//,		
-	int videoTimeout;	//,2 [1,60]
-	int reportStatus; // 0  1 
-	int	checkLTETimeout; //4g 60s
-	int registerCntReboot;	//x
-	int downloadUpgradeTimeout;	//,
-	int isWriteGBDevSo; //,imei
-	int isWriteOSDTitle; //OSD, 
-	char recordid[32];
-	char lastUpgradeVersion[64]; //	
-	char lastUpgradeTime[64]; //
-	char resultMsgTisp[128]; //
-	char upgradeOTAServer[256];//OTA
-}CONFIG_SharpI_OTA;
-#endif
-
-#ifdef TIANYING
-typedef struct _CONFIG_TianYing
-{
-	int checkOTAFlag;	//
-	int lastVersion; //
-	int isSDError;		//SD
-}CONFIG_TianYing;
-#endif
-
 #ifdef RTMP_CLIENT
 typedef struct _CONFIG_RTMP_CLIENT
 {
@@ -863,106 +824,11 @@ typedef struct _CONFIG_LIBRTMP
 }CONFIG_LIBRTMP;
 #endif
 
-#ifdef ACCUMSMART
-typedef struct _CONFIG_ACCUMSMART_POST_ADDR
-{
-	int enable; //0:   1:
-	char postUrl[512]; //post
-}CONFIG_ACCUMSMART_POST_ADDR;
-#endif
-
 #ifdef PPCSP2P
 typedef struct _CONFIG_PPCS_PASSWORD
 {
 	char password[32];
 }CONFIG_PPCS_PASSWORD;
-#endif
-
-#ifdef TUTK
-typedef struct _CONFIG_TUTK_PASSWORD
-{
-	char password[32];
-	int isFollowingSystem;
-	int language;
-	char region[128];
-}CONFIG_TUTK_PASSWORD;
-#endif
-
-
-#if defined(JIUANYS) || defined(EDMPCLOUD)
-typedef struct _CONFIG_JIUANYS_CONF
-{
-	char password[128];
-    int alarmStat;
-	int mainttainFlag; //0:     1:
-    int pushApp;//app
-    int pushAppType;// bit1motion bit2human 
-    char dstCoutry[32];
-    int pushDelayTime;//
-                    //?
-    int lightSensLevel ;//?
-    int enableSpotLightalarm;//
-    int spotLightalarmTime;//
-    int enablePowerLed;//
-    int enableAudioAlarm;//
-    int audioAlarmDelay;//
-    int audoAlarmType;// 0 1
-    int audioAlarmVol;//
-    int audioTalkVol;//
-    int bPromptSounds;//
-    int ptzSpeed;//
-    int apConnect;//ap
-    int humanDetect;//
-    int mdAlarmSch[7];
-    int pusAlarmSch[7];
-    char wifiName[64];
-    char pwdName[64];
-    TIMESECTION	mdAlarmSchedule[N_WEEKS][N_TSECT];//
-    TIMESECTION	pusAlarmSchedule[N_WEEKS][N_TSECT];//
-    // // ONVIF 4
-    int  onvifNum;  //
-    int  onvifEn; // 
-    char onvifUser[4][64]; // 
-    char onvifPwd[4][64]; // 
-
-    int rtmpEn; // rtmp
-    char rtmpUrl[256]; // rtmp
-}CONFIG_JIUANYS_CONF;
-#endif
-
-#if defined(HDMPCLOUD)
-typedef struct _CONFIG_HDMP_CONF
-{
-	char password[128];
-    int alarmStat; // 
-	int mainttainFlag; //0:     1:
-    int pushApp;//app
-    int pushAppType;// bit1motion bit2human 
-    char dstCoutry[32];
-    int pushDelayTime;//
-                    //?
-    int lightSensLevel ;//?
-    int enableSpotLightalarm;//
-    int spotLightalarmTime;//
-    int enablePowerLed;//
-    int enableAudioAlarm;//
-    int audioAlarmDelay;//
-    int audoAlarmType;// 0 1
-    int audioAlarmVol;//
-    int audioTalkVol;//
-    int bPromptSounds;//
-    int ptzSpeed;//
-    int apConnect;//ap
-    int humanDetect;//
-    int mdAlarmSch[7];
-    int pusAlarmSch[7];
-    char wifiName[64];
-    char pwdName[64];
-    TIMESECTION	mdAlarmSchedule[N_WEEKS][N_TSECT];//
-    TIMESECTION	pusAlarmSchedule[N_WEEKS][N_TSECT];//
-
-    int res[64];
-}CONFIG_HDMP_CONF;
 #endif
 
 #ifdef HIFOCUS
@@ -1052,14 +918,6 @@ typedef TConfig<CONFIG_NEWWAY_CLOUD, 1, 4> CConfigNEWWAYCloud;
 typedef TConfig<CONFIG_WIFI_PAIR, 1, 4> CConfigWifiPair;
 #endif
 
-#ifdef SHARPI
-typedef TConfig<CONFIG_SharpI_OTA, 1, 4> CConfigSharpIOTA;
-#endif
-
-#ifdef TIANYING
-typedef TConfig<CONFIG_TianYing, 1, 4> CConfigTianYingOTA;
-#endif
-
 #ifdef RTMP_CLIENT
 typedef TConfig<CONFIG_RTMP_CLIENT, 1, 4> CConfigRTMPClient;
 #endif
@@ -1068,27 +926,9 @@ typedef TConfig<CONFIG_RTMP_CLIENT, 1, 4> CConfigRTMPClient;
 typedef TConfig<CONFIG_LIBRTMP, 1, 4> CConfigLIBRTMP;
 #endif
 
-#ifdef ACCUMSMART
-typedef TConfig<CONFIG_ACCUMSMART_POST_ADDR, 1, 4> CConfigAccumSmartPost;
-#endif
-
 #ifdef PPCSP2P
 typedef TConfig<CONFIG_PPCS_PASSWORD, 1, 4> CConfigPPCSPwd;
 #endif
-
-#ifdef TUTK
-typedef TConfig<CONFIG_TUTK_PASSWORD, 1, 4> CConfigTUTKPwd;
-#endif
-
-
-#if defined(JIUANYS) || defined(EDMPCLOUD)
-typedef TConfig<CONFIG_JIUANYS_CONF, 1, 4> CConfigJiuanYsCfg;
-#endif
-
-#if defined(HDMPCLOUD)
-typedef TConfig<CONFIG_HDMP_CONF, 1, 4> CConfigHdmpCfg;
-#endif
-
 
 typedef struct XinhuoPidCid
 {
