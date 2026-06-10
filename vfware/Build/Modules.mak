@@ -74,7 +74,9 @@ CFLAGS += -DENC_SUPPORT_SNAPSHOT
 
 include $(SRCROOT)/Build/SrcFileList
 
-SRCS_gbl += $(SRCS_InterVideo)
+# InterVideo and webserver are provided by prebuilt libpak.a in delivery builds.
+# Uncomment below only when rebuilding libpak from full vfware sources:
+# SRCS_gbl += $(SRCS_InterVideo)
 
 # RTSP (optional new protocol stack)
 ifeq ($(RTSPNEW_PROTOCL),RTSPNEW)
@@ -88,10 +90,8 @@ ifeq ($(RTSP_NO_HTTP),ON)
 	CFLAGS += -DRTSP_NO_HTTP
 endif
 
-# web server
+# web server (implementation in libpak.a; headers only for compile)
 ifeq ($(NEWWEB),ON)
-	include ../src_intervideo_webserver
-	SRCS_gbl += $(SRCS_WEBSERVER)
 	CFLAGS += -D__INTERVIDEO_
 	CFLAGS += -DUSE_INTERNAL_HTTPD
 	CFLAGS += -D_NET_USE_DHCPCLIENT -D_HAVE_WEB_FLASH_REGION

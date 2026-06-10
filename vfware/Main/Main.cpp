@@ -1080,35 +1080,34 @@ void CChallenger::GetAuthority(int logic_num)
 		iUserIdx++;
 	}
 
- snprintf((char *)adminAuth + iAdminIdx * AUTHORITY_STRING_LEN * sizeof(char),16,"LocalReplay");
- ++iAdminIdx;
- snprintf((char *)userAuth + iUserIdx * AUTHORITY_STRING_LEN * sizeof(char),12,"LocalReplay");
- ++iUserIdx;
+    snprintf((char *)adminAuth + iAdminIdx * AUTHORITY_STRING_LEN * sizeof(char), AUTHORITY_STRING_LEN, "LocalReplay");
+    ++iAdminIdx;
+    snprintf((char *)userAuth + iUserIdx * AUTHORITY_STRING_LEN * sizeof(char), AUTHORITY_STRING_LEN, "LocalReplay");
+    ++iUserIdx;
 
- int iAdminTMP =iAdminIdx;
- int iUserTMP = iUserIdx;
+    int iAdminTMP = iAdminIdx;
+    int iUserTMP = iUserIdx;
 
- for(i = 1; i < (uint)(logic_num + 1); i++)
- {
-	
- snprintf((char *)adminAuth + iAdminTMP * AUTHORITY_STRING_LEN * sizeof(char),15,"Monitor_%02d",i);
- ++iAdminIdx;
- snprintf((char *)adminAuth + (iAdminTMP+logic_num )* AUTHORITY_STRING_LEN * sizeof(char),15,"Replay_%02d",i);
- ++iAdminIdx;
- snprintf((char *)adminAuth + (iAdminTMP + logic_num*2) * AUTHORITY_STRING_LEN * sizeof(char),15,"NetPreview_%02d",i);
- ++iAdminIdx;
+    for(i = 1; i < (uint)(logic_num + 1); i++)
+    {
+        snprintf((char *)adminAuth + iAdminTMP * AUTHORITY_STRING_LEN * sizeof(char), AUTHORITY_STRING_LEN, "Monitor_%02d", i);
+        ++iAdminIdx;
+        snprintf((char *)adminAuth + (iAdminTMP + logic_num) * AUTHORITY_STRING_LEN * sizeof(char), AUTHORITY_STRING_LEN, "Replay_%02d", i);
+        ++iAdminIdx;
+        snprintf((char *)adminAuth + (iAdminTMP + logic_num * 2) * AUTHORITY_STRING_LEN * sizeof(char), AUTHORITY_STRING_LEN, "NetPreview_%02d", i);
+        ++iAdminIdx;
 
-		iAdminTMP ++;
+        iAdminTMP++;
 
- snprintf((char *)userAuth + iUserTMP * AUTHORITY_STRING_LEN * sizeof(char),15,"Monitor_%02d",i);
- ++iUserIdx;
- snprintf((char *)userAuth + (iUserTMP+logic_num) * AUTHORITY_STRING_LEN * sizeof(char),15,"Replay_%02d",i);
- ++iUserIdx;
- snprintf((char *)userAuth + (iUserTMP + logic_num*2) * AUTHORITY_STRING_LEN * sizeof(char),15,"NetPreview_%02d",i);
- ++iUserIdx;
+        snprintf((char *)userAuth + iUserTMP * AUTHORITY_STRING_LEN * sizeof(char), AUTHORITY_STRING_LEN, "Monitor_%02d", i);
+        ++iUserIdx;
+        snprintf((char *)userAuth + (iUserTMP + logic_num) * AUTHORITY_STRING_LEN * sizeof(char), AUTHORITY_STRING_LEN, "Replay_%02d", i);
+        ++iUserIdx;
+        snprintf((char *)userAuth + (iUserTMP + logic_num * 2) * AUTHORITY_STRING_LEN * sizeof(char), AUTHORITY_STRING_LEN, "NetPreview_%02d", i);
+        ++iUserIdx;
 
-		iUserTMP ++;
- }
+        iUserTMP++;
+    }
 
 	for(i = 0; i < sizeof(generalAdminAuthorityBack) / sizeof (generalAdminAuthorityBack[0]); i++)
 	{
