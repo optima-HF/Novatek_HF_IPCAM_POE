@@ -22,7 +22,7 @@ cd pak/FS_NT98533
 ./packagingPack-hf.sh
 ```
 
-Needs built `ipcam`, BSP under `source/nt98533/`, and `vfware/daemon_mbedtls` (symlink to `nova_vfware_1/daemon_mbedtls`).
+Needs built `ipcam`, BSP under `source/nt98533/`, and daemon binary under `source/nt98533/daemon/` (packed as `rootfs/bin/daemon`).
 
 Firmware: `pak/FS_NT98533/pak/release/<VERINFO>/`.
 

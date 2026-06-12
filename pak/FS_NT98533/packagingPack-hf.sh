@@ -236,7 +236,25 @@ safe_rm ${PakPath}/rootfs/mnt/custom/Config/hostapd.conf   > /dev/null
 safe_cp ${VFWWARE_DIR}/demo/IPC_NT98533HIFOCUS/ipcam ${PakPath}/rootfs/bin
 
 safe_rm ${PakPath}/rootfs/bin/daemon
-safe_cp ${VFWWARE_DIR}/daemon_mbedtls ${PakPath}/rootfs/bin/daemon -f
+DAEMON_SRC=""
+for candidate in \
+	"${VFWWARE_DIR}/daemon_mbedtls" \
+	"${BASE_DIR}/source/nt98533/daemon/daemon_mbedtls"
+do
+	if [ -f "${candidate}" ]; then
+		DAEMON_SRC="${candidate}"
+		break
+	fi
+done
+if [ -z "${DAEMON_SRC}" ]; then
+	echo -e "\e[31m[PACK] daemon not found. Expected one of:\e[0m"
+	echo "  ${VFWWARE_DIR}/daemon_mbedtls"
+	echo "  ${BASE_DIR}/source/nt98533/daemon/daemon_mbedtls"
+	exit 1
+fi
+echo "[PACK] daemon: ${DAEMON_SRC} -> rootfs/bin/daemon"
+cp -f "${DAEMON_SRC}" ${PakPath}/rootfs/bin/daemon
+chmod 755 ${PakPath}/rootfs/bin/daemon
 
 ### XXX holy 2026-04-16
 # voice resources
