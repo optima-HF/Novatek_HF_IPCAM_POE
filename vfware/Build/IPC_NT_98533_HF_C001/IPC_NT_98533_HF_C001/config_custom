@@ -1,0 +1,20 @@
+Version=P03V300R135C000B010
+
+#lua Language/TimeZone/VideoStand/ShowLogo/
+#LanguageEnglish, SimpChinese
+SupportedLanguageDefault=English
+#TimeZone0-32 Table GMT.  13cpp0058+5:30 Mumbai
+TimeZoneDefault=8
+#PAL , NTSC
+SupportedVideoStandDefault=PAL
+#Logo,0
+ShowLogo=0
+
+
+HighTemp=0
+
+#,0-,1-,2-,3-
+DefaultLampSourceMode=2
+
+#0-,1-
+DefaultAudioEnable=1

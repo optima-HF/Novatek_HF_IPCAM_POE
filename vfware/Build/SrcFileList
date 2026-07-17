@@ -46,13 +46,14 @@ SRCS_dev =					     \
 		$(SRCROOT)/Devices/DevVideo.cpp	     \
 		$(SRCROOT)/Devices/DevHDiskReader.cpp\
 		$(SRCROOT)/Devices/DevMetaDataIn.cpp
-
-# HiFocus NT98533: no third-party cloud / other-customer optional modules in default list
+		
+		
 SRCS_fun =						      \
 		$(SRCROOT)/Functions/Alarm.cpp		      \
 		$(SRCROOT)/Functions/CommFactory.cpp	      \
 		$(SRCROOT)/Functions/Comm_Normal.cpp	      \
 		$(SRCROOT)/Functions/Comm_Base.cpp	      \
+		$(SRCROOT)/Functions/Comm_TransPic.cpp	      \
 		$(SRCROOT)/Functions/Comm.cpp		      \
 		$(SRCROOT)/Functions/AutoMaintain.cpp	      \
 		$(SRCROOT)/Functions/Daylight.cpp	      \
@@ -66,17 +67,30 @@ SRCS_fun =						      \
 		$(SRCROOT)/Functions/WatchDogTime.cpp	      \
 		$(SRCROOT)/Functions/AudioManager.cpp	      \
 		$(SRCROOT)/Functions/InExport.cpp	      \
-		$(SRCROOT)/Functions/Upgrader.cpp		      \
+		$(SRCROOT)/Functions/Upgrader.cpp	      \
 		$(SRCROOT)/Functions/Camera.cpp		      \
 		$(SRCROOT)/Functions/ReadFile.cpp	      \
+		$(SRCROOT)/Functions/FaceCapture.cpp	      \
+		$(SRCROOT)/Functions/FaceMetaData.cpp	      \
+		$(SRCROOT)/Functions/Minimad.cpp	      \
 		$(SRCROOT)/Functions/G711_util.cpp	      \
+		$(SRCROOT)/Functions/VoicePrompts.cpp	      \
+		$(SRCROOT)/Functions/Temperature.cpp	      \
 		$(SRCROOT)/Functions/BMPHelper.cpp	      \
+		$(SRCROOT)/Functions/CustomSnap.cpp	      \
+		$(SRCROOT)/Functions/HttpSnap.cpp	      \
 		$(SRCROOT)/Functions/base64.c		      \
+		$(SRCROOT)/Functions/ZbarQRcodeScan.cpp	      \
 		$(SRCROOT)/Functions/WifiManageTool.cpp	      \
+		$(SRCROOT)/Functions/WifiQuickConnect.cpp     \
+		$(SRCROOT)/Functions/SignaLinksWifiModules.cpp\
+		$(SRCROOT)/Functions/Bluetooth.cpp	      \
+		$(SRCROOT)/Functions/IntercomServer.cpp	      \
 		$(SRCROOT)/Functions/Rijndael.c		      \
 		$(SRCROOT)/Functions/MbedtlsTool.cpp	      \
-		$(SRCROOT)/Functions/SecureBootManager.cpp    \
-		$(SRCROOT)/Functions/InfoReporting.cpp
+		$(SRCROOT)/Functions/RtsOpensslTool.cpp	      \
+		$(SRCROOT)/Functions/RtsBle.cpp		      \
+		$(SRCROOT)/Functions/SecureBootManager.cpp    
 
 SRCS_net =						      \
 		$(SRCROOT)/Net/NetApp.cpp		      \
@@ -102,6 +116,7 @@ SRCS_net =						      \
 		$(SRCROOT)/Net/Dlg/DlgDhcpCli.cpp	      \
 		$(SRCROOT)/Net/Dlg/FtpClient.cpp	      \
 		$(SRCROOT)/Net/Dlg/FtpUpgrade.cpp	      \
+		$(SRCROOT)/Net/Dlg/Cmds_AlarmToCenter.cpp     \
 		$(SRCROOT)/Net/OprPdu/FilterHelper.cpp	      \
 		$(SRCROOT)/Net/OprPdu/IVNAlmState.cpp	      \
 		$(SRCROOT)/Net/OprPdu/IVNConfig.cpp	      \
@@ -114,10 +129,20 @@ SRCS_net =						      \
 		$(SRCROOT)/Net/OprPdu/IVNFactory.cpp	      \
 		$(SRCROOT)/Net/UDPApp/UDPApp.cpp	      \
 		$(SRCROOT)/Net/Teldebug/Telnet.cpp	      \
-		$(SRCROOT)/Net/Teldebug/UDPTelNetProcess.cpp
+		$(SRCROOT)/Net/Teldebug/UDPTelNetProcess.cpp  \
+		$(SRCROOT)/Net/Rtmp/RtmpsClient.cpp
+
+ifeq ($(SNMP_ENABLED), ON)
+SRCS_net += \
+		$(SRCROOT)/Net/snmp/snmp_main.cpp \
+		$(SRCROOT)/Net/snmp/core/snmp_agent.cpp \
+		$(SRCROOT)/Net/snmp/core/snmp_config.cpp \
+		$(SRCROOT)/Net/snmp/generated/ipcam_system_gen.cpp \
+		$(SRCROOT)/Net/snmp/handlers/ipcam_system_impl.cpp
+endif
 
 SRCS_InterVideo = $(SRCROOT)/Intervideo/InterVideo.cpp
-
+				
 SRCS_config =						 \
 		$(SRCROOT)/Configs/ConfigAutoMaintain.cpp\
 		$(SRCROOT)/Configs/ConfigBase.cpp	 \
@@ -138,7 +163,7 @@ SRCS_config =						 \
 		$(SRCROOT)/Configs/ConfigSupport.cpp	 \
 		$(SRCROOT)/Configs/ConfigCamera.cpp	 \
 		$(SRCROOT)/Configs/ConfigOnvif.cpp
-
+				
 SRCS_Rtsp =						      \
 		$(SRCROOT)/Net/RtspApp/RtspThread.cpp	      \
 		$(SRCROOT)/Net/RtspApp/RtspSession.cpp	      \
@@ -156,62 +181,70 @@ SRCS_Rtsp =						      \
 		$(SRCROOT)/Net/RtspApp/BaseFunc/HashTable.cpp \
 		$(SRCROOT)/Net/RtspApp/OprPdu/RtspPdu.cpp     \
 		$(SRCROOT)/Net/RtspApp/OprPdu/RtspHttp.cpp    \
+		$(SRCROOT)/Net/RtspApp/HKStreamMedia.cpp      \
 		$(SRCROOT)/Net/RtspApp/Tplayer/TPUDPServer.cpp\
-		$(SRCROOT)/Net/RtspApp/RtpUdp.cpp
+		$(SRCROOT)/Net/RtspApp/RtpUdp.cpp	      \
+		$(SRCROOT)/Net/RtspApp/HKRtsp.cpp
+
+SRCS_sdk = \
+                $(SRCROOT)/SDK/sofia_sdk.cpp                                                 \
+                $(SRCROOT)/SDK/config.cpp
+
+SRCS_goahead = \
+                $(SRCROOT)/GoAHead/RegisterFucMng_sub.cpp                    \
+                $(SRCROOT)/GoAHead/RegisterFucMng.cpp                        \
+                $(SRCROOT)/GoAhead/WebGoAHead.cpp
+  
 
 ifeq ($(SUPPORTPTZ),ON)
     SRCS_dev += $(SRCROOT)/Devices/DevPtz.cpp
     SRCS_fun += $(SRCROOT)/Functions/Ptz.cpp
     SRCS_config += $(SRCROOT)/Configs/ConfigPTZ.cpp
 endif
+#end
 
-SRCS_gbl = $(SRCROOT)/Main/Main.cpp
+SRCS_gbl =  \
+		$(SRCROOT)/Main/Main.cpp
 
-ifeq ($(COMTRANSPIC),ON)
-	SRCS_fun += $(SRCROOT)/Functions/Comm_TransPic.cpp
+
+
+ifeq ($(XM_PRIVATE),ON)
+	SRCS_gbl += $(SRCROOT)/Third-party/xm_private.cpp
 endif
 
-ifeq ($(FACECAPTURE),ON)
-	SRCS_fun += $(SRCROOT)/Functions/FaceCapture.cpp
-	SRCS_fun += $(SRCROOT)/Functions/FaceMetaData.cpp
+
+ifeq ($(CLOUD_PLATFORM),ON)
+	SRCS_gbl += $(SRCROOT)/Third-party/cloud_platform.cpp
 endif
 
-ifeq ($(VOICEPROMPTS),ON)
-	SRCS_fun += $(SRCROOT)/Functions/VoicePrompts.cpp
+ifeq ($(HSDP2P),ON)
+	SRCS_gbl += $(SRCROOT)/Intervideo/hsd/src/NPC_NET_CurlHttp.cpp \
+				$(SRCROOT)/Intervideo/hsd/src/NPC_UMSP_OTAUpgrade.cpp
+else ifeq ($(HSDP2PCLOUDSTORAGE), ON)
+	SRCS_gbl += $(SRCROOT)/Intervideo/hsd/src/NPC_NET_CurlHttp.cpp \
+				$(SRCROOT)/Intervideo/hsd/src/NPC_UMSP_OTAUpgrade.cpp
 endif
 
-ifeq ($(CUSTOMSNAP),ON)
-	SRCS_fun += $(SRCROOT)/Functions/CustomSnap.cpp
+#libcurl
+ifeq ($(LIBCURL),ON)
+	SRCS_gbl += $(SRCROOT)/Net/Curl/CurlHttp.cpp
 endif
 
-ifeq ($(HTTP_SNAP),ON)
-	SRCS_fun += $(SRCROOT)/Functions/HttpSnap.cpp
+ifeq ($(HDMPCLOUD),ON)
+	SRCS_gbl += $(SRCROOT)/Functions/InfoReporting.cpp
 endif
 
-ifeq ($(ZBARQRCODE_WIFI),ON)
-	SRCS_fun += $(SRCROOT)/Functions/ZbarQRcodeScan.cpp
+ifeq ($(MQTT_CLIENT),ON)
+	SRCS_gbl += $(SRCROOT)/Net/MQTTClient/PahoMQTTClient.cpp
 endif
 
-ifeq ($(WIFI_QUICKCONNECT),ON)
-	SRCS_fun += $(SRCROOT)/Functions/WifiQuickConnect.cpp
+ifeq ($(RTMP_CLIENT),ON)
+	SRCS_gbl += $(SRCROOT)/Net/RtmpClient/RtmpClientThread.cpp
 endif
 
-ifeq ($(SIGNALINKS_WIFI),ON)
-	SRCS_fun += $(SRCROOT)/Functions/SignaLinksWifiModules.cpp
+ifeq ($(ACCUMSMART),ON)
+	SRCS_gbl += $(SRCROOT)/Intervideo/accumsmart/AccumSmartThread.cpp
 endif
 
-ifeq ($(BLUETOOTH_WIFI),ON)
-	SRCS_fun += $(SRCROOT)/Functions/Bluetooth.cpp
-endif
-
-ifeq ($(INTERCOM_SERVER),ON)
-	SRCS_fun += $(SRCROOT)/Functions/IntercomServer.cpp
-endif
-
-ifeq ($(COOLVIEW),ON)
-	SRCS_fun += $(SRCROOT)/Functions/Minimad.cpp
-endif
-
-ifeq ($(SUPPLYLIGHT),ON)
-	SRCS_fun += $(SRCROOT)/Functions/Temperature.cpp
-endif
+#4g
+SRCS_gbl += $(SRCROOT)/Functions/JiMiMobileNetworkManageThread.cpp

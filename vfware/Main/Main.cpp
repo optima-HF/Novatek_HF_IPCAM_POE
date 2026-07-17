@@ -75,7 +75,7 @@ extern "C" {
 #endif
 
 #ifdef __INTERVIDEO_
- #include "../Intervideo/InterVideo.h"
+    #include "../Intervideo/InterVideo.h"
 #endif
 
 #ifdef ZBAR_QR_CODE_WIFI
@@ -96,6 +96,22 @@ extern "C" {
 #include "Functions/SignaLinksWifiModules.h"
 #endif
 
+#ifdef SHARPI //OTA
+#include "../Intervideo/sharpi/SharpIOTA.h"
+#endif
+
+#ifdef TIANYING 
+#include "../Intervideo/tiany/TianyVideo.h"
+#endif
+
+#ifdef ACCUMSMART
+#include "../Intervideo/accumsmart/AccumSmartThread.h"
+#endif
+
+#ifdef HSDP2P_CLOUD_OTA
+#include "../Intervideo/hsd/Head/NPC_UMSP_OTAUpgrade.h"
+#endif
+
 #ifdef DEF_CONSOLE_REDIRECT
 #include "APIs/Backup.h"
 #endif
@@ -110,24 +126,24 @@ extern "C" {
 #endif
 
 
-SYSTEM_CAPS g_CapsEx;//
-int g_ShieldUSBDev; //usb
-SYSTEM_TIME g_StartTime; //
-extern int g_wja_log_level;//
-extern int g_wja_log_flag;//
+SYSTEM_CAPS        g_CapsEx;//
+int                    g_ShieldUSBDev;            //usb
+SYSTEM_TIME         g_StartTime;            //
+extern int                 g_wja_log_level;//
+extern int                 g_wja_log_flag;//
 static const char* web_lang_file[LANG_NR] = {
- "webEN.lang", "webCN.lang", "webCNT.lang", "webIT.lang",
- "webES.lang", "webJP.lang", "webRU.lang", "webFR.lang",
- "webDe.lang","webPT.lang","webTR.lang",
- "webPL.lang","webRO.lang","webHU.lang","webFI.lang",
- "webEE.lang","webKR.lang","webFas.lang","webDK.lang",
+    "webEN.lang", "webCN.lang", "webCNT.lang", "webIT.lang",
+    "webES.lang", "webJP.lang", "webRU.lang", "webFR.lang",
+    "webDe.lang","webPT.lang","webTR.lang",
+    "webPL.lang","webRO.lang","webHU.lang","webFI.lang",
+    "webEE.lang","webKR.lang","webFas.lang","webDK.lang",
 };
 const char * const LOG_CFG_FNAME	 = CONFIG_DIR"/LogConfig";
 
 #ifdef WIN32
 extern "C"
 {
- void InitApiLib();
+    void InitApiLib();
 }
 #elif defined(LINUX)
 void SignalFunc(int argc)
@@ -140,14 +156,14 @@ extern std::string g_strDefaultNetMask;
 extern std::string g_strDefaultGateway;
 extern int g_iFirstUseDefaultIp;
 
-int CheckJffs2File(char* file1)
+int  CheckJffs2File(char* file1)
 {
 	int ret=0;
 	FILE* fd=NULL;
- fd=fopen(file1,"rb");
+    fd=fopen(file1,"rb");
 	if(fd==NULL)		
 	{
-		infof("open faile %s \r\n",file1);
+		infof("open faile  %s \r\n",file1);
 		return 0;
 	}
 	fseek(fd,0,SEEK_END);
@@ -177,9 +193,9 @@ void FlashCheckJffs2()
 	/**********************************************************************
 	flash:
 	flashmnt
-	cmos.cfg Log Config1 
+	cmos.cfg  Log  Config1 
 	**************************************************************************/
-	//!
+
 	extern char FileLogName[VD_MAX_PATH];
 	extern char configFileFirst[VD_MAX_PATH];
 	extern char configFileSecond[VD_MAX_PATH];
@@ -248,7 +264,7 @@ static int InitSystemTime(void)
 		SysTime.second = 0;
 	}
 
-	printf("InitSystemTime:<%d:%d:%d %d:%d:%d>\n",SysTime.year,SysTime.month,SysTime.day,SysTime.hour,SysTime.minute,SysTime.second);
+	printf("InitSystemTime:<%d:%d:%d  %d:%d:%d>\n",SysTime.year,SysTime.month,SysTime.day,SysTime.hour,SysTime.minute,SysTime.second);
 
 	SystemSetCurrentTime(&SysTime);
 
@@ -258,6 +274,7 @@ static int InitSystemTime(void)
 
 int InitLog()
 {	
+
 	char Tmp[100] = {0};
 	Inifile devIniFile;
 	std::string level = DEFAULT_LOGLEVEL;
@@ -272,7 +289,7 @@ int InitLog()
 	{
 		_LogError << "\n Invalid Log Level: " << level.c_str() << _LogErrorEnd;
 		iLevel = Message::PRIO_FATAL;
-		level = DEFAULT_LOGLEVEL;
+		level  = DEFAULT_LOGLEVEL;
 	}
 	DefaultLogger().setLevel(level);//set apps log level
 #endif
@@ -307,7 +324,7 @@ static int ConsoleRedirect()
 	backupNum = 2;
 	memset(backupDevice, 0, sizeof(BACKUP_DEVICE)*2);
 	BackupGetDevices(backupDevice, &backupNum);
-	printf("BackupGetDevices m_BackupNum:%d name:<%s> name1:<%s> \n", backupNum, backupDevice[0].name,backupDevice[1].name);
+	printf("BackupGetDevices m_BackupNum:%d  name:<%s> name1:<%s> \n", backupNum, backupDevice[0].name,backupDevice[1].name);
 	
 	if (2 == backupNum)
 	{
@@ -412,23 +429,23 @@ extern std::string INI_DEFAULT_USER_PWD;
 
 CChallenger::CChallenger():m_cTimer("SwitchVga"),m_TimerAlive("KeepAlive"),m_timerNetStatus("NetStatus"),m_timerReboot("Reboottimer")
 {
- int nRet;
- m_BInitializeState = VD_FALSE;
- m_productCode = -1;
+    int nRet;
+    m_BInitializeState = VD_FALSE;
+    m_productCode = -1;
 	m_customCode = -1;
 	m_DeviceMode = 0;
- trace("CChallenger::CChallenger()>>>>>>>>>\n");
+    trace("CChallenger::CChallenger()>>>>>>>>>\n");
 
- // ScriptEngine *luaEngine = ScriptEngine::Instance();
+    // ScriptEngine *luaEngine = ScriptEngine::Instance();
 
- // nRet = luaEngine->LoadFile(PROFILE_DIR"/init.lua");
-// VFASSERT(nRet);
+    // nRet = luaEngine->LoadFile(PROFILE_DIR"/init.lua");
+//    VFASSERT(nRet);
 
- //CMOS
-// g_Cmos.Initialize(); //jsk
+    //CMOS
+//    g_Cmos.Initialize(); //jsk
 
- OnStartAlive();//challengerdsp
- OnKeepAlive(0);
+    OnStartAlive();//challengerdsp
+    OnKeepAlive(0);
 }
 
 CChallenger::~CChallenger()
@@ -462,41 +479,60 @@ void CChallenger::Initialize(int argc, char * argv[])
 	ConsoleRedirect();
 #endif
 
- //setbuf(stdout, NULL);//0
- AppConfig * pAppConfig = AppConfig::instance();
+    //setbuf(stdout, NULL);//0
+    AppConfig * pAppConfig = AppConfig::instance();
 	#ifdef _FUN_SD_RECORD
 	&g_SdRecord;
 	#endif
 #if 0
- int iLanguage = 1;//SystemGetUILanguage(); 
+    /*  */
+    int  iLanguage = 1;//SystemGetUILanguage(); 
 
- int iSupportLan = pAppConfig->getNumber("Global.Language", 0x87);
- int iDefaultLan = pAppConfig->getNumber("Global.LanguageDefault", 0x0);
+    int iSupportLan = pAppConfig->getNumber("Global.Language", 0x87);
+    int iDefaultLan = pAppConfig->getNumber("Global.LanguageDefault", 0x0);
 	printf ("[%s][%d]Start #############################\n", __FILE__, __LINE__);
- if (!(iSupportLan & (1<<iLanguage)))
- {
- printf("not support the language = %d\r\n",iLanguage);
- 
- for (int i=0;i<10;i++)
- {
- SystemSetUILanguage((ui_language_t)iDefaultLan);
- if ((ui_language_t)iDefaultLan != SystemGetUILanguage())
- {
- printf("###SystemSetUILanguage failed,iDefaultLan = %d\r\n",iDefaultLan);
- SystemMsSleep(10);
- }
- else
- {
- break;
- }
- }
- }
+    /*  */
+    if (!(iSupportLan & (1<<iLanguage)))
+    {
+        printf("not support the language = %d\r\n",iLanguage);
+            
+        /*  */
+        for (int i=0;i<10;i++)
+        {
+            SystemSetUILanguage((ui_language_t)iDefaultLan);
+            if ((ui_language_t)iDefaultLan != SystemGetUILanguage())
+            {
+                printf("###SystemSetUILanguage failed,iDefaultLan  =  %d\r\n",iDefaultLan);
+                SystemMsSleep(10);
+            }
+            else
+            {
+                break;
+            }
+        }
+    }
 #endif
 
- g_ShieldUSBDev = (int)pAppConfig->getNumber("Global.Hardware.usbbackupdev", 1);
+    g_ShieldUSBDev = (int)pAppConfig->getNumber("Global.Hardware.usbbackupdev", 1);
 
- int totalsize = (int)pAppConfig->getNumber("Global.Memory.PacketBufSize", PKT_KILOS_DEFAULT) * 1024;
+    int totalsize = (int)pAppConfig->getNumber("Global.Memory.PacketBufSize", PKT_KILOS_DEFAULT) * 1024;
 
+#if defined(TUYAP2P)
+	totalsize = 6 * 1024 *1024;//6M
+#endif
+
+#if defined(HSDP2P) 
+
+	if(get_support_qrcode() > 0)
+	{
+		if (totalsize > 6 * 1024 *1024)
+			totalsize = 6 * 1024 *1024;//6M
+	}
+#endif
+
+#if defined(TIANYING)
+	totalsize = 5 * 1024 *1024;//5M
+#endif
 #if defined(PLATFORM_FH885XV310)
 	totalsize = 5 * 1024 *1024;
 #endif
@@ -506,22 +542,82 @@ void CChallenger::Initialize(int argc, char * argv[])
 #endif
 
 #ifdef FACE_CAPTURE
- int increaseSize = 20480*1024;
- printf ("Face function, increase memory %dKB, old size:<%d>\n",increaseSize/1024,totalsize);
- totalsize += increaseSize;//bufferadd by hgj@2020.4.13
+    int increaseSize = 20480*1024;
+    printf ("Face function, increase memory %dKB, old size:<%d>\n",increaseSize/1024,totalsize);
+    totalsize += increaseSize;//bufferadd by hgj@2020.4.13
 #endif
 
-#if defined(HIFOCUS)
+#if defined(JIUANYS) || defined(TUTK)
+	int productCode = -1;
+	int customCode = -1;
+	GetProductInfo(productCode,customCode);
+	
+	printf("\033[1;31m func:%s line:%d  productCode,customCode:%d - %d\n\033[0m",__func__,__LINE__,productCode,customCode);
+	if(productCode == 136 && (customCode == 4 || customCode ==5 || customCode == 6 || customCode == 7 || customCode == 8))
+	{
+		totalsize = 5 * 1024 *1024;
+	}
+	else if(productCode == 123 &&(customCode == 2  ))
+	{
+		totalsize = 5 * 1024 *1024;
+	}
+	else if(productCode == 142 &&(customCode == 1 || customCode == 2 ))
+	{
+		totalsize = 5 * 1024 *1024;
+	}
+	else if(productCode == 323 && (customCode == 1))
+	{
+		totalsize = 5 * 1024 *1024;
+	}
+	else if(productCode == 323 && (customCode == 2 || customCode == 3))
+	{
+		totalsize = 5 * 1024 *1024;
+	}
+	else if(productCode == 354 && (customCode == 2 || customCode == 3))
+	{
+		totalsize = 5 * 1024 *1024;
+	}
+	else
+	{
+		totalsize = 4 * 1024 *1024;
+	}
+
+#elif defined(EDMPCLOUD)	
+	totalsize = 8 * 1024 *1024;
+#elif defined(HIFOCUS)
 	totalsize = 8 * 1024 *1024;
 #endif
 
-	SystemShell("echo \"nameserver 114.114.114.114 \" > /tmp/resolv.conf" );
-	SystemShell("echo \"nameserver 2001:4860:4860::8888 \" >> /tmp/resolv.conf" );// Google ipv6 DNS
+	SystemShell("echo \"nameserver 114.114.114.114 \" > /tmp/resolv.conf"  );
+	SystemShell("echo \"nameserver 2001:4860:4860::8888 \" >> /tmp/resolv.conf"  );// Google ipv6 DNS
 #ifdef WEBSOCKET_SERVER
-#if defined(HIFOCUS)
-	if((access("/mnt/mtd/web.crt", F_OK) != 0) || (access("/mnt/mtd/web.key", F_OK) != 0) || (access("/mnt/mtd/ca.crt", F_OK) != 0)
-	 || (access("/mnt/mtd/WebKeyFlag", F_OK) != 0))
+#if 0 //#ifdef EDMPCLOUD
+	if (access("/mnt/mtd/ca_cert.crt", F_OK) == 0)
 	{
+		SystemShell("cp /mnt/mtd/ca_cert.crt /mnt/mtd/ser_cert.crt /mnt/mtd/ser_private.key /var");
+	}
+	else
+	{
+		printf("certificate not exist, generates now\n");
+		// g_MbedtlsTool.generate_keys_and_cert_v2("/mnt/mtd/ca_cert.crt", "/mnt/mtd/ser_cert.crt", "/mnt/mtd/ser_private.key", "/mnt/mtd/ser_public.key");
+		if (access("/mnt/mtd/ca_cert.crt", F_OK) == 0)
+		{
+			g_RtsOpensslTool.aes_encrypt_decrypt_file("/mnt/mtd/ser_private.key",1);
+			g_RtsOpensslTool.aes_encrypt_decrypt_file("/mnt/mtd/ca_private.key",1);
+			SystemShell("cp /mnt/mtd/ca_cert.crt /mnt/mtd/ser_cert.crt /mnt/mtd/ser_private.key /var");
+		}		
+	}
+
+	if(access("/var/ser_private.key", F_OK) == 0)
+	{
+		g_RtsOpensslTool.aes_encrypt_decrypt_file("/var/ser_private.key",2);
+	}
+#else
+	#if defined(HIFOCUS)
+	if((access("/mnt/mtd/web.crt", F_OK) != 0) || (access("/mnt/mtd/web.key", F_OK) != 0) || (access("/mnt/mtd/ca.crt", F_OK) != 0)
+	   || (access("/mnt/mtd/WebKeyFlag", F_OK) != 0))
+	{
+		// 
 		std::string CaCertFile = "/var/ca.crt";
 		std::string CakeyFile = "/var/ca.key";		
 		std::string certFile = "/var/web.crt";
@@ -542,43 +638,58 @@ void CChallenger::Initialize(int argc, char * argv[])
 
 		if (access("/mnt/mtd/web.crt", F_OK) == 0)
 		{
+			// SystemShell("cp /mnt/mtd/ca.crt /mnt/mtd/web.crt /mnt/mtd/web.key /var");
 		}
 		else if (access("/mnt/custom/ca.crt", F_OK) == 0)
 		{
-			SystemShell("cp /mnt/custom/ca.crt /mnt/custom/web.crt /var");
+			SystemShell("cp /mnt/custom/ca.crt  /mnt/custom/web.crt /var");
 			aes_decrypt_file("/mnt/custom/web.key", "/var/web.key", NULL,NULL);
 		}
 	}
 	else
 	{
+	
 		SystemShell("cp /mnt/mtd/ca.crt /mnt/mtd/web.crt /mnt/mtd/web.key /var");
 	}
-#endif
+	#else
+		// SystemShell("rm /mnt/mtd/web.key /mnt/mtd/web.crt -rf");
+		if (access("/mnt/mtd/web.crt", F_OK) == 0)
+		{
+			SystemShell("cp /mnt/custom/ca.crt /mnt/mtd/web.crt /mnt/mtd/web.key /var");
+		}
+		else if (access("/mnt/custom/ca.crt", F_OK) == 0)
+		{
+			SystemShell("cp /mnt/custom/ca.crt  /mnt/custom/web.crt /var");
+			aes_decrypt_file("/mnt/custom/web.key", "/var/web.key", NULL,NULL);
+		}
+	#endif
+
+#endif /*EDMPCLOUD*/
 #endif /*WEBSOCKET_SERVER*/
- CPacketManager::config(totalsize, PKT_PAGE_SIZE);
+    CPacketManager::config(totalsize, PKT_PAGE_SIZE);
 	printf ("################################totalsize = %d\n", totalsize);
 	CPacketManager::MemoryDelay(true);
- //!packet
- //!
+    //!packet
+
 #ifdef _DISALBE_PACKET_MEMORY_DELAY
- CPacketManager::MemoryDelay(false);
+    CPacketManager::MemoryDelay(false);
 #endif
 
- g_strDefaultHostIp = pAppConfig->getString("Global.DefaultHostIp", DEFAULT_HOST_IP);
- g_strDefaultNetMask = pAppConfig->getString("Global.DefaultNetMask", DEFAULT_SUBMASK);
- g_strDefaultGateway = pAppConfig->getString("Global.DefaultGateway", DEFAULT_GATEWAY);
+    g_strDefaultHostIp  = pAppConfig->getString("Global.DefaultHostIp", DEFAULT_HOST_IP);
+    g_strDefaultNetMask = pAppConfig->getString("Global.DefaultNetMask", DEFAULT_SUBMASK);
+    g_strDefaultGateway = pAppConfig->getString("Global.DefaultGateway", DEFAULT_GATEWAY);
 
- g_iFirstUseDefaultIp = (int)pAppConfig->getNumber("Global.UseDefaultIP", 1);
+    g_iFirstUseDefaultIp = (int)pAppConfig->getNumber("Global.UseDefaultIP", 1);
 
 	g_TimerManager.Start();
- g_ThreadManager.RegisterMainThread(ThreadGetID()); // 
+    g_ThreadManager.RegisterMainThread(ThreadGetID());    // 
 
 
 	ICaptureManager::instance()->start();
 
 // 2021.05.21 g_DeviceManager.Start();g_Config.initialize();
 #if 1 //g_DeviceManager, modify by hgj@2021.4.29
-	g_Config.initialize(); //	
+	g_Config.initialize();        //	
 	//g_DeviceManager.Start();//g_Config.initialize
 	// start set log level
 	InitLog();
@@ -589,7 +700,7 @@ void CChallenger::Initialize(int argc, char * argv[])
 	InitLog();
 
 	//!logo
-	g_Config.initialize(); //
+	g_Config.initialize();        //
 #endif
 
 #ifdef DBG_PROXY
@@ -602,65 +713,70 @@ void CChallenger::Initialize(int argc, char * argv[])
 #endif
 
 	/* IDID
-	 */
-	GetAuthority(N_SYS_CH); //added by wyf on 091208 
-	g_userManager.start(); // 
-	GetAuthority(ICaptureManager::instance()->GetLogicChnNum()); //added by wyf on 091208 
-	g_General.Start(); //
+
+	GetAuthority(N_SYS_CH); //added by wyf on 091208     
+	g_userManager.start();        // 
+	GetAuthority(ICaptureManager::instance()->GetLogicChnNum()); //added by wyf on 091208     
+	g_General.Start();            //
 
 #if 0
 	//RESET ,added by billhe at 2009-8-28
 	if (CONFIG_RESUME_YES == SystemGetConfigResume())
 	{
-	 g_Config.SetDefaultConfig(DEFAULT_CFG_ALL); //
+	    g_Config.SetDefaultConfig(DEFAULT_CFG_ALL); //
 		g_userManager.setDefaultPwd();
-	 Reboot();
+	    Reboot();
 	}
 #endif
 
 	g_Camera.Start();
 
 	//ICaptureManager::instance();
- 	g_Log.Init();
+   	g_Log.Init();
 	
- //GUI
- g_userManager.start(); // 
+    //GUI
+    g_userManager.start();        // 
 	g_localUser.login(INI_DEFAULT_USER_NAME, INI_DEFAULT_USER_PWD, "WEB");	// login as dbg usr
 
- 	g_Encode.Start(); /*!< */
+
+  	g_Encode.Start();            /*!<  */
 
 	//g_Encode.Start(),,,add by hgj@2022.6.9
 	CDevCapture::getManager()->Start();
 
- SYSTEM_TIME time;
- DHTIME exittime;
- uchar exitstate;
 
- char version[32];
- CVersion::instance()->GetVersion(version, sizeof(version));
+    SYSTEM_TIME time;
+    DHTIME exittime;
+    uchar exitstate;
+
+    char version[32];
+
+    CVersion::instance()->GetVersion(version, sizeof(version));
 
 
- g_Cmos.GetExitTime(&exittime);
- exitstate = g_Cmos.GetExitState();
+
+    g_Cmos.GetExitTime(&exittime);
+    exitstate = g_Cmos.GetExitState();
 	if(exitstate==1)
 	{
-	//!
+
 		 g_Log.Append(LOG_SHUT, SHUT_ERROR);
 	}
 
- g_Cmos.SetExitState(1);
 
- g_AudioManager.init();	
+    g_Cmos.SetExitState(1);
 
- g_DriverManager.Start(); //;; Add by yuxy 2006-12-18
+    g_AudioManager.init();	
 
-// g_Console.Start(); //
+    g_DriverManager.Start();            //;; Add by yuxy 2006-12-18
+
+//    g_Console.Start();            //
 #ifdef COM_TRANS_PIC
- g_Comm.Start(); //
+    g_Comm.Start();                //
 #endif
 
-	g_AutoMaintain.Start(); //
-	g_Daylight.Start(); //
+	g_AutoMaintain.Start();     //
+	g_Daylight.Start();            //
 
 
 #ifndef SYS_NO_RECORD
@@ -674,29 +790,29 @@ void CChallenger::Initialize(int argc, char * argv[])
 	}
 	else
 	{
- 	g_Record.Start(); //, 
+    	g_Record.Start();            //, 
 	}
 	#endif
 #endif
 
 #ifdef ENC_SUPPORT_SNAPSHOT //
- g_Snap.start();
+    g_Snap.start();
 #endif
 #ifdef ENC_SUPPORT_CUSTOMTOMSNAP
 	g_CustomSnap.Start();
 #endif
 
- g_Alarm.Start(); //
+    g_Alarm.Start();            //
 
 	//IPC ilena zhou 2010-06-18
- g_DriverManager.StartHddAlm(); //;
+    g_DriverManager.StartHddAlm();        //;
 
- g_NetApp.Start(); //
+    g_NetApp.Start();      //
 
 	if(!g_Challenger.GetDevMode())
 	{
 		printf("factory mode,start net module !!! \n");
-		g_Net.Run(0, NULL); //start net module
+		g_Net.Run(0, NULL);            //start net module
 	}
 	else
 	{
@@ -704,7 +820,9 @@ void CChallenger::Initialize(int argc, char * argv[])
 	}
 
 
- // httpd
+    //
+    // httpd
+    //
 //#ifndef USE_INTERNAL_HTTPD
 #if 0
 #ifdef IPC_x86
@@ -712,24 +830,29 @@ void CChallenger::Initialize(int argc, char * argv[])
 #endif
 #if 1
 	systemCall("cp /mnt/custom/test.key /mnt/custom/test.crt /mnt/custom/ca.crt /var");
- WebStart(8080, CConfigNetCommon::getLatest().TCPPort,
- CConfigLocation::getLatest().iLanguage, "/var/web",
- web_lang_file[MIN(CConfigLocation::getLatest().iLanguage, LANG_NR - 1)]);
+    WebStart(8080, CConfigNetCommon::getLatest().TCPPort,
+        CConfigLocation::getLatest().iLanguage, "/var/web",
+        web_lang_file[MIN(CConfigLocation::getLatest().iLanguage, LANG_NR - 1)]);
 #else
- WebStart(CConfigNetCommon::getLatest().HttpPort, CConfigNetCommon::getLatest().TCPPort,
- CConfigLocation::getLatest().iLanguage, WEB_DIR,
- web_lang_file[MIN(CConfigLocation::getLatest().iLanguage, LANG_NR - 1)]);
+    WebStart(CConfigNetCommon::getLatest().HttpPort, CConfigNetCommon::getLatest().TCPPort,
+        CConfigLocation::getLatest().iLanguage, WEB_DIR,
+        web_lang_file[MIN(CConfigLocation::getLatest().iLanguage, LANG_NR - 1)]);
 #endif
 #endif
 
- g_DriverManager.NotifyHDDState();
+
+    g_DriverManager.NotifyHDDState();
+
+#ifdef ACCUMSMART
+	CAccumSmartThread::getInstance()->Start();
+#endif
 
 #ifdef __INTERVIDEO_ 
- g_InterVideo.Start(0, NULL);
+    g_InterVideo.Start(0, NULL);
 #endif
 
 #ifdef FACE_CAPTURE
- g_FaceCapture.Start();
+    g_FaceCapture.Start();
 #endif
 
 #ifdef ZBAR_QR_CODE_WIFI // ZBARQRCODE
@@ -747,6 +870,15 @@ void CChallenger::Initialize(int argc, char * argv[])
 	g_SignaLinksWifiModule.Start();
 #endif
 
+#ifdef SHARPI //OTA
+	g_SharpIOTAThread.Start();
+#endif
+
+
+#ifdef TIANYING //sd
+	g_tianyvideoThread.Start();
+#endif
+
 #ifdef RTMP_CLIENT		
 	g_CRtmpClientThread.Start();
 #endif
@@ -755,125 +887,135 @@ void CChallenger::Initialize(int argc, char * argv[])
 	motor_init_AF();
 #endif
 
-#ifdef FUNC_MUTILINE_TITLE
- for (int i = 0; i < g_nCapture; i++)
- {
- g_Encode.SetTimeChannelTitle(OSD_OVERLAY_TITLE, i);
- g_Encode.SetTimeChannelTitle(OSD_OVERLAY_TIME, i);
- g_Encode.SetTimeChannelTitle(OSD_OVERLAY_MULTINFO, i);
-		g_Encode.SetTimeChannelTitle(OSD_OVERLAY_CUSTOM, i);
- }
+#ifdef HSDP2P_CLOUD_OTA
+	pthread_t td_upgrade;
+	pthread_create(&td_upgrade,NULL,Deal_upgrade_check,NULL);
+	pthread_detach(td_upgrade);
 #endif
- infof("Challenger[%s] Shut Down at Local Time %d/%d/%d %02d:%02d:%02d with state[%d]\n",version,
- exittime.year + 2000, exittime.month, exittime.day, exittime.hour, exittime.minute, exittime.second, exitstate);
- SystemGetCurrentTime(&time);
- infof("Challenger[%s] Launched at Local Time %d/%d/%d %02d:%02d:%02d!\n",version,
- time.year, time.month, time.day, time.hour, time.minute, time.second);
 
- m_TimerAlive.Stop();
- g_Challenger.g_UpgradeOK = FALSE;
+
+#ifdef FUNC_MUTILINE_TITLE
+    for (int i = 0; i < g_nCapture; i++)
+    {
+        g_Encode.SetTimeChannelTitle(OSD_OVERLAY_TITLE, i);
+        g_Encode.SetTimeChannelTitle(OSD_OVERLAY_TIME, i);
+        g_Encode.SetTimeChannelTitle(OSD_OVERLAY_MULTINFO, i);
+		g_Encode.SetTimeChannelTitle(OSD_OVERLAY_CUSTOM, i);
+    }
+#endif
+
+    infof("Challenger[%s] Shut Down at Local Time %d/%d/%d %02d:%02d:%02d with state[%d]\n",version,
+        exittime.year + 2000, exittime.month, exittime.day, exittime.hour, exittime.minute, exittime.second, exitstate);
+
+    SystemGetCurrentTime(&time);
+    infof("Challenger[%s] Launched at Local Time %d/%d/%d %02d:%02d:%02d!\n",version,
+        time.year, time.month, time.day, time.hour, time.minute, time.second);
+
+
+    m_TimerAlive.Stop();
+    g_Challenger.g_UpgradeOK = FALSE;
 	
- trace("%s", g_ThreadManager.DumpThreads().c_str());
- 
- m_BInitializeState = VD_TRUE;
+    trace("%s", g_ThreadManager.DumpThreads().c_str());
+    
+    m_BInitializeState = VD_TRUE;
 
 }
 
 
 void CChallenger::WriteAesKeyToOTP()
 {
- /// XXX holy 2026-03-18
-	// SecureBootManager OTP
- const char *kOtpMarkFile = "/mnt/mtd/CheckOTP";
- const int kOtpSlotId = 3;
- SecureBootManager sbm;
- if (!sbm.openDevice()) {
- printf("[OTP] open device failed, skip otp init\n");
- return;
- }
+    /// XXX holy 2026-03-18
+	//  SecureBootManager OTP
+    const char *kOtpMarkFile = "/mnt/mtd/CheckOTP";
+    const int kOtpSlotId = 3;
+    SecureBootManager sbm;
+    if (!sbm.openDevice()) {
+        printf("[OTP] open device failed, skip otp init\n");
+        return;
+    }
 
- OTP_KEY_S otp_key;
- memset(&otp_key, 0, sizeof(otp_key));
- if (!sbm.readOtpKey(kOtpSlotId, &otp_key)) {
- printf("[OTP] read key(id=%d) failed, skip otp write\n", kOtpSlotId);
- return;
- }
+    OTP_KEY_S otp_key;
+    memset(&otp_key, 0, sizeof(otp_key));
+    if (!sbm.readOtpKey(kOtpSlotId, &otp_key)) {
+        printf("[OTP] read key(id=%d) failed, skip otp write\n", kOtpSlotId);
+        return;
+    }
 
- printf("Read OTP key(before write) id=%d value:", otp_key.id);
- bool all_zero = true;
- for (int j = 0; j < 16; ++j) {
- if (((unsigned char)otp_key.key[j]) != 0x00) {
- all_zero = false;
- }
- }
- for (int j = 0; j < 16; ++j) {
- printf("%02x ", (unsigned char)otp_key.key[j]);
- }
- printf("\n");
+    printf("Read OTP key(before write) id=%d value:", otp_key.id);
+    bool all_zero = true;
+    for (int j = 0; j < 16; ++j) {
+        if (((unsigned char)otp_key.key[j]) != 0x00) {
+            all_zero = false;
+        }
+    }
+    for (int j = 0; j < 16; ++j) {
+        printf("%02x ", (unsigned char)otp_key.key[j]);
+    }
+    printf("\n");
 
- // key 0
- if (!all_zero && access(kOtpMarkFile, F_OK) == 0) {
- printf("[OTP] mark exists and key is not zero, skip writing\n");
- return;
- }
+    //  key  0
+    if (!all_zero && access(kOtpMarkFile, F_OK) == 0) {
+        printf("[OTP] mark exists and key is not zero, skip writing\n");
+        return;
+    }
 
- // key 0
- if (!all_zero) {
- FILE *mark = fopen(kOtpMarkFile, "w");
- if (mark != NULL) {
- fclose(mark);
- printf("[OTP] key already programmed, created mark file\n");
- } else {
- printf("[OTP] key already programmed, create mark file failed\n");
- }
- return;
- }
+    // key  0
+    if (!all_zero) {
+        FILE *mark = fopen(kOtpMarkFile, "w");
+        if (mark != NULL) {
+            fclose(mark);
+            printf("[OTP] key already programmed, created mark file\n");
+        } else {
+            printf("[OTP] key already programmed, create mark file failed\n");
+        }
+        return;
+    }
 
- if (!sbm.writeRandomOtpKey(kOtpSlotId)) {
- printf("[OTP] write random key failed, keep running without mark\n");
- return;
- }
+    if (!sbm.writeRandomOtpKey(kOtpSlotId)) {
+        printf("[OTP] write random key failed, keep running without mark\n");
+        return;
+    }
 
- memset(&otp_key, 0, sizeof(otp_key));
- if (sbm.readOtpKey(kOtpSlotId, &otp_key)) {
- printf("Read OTP key(after write) id=%d value:", otp_key.id);
- for (int j = 0; j < 16; ++j) {
- printf("%02x ", (unsigned char)otp_key.key[j]);
- }
- printf("\n");
- }
+    memset(&otp_key, 0, sizeof(otp_key));
+    if (sbm.readOtpKey(kOtpSlotId, &otp_key)) {
+        printf("Read OTP key(after write) id=%d value:", otp_key.id);
+        for (int j = 0; j < 16; ++j) {
+            printf("%02x ", (unsigned char)otp_key.key[j]);
+        }
+        printf("\n");
+    }
 
- FILE *mark = fopen(kOtpMarkFile, "w");
- if (mark != NULL) {
- fclose(mark);
- printf("[OTP] write success, created mark file\n");
- } else {
- printf("[OTP] write success, create mark file failed\n");
- }
+    FILE *mark = fopen(kOtpMarkFile, "w");
+    if (mark != NULL) {
+        fclose(mark);
+        printf("[OTP] write success, created mark file\n");
+    } else {
+        printf("[OTP] write success, create mark file failed\n");
+    }
 }
 
 void CChallenger::onNetStatus(uint wParam)
 {
- int nUser = 0;
+    int nUser = 0;
 	static VD_INT32 iState = 0;
 	
- for (int ii=0; ii<C_MAX_TCP_CONN_NUM; ii++)
- {
- if (g_Net.GetUser(ii)->valid())
- {
- nUser++;
- }
- }
+    for (int ii=0; ii<C_MAX_TCP_CONN_NUM; ii++)
+    {
+        if (g_Net.GetUser(ii)->valid())
+        {
+            nUser++;
+        }
+    }
 }
 
 VD_BOOL CChallenger::GetInitializeState(void)
 {
- return m_BInitializeState;
+    return m_BInitializeState;
 }
 void CChallenger::onTimerReboot(uint arg)
 {
 
- Reboot(0);
+   Reboot(0);
 }
 
 void CChallenger::OnKeepAlive(uint wParam)
@@ -886,6 +1028,7 @@ void CChallenger::OnStartAlive()
 
 }
 
+
 void CChallenger::OnStopAlive()
 {
 
@@ -893,60 +1036,64 @@ void CChallenger::OnStopAlive()
 
 void CChallenger::Cleanup()
 {
+
 	if (FALSE == g_UpgradeOK)
 	{
 		g_Config.saveFile();// modified wangqin 20070726
 	}
- g_Cmos.SetExitState(0);
- g_Record.Stop();
- g_Comm.ResetComm();
+    g_Cmos.SetExitState(0);
+    g_Record.Stop();
+    g_Comm.ResetComm();
 
 #ifdef _FUN_SD_RECORD
 	sync();
+	// #ifndef EDMPCLOUD // edmpSDota
+	#if !defined(EDMPCLOUD) && !defined(TUTK)// && !defined(HIFOCUS)
 	if (umount("/mnt/SDdir/") >= 0){
 		printf("umount success \n");
 	}else{
 		printf("umount failed \n");
 	}
+	#endif
 #endif
 }
 
 void CChallenger::Restart()
 {
- trace("Challenger is restarting...\n");
+    trace("Challenger is restarting...\n");
 #ifdef __INTERVIDEO_
- g_InterVideo.Stop(0, NULL);
+        g_InterVideo.Stop(0, NULL);
 #endif
- Cleanup();
+    Cleanup();
 	LOG_ERRPR("OnReboot\n");
- ApplicationRestart();
+    ApplicationRestart();
 }
 
 void CChallenger::Exit()
 {
- trace("Challenger is exiting...\n");
+    trace("Challenger is exiting...\n");
 #ifdef __INTERVIDEO_
- g_InterVideo.Stop(0, NULL);
+    g_InterVideo.Stop(0, NULL);
 #endif
- Cleanup();
- ApplicationExit();
+    Cleanup();
+    ApplicationExit();
 }
 
 
 void CChallenger::Shutdown()
 {
- trace("Challenger is shutting down...\n");
+    trace("Challenger is shutting down...\n");
 
 #ifdef __INTERVIDEO_
- g_InterVideo.Stop(0, NULL);
+    g_InterVideo.Stop(0, NULL);
 #endif
- Cleanup();
+    Cleanup();
 
- SYSTEM_TIME systime;
+    SYSTEM_TIME systime;
 	DHTIME dhtime;
 	SystemGetCurrentTime(&systime);
- timesys2dh(&dhtime, &systime);
- g_Cmos.SetExitTime(&dhtime);
+    timesys2dh(&dhtime, &systime);
+    g_Cmos.SetExitTime(&dhtime);
 	g_Log.Append(LOG_SHUT, 0, &dhtime, sizeof(DHTIME));
 
 	LOG_ERRPR("OnReboot\n");
@@ -956,26 +1103,27 @@ void CChallenger::Shutdown()
 
 void CChallenger::Reboot(int iSec,int Flag/*=0*/)
 {
- if (iSec > 0)
- {
- m_timerReboot.Start(this, (VD_TIMERPROC)&CChallenger::onTimerReboot, iSec*1000, 0, 0, 0);
- return;
- }
- 
- trace("vfware is rebooting...\n");
+
+    if (iSec > 0)
+    {
+        m_timerReboot.Start(this, (VD_TIMERPROC)&CChallenger::onTimerReboot, iSec*1000, 0, 0, 0);
+        return;
+    }
+        
+    trace("vfware is rebooting...\n");
 #ifdef _FUN_SD_RECORD
 	g_Record.Stop();//g_InterVideo,
 #endif
 
 #ifdef __INTERVIDEO_
- g_InterVideo.Stop(0, NULL);
+    g_InterVideo.Stop(0, NULL);
 #endif
- Cleanup();
- SYSTEM_TIME systime;
+    Cleanup();
+    SYSTEM_TIME systime;
 	DHTIME dhtime;
 	SystemGetCurrentTime(&systime);
- timesys2dh(&dhtime, &systime);
- g_Cmos.SetExitTime(&dhtime);
+    timesys2dh(&dhtime, &systime);
+    g_Cmos.SetExitTime(&dhtime);
 	g_Log.Append(LOG_REBOOT, Flag, &dhtime, sizeof(DHTIME));	
 
 	CFile m_File;
@@ -999,33 +1147,33 @@ void CChallenger::Reboot(int iSec,int Flag/*=0*/)
 #endif
 
 	LOG_ERRPR("OnReboot\n");
- SystemReboot();
+    SystemReboot();
 }
 
 void CChallenger::RebootForUsbConfig()
-{ 
- g_Cmos.SetExitState(0);
- g_Record.Stop();
- g_Comm.ResetComm();
+{    
+    g_Cmos.SetExitState(0);
+    g_Record.Stop();
+    g_Comm.ResetComm();
 
 	LOG_ERRPR("OnReboot\n");
- SystemReboot();
+    SystemReboot();
 }
 
 //added by wyf on 091209
 void CChallenger::GetAuthority(int logic_num)
 {
 //	int logic_num = ICaptureManager::instance()->GetLogicChnNum();
- 
+    
 #ifndef WIN32
-	int authNums = (2+COMMON_AUTHORITYNUMS + logic_num * 3 + 1);
+	int authNums = (2+COMMON_AUTHORITYNUMS  + logic_num * 3 + 1);
 #else
-	int authNums = (COMMON_AUTHORITYNUMS + N_SYS_CH * 4 + 1);
+	int authNums = (COMMON_AUTHORITYNUMS  + N_SYS_CH * 4 + 1);
 #endif
 
 	void *adminAuth = malloc (authNums * AUTHORITY_STRING_LEN * sizeof (char ));
- if(NULL == adminAuth)
- {
+    if(NULL == adminAuth)
+    {
  		LOG_ERRPR("No memory available to program!");
 		return ;
 	}
@@ -1041,23 +1189,23 @@ void CChallenger::GetAuthority(int logic_num)
 
 	const char *generalAdminAuthorityFront[] =
 	{
-	 "CtrlPanel", "ShutDown"
+	    "CtrlPanel", "ShutDown"
 	};
 
 	const char *generalAdminAuthorityBack[] =
 	{
-	 "RecordMode", "Backup", 
-	 "StorageManager", "PTZControl", "Account", "SysInfo", 
-	 "AlarmIO", "QueryLog", "DelLog", "SysUpgrade", 
-	 "AutoMaintain","GeneralConfig", "EncodeConfig", "RecordConfig", 
-	 "CommConfig", "NetConfig", "VideoConfig", 
-	 "PtzConfig", "OutputConfig", "DefaultConfig", "DigitalConfig"
- ,"ChannelTitle", "Talk_01"
+	    "RecordMode", "Backup", 
+	    "StorageManager", "PTZControl", "Account", "SysInfo", 
+	    "AlarmIO", "QueryLog", "DelLog", "SysUpgrade", 
+	    "AutoMaintain","GeneralConfig", "EncodeConfig", "RecordConfig", 
+	    "CommConfig", "NetConfig", "VideoConfig", 
+	    "PtzConfig", "OutputConfig", "DefaultConfig", "DigitalConfig"
+        ,"ChannelTitle", "Talk_01"
 	};
 
 	const char *generalUserAuthorityFront[] = 
 	{
-	 "CtrlPanel"
+	    "CtrlPanel"
 	};
 
 	const char *generalUserAuthorityBack[] = 
@@ -1069,6 +1217,7 @@ void CChallenger::GetAuthority(int logic_num)
 	int iUserIdx = 1;
 	uint i;
 
+
 	for(i = 0; i < sizeof(generalAdminAuthorityFront)/sizeof(generalAdminAuthorityFront[0]); i++)
 	{
 		memcpy_s((char *)adminAuth + iAdminIdx * AUTHORITY_STRING_LEN * sizeof(char),strnlen(generalAdminAuthorityFront[i],DEFAULT_LENGTH), generalAdminAuthorityFront[i], strnlen(generalAdminAuthorityFront[i],DEFAULT_LENGTH));
@@ -1076,45 +1225,46 @@ void CChallenger::GetAuthority(int logic_num)
 	}
 	for (i = 0; i < sizeof(generalUserAuthorityFront) / sizeof (generalUserAuthorityFront[0]); i++ )
 	{
-		memcpy_s((char *)userAuth + iUserIdx * AUTHORITY_STRING_LEN * sizeof(char),strnlen(generalUserAuthorityFront[i],DEFAULT_LENGTH), generalUserAuthorityFront[i], strnlen(generalUserAuthorityFront[i],DEFAULT_LENGTH));
+		memcpy_s((char *)userAuth + iUserIdx * AUTHORITY_STRING_LEN * sizeof(char),strnlen(generalUserAuthorityFront[i],DEFAULT_LENGTH),  generalUserAuthorityFront[i], strnlen(generalUserAuthorityFront[i],DEFAULT_LENGTH));
 		iUserIdx++;
 	}
 
-    snprintf((char *)adminAuth + iAdminIdx * AUTHORITY_STRING_LEN * sizeof(char), AUTHORITY_STRING_LEN, "LocalReplay");
+    snprintf((char *)adminAuth + iAdminIdx * AUTHORITY_STRING_LEN * sizeof(char),16,"LocalReplay");
     ++iAdminIdx;
-    snprintf((char *)userAuth + iUserIdx * AUTHORITY_STRING_LEN * sizeof(char), AUTHORITY_STRING_LEN, "LocalReplay");
+    snprintf((char *)userAuth + iUserIdx * AUTHORITY_STRING_LEN * sizeof(char),12,"LocalReplay");
     ++iUserIdx;
 
-    int iAdminTMP = iAdminIdx;
+    int iAdminTMP =iAdminIdx;
     int iUserTMP = iUserIdx;
 
     for(i = 1; i < (uint)(logic_num + 1); i++)
     {
-        snprintf((char *)adminAuth + iAdminTMP * AUTHORITY_STRING_LEN * sizeof(char), AUTHORITY_STRING_LEN, "Monitor_%02d", i);
+	
+        snprintf((char *)adminAuth + iAdminTMP * AUTHORITY_STRING_LEN * sizeof(char),15,"Monitor_%02d",i);
         ++iAdminIdx;
-        snprintf((char *)adminAuth + (iAdminTMP + logic_num) * AUTHORITY_STRING_LEN * sizeof(char), AUTHORITY_STRING_LEN, "Replay_%02d", i);
+        snprintf((char *)adminAuth + (iAdminTMP+logic_num )* AUTHORITY_STRING_LEN * sizeof(char),15,"Replay_%02d",i);
         ++iAdminIdx;
-        snprintf((char *)adminAuth + (iAdminTMP + logic_num * 2) * AUTHORITY_STRING_LEN * sizeof(char), AUTHORITY_STRING_LEN, "NetPreview_%02d", i);
+        snprintf((char *)adminAuth + (iAdminTMP + logic_num*2) * AUTHORITY_STRING_LEN * sizeof(char),15,"NetPreview_%02d",i);
         ++iAdminIdx;
 
-        iAdminTMP++;
+		iAdminTMP ++;
 
-        snprintf((char *)userAuth + iUserTMP * AUTHORITY_STRING_LEN * sizeof(char), AUTHORITY_STRING_LEN, "Monitor_%02d", i);
+        snprintf((char *)userAuth + iUserTMP * AUTHORITY_STRING_LEN * sizeof(char),15,"Monitor_%02d",i);
         ++iUserIdx;
-        snprintf((char *)userAuth + (iUserTMP + logic_num) * AUTHORITY_STRING_LEN * sizeof(char), AUTHORITY_STRING_LEN, "Replay_%02d", i);
+        snprintf((char *)userAuth + (iUserTMP+logic_num) * AUTHORITY_STRING_LEN * sizeof(char),15,"Replay_%02d",i);
         ++iUserIdx;
-        snprintf((char *)userAuth + (iUserTMP + logic_num * 2) * AUTHORITY_STRING_LEN * sizeof(char), AUTHORITY_STRING_LEN, "NetPreview_%02d", i);
+        snprintf((char *)userAuth + (iUserTMP + logic_num*2) * AUTHORITY_STRING_LEN * sizeof(char),15,"NetPreview_%02d",i);
         ++iUserIdx;
 
-        iUserTMP++;
+		iUserTMP ++;
     }
 
-	for(i = 0; i < sizeof(generalAdminAuthorityBack) / sizeof (generalAdminAuthorityBack[0]); i++)
+	for(i = 0;  i < sizeof(generalAdminAuthorityBack) / sizeof (generalAdminAuthorityBack[0]); i++)
 	{
 		memcpy_s((char *)adminAuth+ iAdminIdx* AUTHORITY_STRING_LEN * sizeof(char),strnlen(generalAdminAuthorityBack[i],DEFAULT_LENGTH), generalAdminAuthorityBack[i],strnlen(generalAdminAuthorityBack[i],DEFAULT_LENGTH));
 		++iAdminIdx;
-	} 
-	for(i = 0; i < sizeof(generalUserAuthorityBack) / sizeof (generalUserAuthorityBack[0]); i++)
+	}    
+	for(i = 0;  i < sizeof(generalUserAuthorityBack) / sizeof (generalUserAuthorityBack[0]); i++)
 	{
 		if(strnlen(generalUserAuthorityBack[i],DEFAULT_LENGTH) > 0)
 		{
@@ -1123,9 +1273,9 @@ void CChallenger::GetAuthority(int logic_num)
 		}
 	}
 
- CUserManager::config(0, 4, CONFIG_DIR"/Account1", CONFIG_DIR"/Account2", DATA_DIR"Account",
- (char (*)[AUTHORITY_STRING_LEN])adminAuth, iAdminIdx-1,
- (char (*)[AUTHORITY_STRING_LEN])userAuth, iUserIdx-1);
+    CUserManager::config(0, 4, CONFIG_DIR"/Account1", CONFIG_DIR"/Account2", DATA_DIR"Account",
+                        (char (*)[AUTHORITY_STRING_LEN])adminAuth, iAdminIdx-1,
+                        (char (*)[AUTHORITY_STRING_LEN])userAuth, iUserIdx-1);
 	
 	free(adminAuth);
 	free(userAuth);
@@ -1134,38 +1284,40 @@ void CChallenger::GetAuthority(int logic_num)
 
 int cmdpopen(const char *cmd)
 {
- char result_buf[1024]={0}, command[1024]={0};
- int rc = 0; // 
- FILE *fp = NULL;
+    char result_buf[1024]={0}, command[1024]={0};
+    int rc = 0; // 
+    FILE *fp = NULL;
 
 	if (NULL == cmd)
 	{
 		printf("\r Parameter is invalid.\n");
 		return -1;
 	}
- /*buf*/
- snprintf(command, sizeof(command), cmd);
- fp = popen(command, "r");
- if(NULL == fp)
- {
- printf("\r %s popen fail\n", __func__);
- return 1;
- }
- 
- while(fgets(result_buf, sizeof(result_buf), fp) != NULL)
- {
+    /*buf*/
+    snprintf(command, sizeof(command), cmd);
+    /**/
+    fp = popen(command, "r");
+    if(NULL == fp)
+    {
+        printf("\r %s popen fail\n", __func__);
+        return 1;
+    }
+   
+    while(fgets(result_buf, sizeof(result_buf), fp) != NULL)
+    {
 		usleep(100*1000);
- }
- 
- rc = pclose(fp);
- 
- if(-1 == rc)
- {
+    }
+  
+    /**/
+    rc = pclose(fp);
+   
+    if(-1 == rc)
+    {
 		perror("command close file fail");
- return 1;
- }
+        return 1;
+    }
 
- return 0;
+    return 0;
 }
 
 
@@ -1212,7 +1364,7 @@ static int IPCAM_ModLogoPic()
 	return 0;
 }
 
-#define VFWARE_VERSION "V1.00.000"
+#define VFWARE_VERSION  "V1.00.000"
 extern "C" char * BSP_GetVersion(void);
 #ifdef RTSPNEW
 extern "C" char * RTSPCodeVersion(void);
@@ -1223,9 +1375,9 @@ void print_VersionInfo(void)
 {
 	printf("\nversion info:\n");
 	printf("\tvfware :%s\n", VFWARE_VERSION);
-//	printf("\tBSP :%s\n", BSP_GetVersion());
+//	printf("\tBSP    :%s\n", BSP_GetVersion());
 #ifdef RTSPNEW
-	printf("\tRtsp :%s\n", RTSPCodeVersion());
+	printf("\tRtsp   :%s\n", RTSPCodeVersion());
 #endif
 }
 void get_log_set(const char * filename)
@@ -1254,16 +1406,40 @@ void get_log_set(const char * filename)
 #endif
 }
 
-void SignalHander(int n,siginfo_t *siginfo,void *myact)
+void SignalHander(int n,siginfo_t  *siginfo,void *myact)
 {
-	printf("main.cpp signal number:%d\n",n);/** **/
+	printf("main.cpp signal number:%d\n",n);/**  **/
 	printf("siginfo signo:%d\n",siginfo->si_signo); /** siginfo **/
-	printf("siginfo errno:%d\n",siginfo->si_errno); /** **/
-	printf("siginfo code:%d\n",siginfo->si_code); /** **/
+	printf("siginfo errno:%d\n",siginfo->si_errno); /**  **/
+	printf("siginfo code:%d\n",siginfo->si_code);   /** **/
 
 	printf("Destory Watchdog\n");
 	WatchdogDestory();
+	#ifdef JIUANYS
+	{
+		char saveCMD[256];
+		int ID = -1;
+		for (int i = 0; i < 3; i++)//
+		{
+			ID = SystemGetPID("iot.Daemon");
+			if(ID != -1)
+			{
+				break;
+			}
+			sleep(1);
+		}
+		if(ID != -1)
+		{
+			memset(&saveCMD, 0, sizeof(saveCMD));
+			snprintf(saveCMD, sizeof(saveCMD)-1, "kill -9 %d", ID);
+			printf("func:%s line:%d saveCMD:%s \n\033[0m",__func__,__LINE__,saveCMD);
+			SystemShell(saveCMD);
+		}
 
+	}
+	#endif
+
+	//,
 	remove("persondet.nbg");
 	remove("persondet_ebike.nbg");
 	//SystemShell("rm -rf /mnt/custom/voice");
@@ -1280,8 +1456,8 @@ void SignalHander(int n,siginfo_t *siginfo,void *myact)
 	g_InterVideo.Stop(0, NULL);
 #endif
 	g_Config.saveFile();
- g_Cmos.SetExitState(0);
- g_Record.Stop();
+    g_Cmos.SetExitState(0);
+    g_Record.Stop();
 	SYSTEM_TIME systime;
 	DHTIME dhtime;
 	SystemGetCurrentTime(&systime);
@@ -1292,11 +1468,14 @@ void SignalHander(int n,siginfo_t *siginfo,void *myact)
 
 #ifdef _FUN_SD_RECORD
 	sync();
+	// #if !defined(EDMPCLOUD) && !defined(TUTK)
+	#if !defined(EDMPCLOUD) && !defined(TUTK) //&& !defined(HIFOCUS)
 	if (umount("/mnt/SDdir/") >= 0){
 		printf("umount success \n");
 	}else{
 		SystemShell("umount -lf /mnt/SDdir/");
 	}
+	#endif
 #endif
 
 	CFile m_File;
@@ -1323,17 +1502,17 @@ int main(int argc, char * argv[])
 	#define FIFO_NAME "/var/output_pipe_file"
 	int fd = open(FIFO_NAME, O_WRONLY | O_NONBLOCK);
 	// printf("fifo fd:%d \n",fd);
- if (fd == -1)
+    if (fd == -1)
 	{
- perror("open fifo file failed"); 
- }
+        perror("open fifo file failed"); 
+    }
 	else
 	{
 		// printf("fifo in use \n");
 		dup2(fd, STDOUT_FILENO);
 		dup2(fd, STDERR_FILENO);
 		close(fd);
-		setvbuf(stdout, NULL, _IOLBF, 0); 
+		setvbuf(stdout, NULL, _IOLBF, 0);  
 		setvbuf(stderr, NULL, _IOLBF, 0);
 		 
 	}
@@ -1356,36 +1535,36 @@ int main(int argc, char * argv[])
 #ifndef WIN32
 	signal(SIGPIPE, SIG_IGN);
 	sigset_t set;
- sigemptyset(&set);
- sigaddset(&set, SIGALRM);
- sigprocmask(SIG_BLOCK, &set, NULL);
+    sigemptyset(&set);
+    sigaddset(&set, SIGALRM);
+    sigprocmask(SIG_BLOCK, &set, NULL);
 #endif
 
 	IPCAM_ModLogoPic();
 
- trace("main(%d,", argc);
- for(int i = 0; i < argc; i++)
- {
- trace(" %s", argv[i]);
- }
- trace(")\n");
+    trace("main(%d,", argc);
+    for(int i = 0; i < argc; i++)
+    {
+        trace(" %s", argv[i]);
+    }
+    trace(")\n");
 
- //added by billhe at 2009-5-30
- //1970-0-0-0
- memset(&g_StartTime, 0, sizeof(SYSTEM_TIME));
- // SystemGetCurrentTime(&g_StartTime);
+    //added by billhe at 2009-5-30
+    //1970-0-0-0
+    memset(&g_StartTime, 0, sizeof(SYSTEM_TIME));
+  //  SystemGetCurrentTime(&g_StartTime);
 
- //printf("\r\n\r\nsofia ver:2009-09-03 11:24\r\n\r\n");
- // printf("\r\nstart vfware on %d-%d-%d %d:%d:%d\r\n",g_StartTime.year,g_StartTime.month,g_StartTime.day,g_StartTime.hour,g_StartTime.minute,g_StartTime.second);
+    //printf("\r\n\r\nsofia ver:2009-09-03 11:24\r\n\r\n");
+  //  printf("\r\nstart vfware on %d-%d-%d %d:%d:%d\r\n",g_StartTime.year,g_StartTime.month,g_StartTime.day,g_StartTime.hour,g_StartTime.minute,g_StartTime.second);
 
 #ifdef WIN32
- InitApiLib();
+    InitApiLib();
 #elif defined(LINUX)
 #if 1
 	//kill
 	struct sigaction act;
-	sigemptyset(&act.sa_mask); /** **/
-	act.sa_flags = SA_SIGINFO;	 /** SA_SIGINFO **/
+	sigemptyset(&act.sa_mask);   /**  **/
+	act.sa_flags = SA_SIGINFO;	  /** SA_SIGINFO  **/
 	act.sa_sigaction = SignalHander;
 	if(sigaction(SIGTERM, &act, NULL) < 0)
 	{
@@ -1407,11 +1586,11 @@ int main(int argc, char * argv[])
 	InitSystemTime();
 	/*Add by longyuanbin*/
 
-#if defined(HIFOCUS)
+#if  defined(EDMPCLOUD) || defined(TUTK) || defined(HIFOCUS)
 	g_Challenger.WriteAesKeyToOTP();
 #endif	
 	
- g_Challenger.Initialize(argc, argv);
+    g_Challenger.Initialize(argc, argv);
 
 	tracef(" main start ");
 	debugf(" main start ");
@@ -1422,11 +1601,11 @@ int main(int argc, char * argv[])
 	tracepoint();
 
 	SystemGetCurrentTime(&g_StartTime);
- printf("\r\nstart vfware on %d-%d-%d %d:%d:%d\r\n",g_StartTime.year,g_StartTime.month,g_StartTime.day,g_StartTime.hour,g_StartTime.minute,g_StartTime.second);
+    printf("\r\nstart vfware on %d-%d-%d %d:%d:%d\r\n",g_StartTime.year,g_StartTime.month,g_StartTime.day,g_StartTime.hour,g_StartTime.minute,g_StartTime.second);
 
 #if !defined(WIN32) && !defined(IPC_x86)
- SystemBeep(880,100);
- SystemBeep(622,100);
+    SystemBeep(880,100);
+    SystemBeep(622,100);
 #endif
 
 	///app/start.sh 
@@ -1440,7 +1619,7 @@ int main(int argc, char * argv[])
 	CSemaphore sem;
 	sem.Pend();
 
- return 0;
+    return 0;
 }
 #endif
 

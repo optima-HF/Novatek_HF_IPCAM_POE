@@ -51,10 +51,10 @@ mount -t jffs2 /dev/mtdblock7 /mnt/mtd
 #fi
 #/bin/gaia -c $IQ_PATH&
 
-#随机mac地址
+#mac
 random_mac=$(/mnt/custom/random_mac.sh /mnt/mtd/mac.txt)
 echo "get random mac:$random_mac"
-rm /mnt/mtd/FacInfo  #这里先删除掉FacInfo，让随机mac生效，如果有加密文件，后面会使用加密的mac
+rm /mnt/mtd/FacInfo  #FacInfomacmac
 ifconfig eth0 down;ifconfig eth0 hw ether $random_mac;ifconfig eth0 up;ifconfig eth0 192.168.3.199;route add default gw 192.168.3.1
 
 killall -9 daemon
