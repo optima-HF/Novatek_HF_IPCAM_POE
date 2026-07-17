@@ -1,0 +1,293 @@
+/*----------------------------------------------------------------------------
+ * Copyright(c)  :  NPC CORPORTAION All Rights Reserved                       
+ * FileName      :  NPC_MON_ConsDef.h
+ * Version       :  1.0
+ * Author        :  CCH
+ * DateTime      :  2013-08-12
+ * Description   :  
+ *----------------------------------------------------------------------------*/
+
+#ifndef __NPC_MON_CONSDEF_H
+#define __NPC_MON_CONSDEF_H
+
+#include "../Head/NPC_TypeDef.h"
+
+
+//-------------------------------------------------------------------------------
+
+#define NPC_D_MON_CSD_MAX_FILE_FLAG_LEN								128				//
+
+//-------------------------------------------------------------------------------
+//ID
+#define NPC_D_MON_CSD_CODEC_ID_UNKNOWN								0				//
+
+#define NPC_D_MON_CSD_CODEC_ID_VEDIO_H264							1				//H264
+#define NPC_D_MON_CSD_CODEC_ID_VEDIO_MPEG4							2				//MPEG4
+#define NPC_D_MON_CSD_CODEC_ID_VEDIO_MJPG							3				//MJPG
+#define NPC_D_MON_CSD_CODEC_ID_VEDIO_H265							4				//H265
+
+#define NPC_D_MON_CSD_CODEC_ID_AUDIO_AAC							1				//AAC
+#define NPC_D_MON_CSD_CODEC_ID_AUDIO_PCMA							2				//PCMAG711A
+#define NPC_D_MON_CSD_CODEC_ID_AUDIO_PCMU							3				//PCMUG711U
+#define NPC_D_MON_CSD_CODEC_ID_AUDIO_ADPCM							4				//ADPCM
+#define NPC_D_MON_CSD_CODEC_ID_AUDIO_G726							5				//G726
+#define NPC_D_MON_CSD_CODEC_ID_AUDIO_AMRNB							6				//AMRNB
+
+
+#define NPC_D_MON_CSD_VIDEO_FRAME_TYPE_UNKNOWN						0				//
+#define NPC_D_MON_CSD_VIDEO_FRAME_TYPE_I							1				//I
+#define NPC_D_MON_CSD_VIDEO_FRAME_TYPE_P							2				//P
+#define NPC_D_MON_CSD_VIDEO_FRAME_TYPE_B							3				//B
+#define NPC_D_MON_CSD_VIDEO_FRAME_TYPE_VI							4				//VI
+#define NPC_D_MON_CSD_VIDEO_FRAME_TYPE_PB							5				//PB
+
+
+#define NPC_D_MON_CSD_VEDIO_RESOLUTION_1080P						1				//1080P
+#define NPC_D_MON_CSD_VEDIO_RESOLUTION_720P							2				//720P
+#define NPC_D_MON_CSD_VEDIO_RESOLUTION_D1							3				//D1
+#define NPC_D_MON_CSD_VEDIO_RESOLUTION_HD1							4				//HD1
+#define NPC_D_MON_CSD_VEDIO_RESOLUTION_BCIF							5				//BCIF
+#define NPC_D_MON_CSD_VEDIO_RESOLUTION_CIF							6				//CIF
+#define NPC_D_MON_CSD_VEDIO_RESOLUTION_QCIF							7				//QCIF
+#define NPC_D_MON_CSD_VEDIO_RESOLUTION_VGA							8				//VGA
+#define NPC_D_MON_CSD_VEDIO_RESOLUTION_QVGA							9				//QVGA
+#define NPC_D_MON_CSD_VEDIO_RESOLUTION_SVCD							10				//SVCD
+#define NPC_D_MON_CSD_VEDIO_RESOLUTION_QQVGA						11				//QQVGA
+#define NPC_D_MON_CSD_VEDIO_RESOLUTION_SXVGA						12				//SXVGA
+#define NPC_D_MON_CSD_VEDIO_RESOLUTION_UXGA							13				//UXGA
+#define NPC_D_MON_CSD_VEDIO_RESOLUTION_960H							14				//960H
+#define NPC_D_MON_CSD_VEDIO_RESOLUTION_960P							15				//960P
+#define NPC_D_MON_CSD_VEDIO_RESOLUTION_3M							16				//3M:2304 * 1296
+#define NPC_D_MON_CSD_VEDIO_RESOLUTION_4M							17				//4M:2592 * 1520
+#define NPC_D_MON_CSD_VEDIO_RESOLUTION_5M							18				//5M:2592 * 1944
+#define NPC_D_MON_CSD_VEDIO_RESOLUTION_UHD4K						19				//UHD4K:3840 * 2160
+#define NPC_D_MON_CSD_VEDIO_RESOLUTION_12M							20				//12M:4000 * 3000
+
+
+
+
+
+
+#define NPC_D_MON_CSD_PIC_FORMAT_BMP								1				//BMP
+#define NPC_D_MON_CSD_PIC_FORMAT_JPEG								2				//JPEG
+
+
+#define NPC_D_MON_CSD_BITRATECTRL_CBR								1				//
+#define NPC_D_MON_CSD_BITRATECTRL_VBR								2				//
+#define NPC_D_MON_CSD_BITRATECTRL_MBR								3				//
+
+//PTZ
+#define NPC_D_MON_CSD_PTZ_CMD_STOP									0				//
+
+#define NPC_D_MON_CSD_PTZ_CMD_SET_PRESET							8				//in_dwPtzData1255
+#define NPC_D_MON_CSD_PTZ_CMD_CLE_PRESET							9				//in_dwPtzData1255
+
+#define NPC_D_MON_CSD_PTZ_CMD_ZOOM_IN								11				//SSin_dwPtzData1104in_dwPtzExtParam110in_dwPtzExtParam21255
+#define NPC_D_MON_CSD_PTZ_CMD_ZOOM_OUT								12				//SS
+#define NPC_D_MON_CSD_PTZ_CMD_FOCUS_NEAR							13  			//SS
+#define NPC_D_MON_CSD_PTZ_CMD_FOCUS_FAR								14  			//SS
+#define NPC_D_MON_CSD_PTZ_CMD_IRIS_OPEN								15  			//SS
+#define NPC_D_MON_CSD_PTZ_CMD_IRIS_CLOSE							16  			//SS
+
+#define NPC_D_MON_CSD_PTZ_CMD_TILT_UP								21				//SSin_dwPtzData1104in_dwPtzExtParam110in_dwPtzExtParam21255
+#define NPC_D_MON_CSD_PTZ_CMD_TILT_DOWN								22				//SS
+#define NPC_D_MON_CSD_PTZ_CMD_PAN_LEFT								23				//SS
+#define NPC_D_MON_CSD_PTZ_CMD_PAN_RIGHT								24				//SS
+#define NPC_D_MON_CSD_PTZ_CMD_UP_LEFT								25				//SS
+#define NPC_D_MON_CSD_PTZ_CMD_UP_RIGHT								26				//SS
+#define NPC_D_MON_CSD_PTZ_CMD_DOWN_LEFT								27				//SS
+#define NPC_D_MON_CSD_PTZ_CMD_DOWN_RIGHT							28				//SS
+#define NPC_D_MON_CSD_PTZ_CMD_PAN_AUTO								29				//SS
+
+#define NPC_D_MON_CSD_PTZ_CMD_FILL_PRE_SEQ							30				//in_dwPtzData132in_dwPtzExtParam1132in_dwPtzExtParam21255
+#define NPC_D_MON_CSD_PTZ_CMD_SET_SEQ_DWELL							31				//in_dwPtzData132in_dwPtzExtParam1132in_dwPtzExtParam21255
+#define NPC_D_MON_CSD_PTZ_CMD_SET_SEQ_SPEED							32				//in_dwPtzData132in_dwPtzExtParam1132in_dwPtzExtParam2110
+#define NPC_D_MON_CSD_PTZ_CMD_CLE_PRE_SEQ							33				//in_dwPtzData132in_dwPtzExtParam1132in_dwPtzExtParam21255
+#define NPC_D_MON_CSD_PTZ_CMD_STA_MEM_CRUISE						34				//
+#define NPC_D_MON_CSD_PTZ_CMD_STO_MEM_CRUISE						35				//
+#define NPC_D_MON_CSD_PTZ_CMD_RUN_CRUISE							36				//
+#define NPC_D_MON_CSD_PTZ_CMD_RUN_SEQ								37				//in_dwPtzData
+#define NPC_D_MON_CSD_PTZ_CMD_STOP_SEQ								38				//in_dwPtzData
+#define NPC_D_MON_CSD_PTZ_CMD_GOTO_PRESET							39				//in_dwPtzData
+#define NPC_D_MON_PTZ_CMD_CLEAR_TOUR                                40				//in_dwPtzData
+#define NPC_D_MON_CSD_PTZ_CMD_GOTO_INIT								41				//
+
+#define NPC_D_MON_CSD_PTZ_CMD_UTC_DETECT							101				//UTC 
+#define NPC_D_MON_CSD_PTZ_CMD_UTC_SET								102				//UTC 
+#define NPC_D_MON_CSD_PTZ_CMD_UTC_UP								103				//UTC 
+#define NPC_D_MON_CSD_PTZ_CMD_UTC_DOWN								104				//UTC  
+#define NPC_D_MON_CSD_PTZ_CMD_UTC_LEFT								105				//UTC 
+#define NPC_D_MON_CSD_PTZ_CMD_UTC_RIGHT								106				//UTC 
+#define NPC_D_MON_CSD_PTZ_CMD_UTC_FOCUS_NEER						107				//UTC 
+#define NPC_D_MON_CSD_PTZ_CMD_UTC_FOCUS_FAR							108				//UTC 
+#define NPC_D_MON_CSD_PTZ_CMD_UTC_ZOOM_WIDE							109				//UTC ZOOM
+#define NPC_D_MON_CSD_PTZ_CMD_UTC_ZOOM_TELE							110				//UTC ZOOM
+#define NPC_D_MON_CSD_PTZ_CMD_UTC_STOP								111				//UTC 
+
+
+
+
+
+#define NPC_D_MON_CSD_FILE_TYPE_ALL									0				//
+#define NPC_D_MON_CSD_FILE_TYPE_RECORD								1				//
+#define NPC_D_MON_CSD_FILE_TYPE_PICTRUE								2				//
+
+
+#define NPC_D_MON_CSD_FILE_CREATE_MODE_ALL							0				//
+#define NPC_D_MON_CSD_FILE_CREATE_MODE_ALARM						1				//
+#define NPC_D_MON_CSD_FILE_CREATE_MODE_MANUAL						2				//
+#define NPC_D_MON_CSD_FILE_CREATE_MODE_TIMER						3				//
+
+
+#define NPC_D_MON_CSD_ALARM_EVENT_ALL								0				//
+#define NPC_D_MON_CSD_ALARM_EVENT_FAULT								1				//
+#define NPC_D_MON_CSD_ALARM_EVENT_MOTION							2				//
+#define NPC_D_MON_CSD_ALARM_EVENT_VIDEO_BLIND						3				//
+#define NPC_D_MON_CSD_ALARM_EVENT_VIDEO_LOSS						4				//
+#define NPC_D_MON_CSD_ALARM_EVENT_PROBE								5				//
+#define NPC_D_MON_CSD_ALARM_EVENT_PIR								6				//
+#define NPC_D_MON_CSD_ALARM_EVENT_DOORBELL							7				//
+#define NPC_D_MON_CSD_ALARM_EVENT_HDD_ERROR							8				//
+#define NPC_D_MON_CSD_ALARM_EVENT_HDD_FULL							9				//
+#define NPC_D_MON_CSD_ALARM_EVENT_SMART_IPC_CROSS_LINE				10				//
+#define NPC_D_MON_CSD_ALARM_EVENT_SMART_IPC_AREA_INTRUSION			11				//
+#define NPC_D_MON_CSD_ALARM_EVENT_SMART_IPC_AREA_IN					12				//
+#define NPC_D_MON_CSD_ALARM_EVENT_SMART_IPC_AREA_OUT				13				//
+#define NPC_D_MON_CSD_ALARM_EVENT_SMART_IPC_OBJECT_FORGET			14				//
+#define NPC_D_MON_CSD_ALARM_EVENT_SMART_IPC_OBJECT_PICKUP			15				//
+#define NPC_D_MON_CSD_ALARM_EVENT_SMART_IPC_FAST					16				//
+#define NPC_D_MON_CSD_ALARM_EVENT_SMART_IPC_FACE_RECOGNITION		17				//
+#define NPC_D_MON_CSD_ALARM_EVENT_KNOCK								18				//
+#define NPC_D_MON_CSD_ALARM_EVENT_SMART_IPC_WANDER_DETECT           19              //
+#define NPC_D_MON_CSD_ALARM_EVENT_SMART_IPC_AREA_PARK               20              //
+#define NPC_D_MON_CSD_ALARM_EVENT_SMART_IPC_AREA_CROWD              21              //
+
+#ifndef NPC_D_TDKS
+#define NPC_D_MON_CSD_ALARM_EVENT_BLACK_MODE						22              //
+#define NPC_D_MON_CSD_ALARM_EVENT_WHILE_MODE						23              //
+#define NPC_D_MON_CSD_ALARM_EVENT_NON_WHILE_MODE					24              //
+#define NPC_D_MON_CSD_ALARM_EVENT_TARGET_COUNT						25				//
+#define NPC_D_MON_CSD_ALARM_EVENT_TEMPERATURE						26				//
+#define NPC_D_MON_CSD_ALARM_EVENT_SOUND								27				//
+
+#else
+#define NPC_D_MON_CSD_ALARM_EVENT_SMART_IPC_DEFOCUS             		22              //
+#define NPC_D_MON_CSD_ALARM_EVENT_SUDDENSCENE_CHANGE					23				//
+#define NPC_D_MON_CSD_ALARM_EVENT_SMART_IPC_AUDIO_INPUT_EXCEPTION		24              //
+#define NPC_D_MON_CSD_ALARM_EVENT_SMART_IPC_SOUND_INTENSITY_MUTATION	25              //
+#define NPC_D_MON_CSD_ALARM_EVENT_SMART_IPC_SOUND_INTENSITY_STEEP_RISE	26              //
+#define NPC_D_MON_CSD_ALARM_EVENT_SMART_IPC_SOUND_INTENSITY_STEEP_FALL	27              //
+#define NPC_D_MON_CSD_ALARM_EVENT_ALARM_INPUT							33				//
+#endif
+
+#define NPC_D_MON_CSD_ALARM_EVENT_VIP_MODE							28              //VIP
+#define NPC_D_MON_CSD_ALARM_EVENT_STRANGER							29              //
+#define NPC_D_MON_CSD_ALARM_EVENT_PERSON_ALERT						30				//
+#define NPC_D_MON_CSD_ALARM_EVENT_VEHICLE_ALERT						31				//
+#define NPC_D_MON_CSD_ALARM_EVENT_VISITOR_CALL						32				//
+#define NPC_D_MON_CSD_ALARM_EVENT_HUMAN_DETECTION					33				//
+#define NPC_D_MON_CSD_ALARM_EVENT_BODY_DETECTION					34				//
+#define NPC_D_MON_CSD_ALARM_EVENT_LICENSE_PLATE_DETECTION			35				//
+#define NPC_D_MON_CSD_ALARM_EVENT_CAR_SHAPE_DETECTION				36				//
+#define NPC_D_MON_CSD_ALARM_EVENT_LOW_POWER							37				//
+#define NPC_D_MON_CSD_ALARM_EVENT_UVLight							38				//UV
+#define NPC_D_MON_CSD_ALARM_EVENT_WHITELIST_LICENSE_PLATE			39				//
+#define NPC_D_MON_CSD_ALARM_EVENT_BLACKLIST_LICENSE_PLATE			40				//
+#define NPC_D_MON_CSD_ALARM_EVENT_UNFAMILIAR_LICENSE_PLATE			41				//
+#define NPC_D_MON_CSD_ALARM_EVENT_ELECTRIC_BIKE						42				//
+#define	NPC_D_MON_CSD_ALARM_EVENT_MOBILE_TRAFFIC					43				//
+#define NPC_D_MON_CSD_ALARM_EVENT_RADAR_ALARM						44				//
+#define NPC_D_MON_CSD_ALARM_EVENT_RADARIPC_ALARM					45              //
+#define NPC_D_MON_CSD_ALARM_EVENT_EFENCE_ALARM						46              //
+#define NPC_D_MON_CSD_ALARM_EVENT_KEEPWATCH_ALARM					47				//
+#define NPC_D_MON_CSD_ALARM_EVENT_VIDEOTALK_ALARM					48				// 
+#define NPC_D_MON_CSD_ALARM_EVENT_HELMET_ALARM						49              //
+#define NPC_D_MON_CSD_ALARM_EVENT_FLAME_ALARM						50				//
+#define NPC_D_MON_CSD_ALARM_EVENT_ELEVATOR_DOORUNCLOSE				51				//
+#define NPC_D_MON_CSD_ALARM_EVENT_ELEVATOR_OVERLOAD					52				//
+#define NPC_D_MON_CSD_ALARM_EVENT_ELEVATOR_PERSONTRAPPED			53				//
+#define NPC_D_MON_CSD_ALARM_EVENT_FLAMEAREA_UNATTEND				54				//
+#define NPC_D_MON_CSD_ALARM_EVENT_TEMPERATURE_EWARNING				55				//
+#define NPC_D_MON_CSD_ALARM_EVENT_TEMPERATURE_MUTATION				56				//
+#define NPC_D_MON_CSD_ALARM_EVENT_TEMPERATURE_ESPARK				57				//
+#define NPC_D_MON_CSD_ALARM_EVENT_FUMES_ALARM						58              //
+#define NPC_D_MON_CSD_ALARM_EVENT_REFLECTIVE_CLOTH_ALARM			59              //
+#define NPC_D_MON_CSD_ALARM_EVENT_GARBAGE_OVERFLOW_ALARM			60				//
+#define NPC_D_MON_CSD_ALARM_EVENT_GARBAGE_ONGROUND_ALARM			61				// 
+#define NPC_D_MON_CSD_ALARM_EVENT_BARREL_UNCOVERED_ALARM			62              //
+#define NPC_D_MON_CSD_ALARM_EVENT_CHEF_SUIT_ALARM					63				//
+#define NPC_D_MON_CSD_ALARM_EVENT_CHEF_HAT_ALARM					64				//
+#define NPC_D_MON_CSD_ALARM_EVENT_MASKS_ALARM						65				//
+#define NPC_D_MON_CSD_ALARM_EVENT_CALLING_ALARM						66				//
+#define NPC_D_MON_CSD_ALARM_EVENT_SMOKING_ALARM						67				//
+#define NPC_D_MON_CSD_ALARM_EVENT_RAT_INFESTATION_ALARM				68				//
+#define NPC_D_MON_CSD_ALARM_EVENT_SHIRTLESS_ALARM					69				//
+#define NPC_D_MON_CSD_ALARM_EVENT_CAT_ALARM							70				//
+#define NPC_D_MON_CSD_ALARM_EVENT_DOG_ALARM							71				//
+
+
+
+#define NPC_D_MON_CSD_ALARM_EVENT_REGULAR_RECORDE					1000			//
+	
+//DPS
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_SUCCESS						0				//
+
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_NOT_SUPPORT_OP					1				//
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_BAN_MODIFY						2				//
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_MSGFUNC_ERROR					3				//
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_PARAM_ERROR					4				//
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_ID_ERROR						5				//ID
+
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_OTHER							9				//
+
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_OPEN_STREAM_FAIL				20				//
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_NOT_SUPPORT_SUBSTREAM			21				//
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_NOT_SUPPORT_PTZ				22				//
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_NOT_SUPPORT_FORCE_I_FRAME		23				//I
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_NOT_SUPPORT_TALK				24				//
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_CHANNEL_NO_ERROR				25				//
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_SUB_STREAM_NO_ERROR			26				//
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_START_TALK_FAIL				27				//
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_USERNAME_ERROR					28				//
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_PASSWORD_ERROR					29				//
+
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_WITHOUT_PERMISSION				101				//
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_NO_SUBSCRIBE					102				//
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_QUERY_FILE_FAIL				103				//
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_RESOURCE_USED					104				//
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_RESOURCE_NOT_OPEN				105				//
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_RESOURCE_NO_IDLE				106				//
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_RESOURCE_NOT_EXIST				107				//
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_RESOURCE_OPEN_FAIL				108				//
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_FILE_OP_FAIL					109				//
+
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_SUCCESS_AND_RESTART			200				//
+
+//150~179
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_LACK_MOBILE_TRAFFIC_ERROR		151				//
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_PRIVACY_OCCLUSION_ERROR		152				//
+#define NPC_D_MON_CSD_DPS_ERROR_CODE_PRIVATE_MODE_ERROR				154				//
+
+
+#define NPC_D_MON_CSD_PLAYBACK_SPEED_DEFAULT						0				//
+#define NPC_D_MON_CSD_PLAYBACK_SPEED_TWO							1				//2
+#define NPC_D_MON_CSD_PLAYBACK_SPEED_FOUR							2				//4
+#define	NPC_D_MON_CSD_PLAYBACK_SPEED_EIGTH							3				//8
+#define	NPC_D_MON_CSD_PLAYBACK_SPEED_SIXTEEN						4				//16
+#define	NPC_D_MON_CSD_PLAYBACK_SPEED_THIRTYTWO						5				//32
+
+
+//0=251~30=1~30
+#define NPC_D_MON_CSD_FRAMERATE_DEFAULT								0				//25
+#define NPC_D_MON_CSD_FRAMERATE_HALF								102				// 1/2
+#define NPC_D_MON_CSD_FRAMERATE_ONE_THIRD							103				// 1/3
+#define NPC_D_MON_CSD_FRAMERATE_QUARTER								104				// 1/4
+#define NPC_D_MON_CSD_FRAMERATE_ONE_FIFTH							105				// 1/5
+#define NPC_D_MON_CSD_FRAMERATE_ONE_SIXTH							106				// 1/6
+#define NPC_D_MON_CSD_FRAMERATE_ONE_SEVENTH							107				// 1/7
+#define NPC_D_MON_CSD_FRAMERATE_ONE_EIGHTH							108				// 1/8
+#define NPC_D_MON_CSD_FRAMERATE_ONE_SIXTEENTH						116				// 1/16
+
+
+#endif
+

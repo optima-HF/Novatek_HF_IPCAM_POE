@@ -8,7 +8,7 @@
 #include "MultiTask/Timer.h"
 #include "Configs/ConfigAutoMaintain.h"
 
-//
+
 enum auto_reboot_day 
 {
 	DAY_NERVER = 0,		//

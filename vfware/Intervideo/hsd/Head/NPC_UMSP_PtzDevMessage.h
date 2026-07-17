@@ -1,0 +1,119 @@
+#ifndef __C_UMSP_DEVMESSAGE_H__
+#define __C_UMSP_DEVMESSAGE_H__
+
+
+
+#include "../Head/NPC_TypeDef.h"
+#include "Configs/ConfigBase.h"
+
+
+typedef Json::FastWriter CConfigFastWriter;
+
+
+
+//---------------------------------------------------------------------
+
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID				0x10203			// HSDAPPID
+
+//----------------------------------------------------------------------
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_GET_JSON_FUNC_SUPPORT_LIST			1				//JSON
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_GET_OR_SET_VIDEO_ENCODE_CONFIG		2				//or
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_GET_OR_SET_WIRED_NET_CONFIG			3				//or
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_GET_OR_SET_WIRELESS_NET_CONFIG		4				//or
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_GET_WIFI_AP_LIST						5				//WIFIAP
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_DEVICE_ALARM							6				//()
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_DEVICE_INFO							7				//					
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_IPC_VIDEO_PLAN						8				//(IPC)
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_STORAGE_MAN							9				//
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_IMAGE_SET							10				//
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_DEVICE_MAN							11				//
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_SYSTEM_TIME							12				//
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_IMAGE_DISPLAY						13				//
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_DEAL_CH0								14				//
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_CTR_REMOTE_VIDEO						18				//
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_CTR_REMOTE_SNAP						19				//
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_GET_OR_SET_IMEGE_COLOR_CONFIG		20				///
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_GET_IF_NEED_UPGRADE					21				//
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_REQUEST_UPGRADE						22				//
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_GET_UPGRADE_LEVER					23				//
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_GET_OR_SET_TARGET_COUNT_CONFIG		24				///
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_GET_OR_SET_ITEMS_LEFT_MISS			25				////
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_GET_OR_SET_REGION_TEST				26				////
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_GET_OR_SET_VIRTUAL_WARN_LINE			27				///
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_GET_DEVICE_ABILITIES					32				//
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_GET_CLOUD_STORAGE_ABILITIES			33				//
+
+
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_GET_OR_SET_IPC_REST						101		// 
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_GET_OR_SET_STATELAMP						102		// 
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_IPC_REST_PLAN							103		// 
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_GET_NET_INFO								104		// 
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_GET_OR_SET_ALARM                         105     // 
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_GET_OR_SET_RECORD_CONFIG					106		// 
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_GET_OR_SET_VIDEO_SHADE					107		// 
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_GET_OR_SET_VIDEO_LOSE                    108     // 
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_GET_CAPABILITY                    		109     // 
+
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_GET_OR_SET_LIGHTMODE    					110  	///
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_GET_OR_SET_ALARM_SWITCH    				112  	///
+
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_GET_OR_SET_PRIVATE    					117  	///
+
+
+#define NPC_D_DPS_CUSTOM_NI_FUNC_SUBFUNCID_SET_GUN_BALL_LINK   						120  	//
+
+
+
+int hsdPTZcontrol(int ptzCmd ,int speed);
+//TIMESECTION GetTimeSection(int mStartTime, int mEndTime, int Enable);
+
+NPC_VOID NPC_F_UMSP_MC_DoCustomEvent_ENTER_SUBFUNC_DEVICE_ALARM(PNPC_BYTE	pCusBodyPos , std::string &sendDataBodyStr);
+NPC_VOID NPC_F_UMSP_MC_DoCustomEvent_ENTER_SUBFUNC_DEVICE_INFO(PNPC_BYTE	pCusBodyPos , std::string &sendDataBodyStr);
+
+NPC_VOID NPC_F_UMSP_MC_DoCustomEvent_ENTER_SUBFUNC_STORAGE_MAN(PNPC_BYTE	pCusBodyPos, std::string &sendDataBodyStr);
+
+NPC_VOID NPC_F_UMSP_MC_DoCustomEvent_ENTER_SUBFUNC_DEVICE_MAN(PNPC_BYTE	pCusBodyPos,std::string &sendDataBodyStr);
+NPC_VOID NPC_F_UMSP_MC_DoCustomEvent_ENTER_SUBFUNC_GET_CLOUD_STORAGE_ABILITIES(PNPC_BYTE	pCusBodyPos, std::string &sendDataBodyStr);
+
+
+NPC_VOID NPC_F_UMSP_MC_DoCustomEvent_ENTER_SUBFUNC_IMAGE_DISPLAY(PNPC_BYTE	pCusBodyPos, std::string &sendDataBodyStr);
+
+NPC_VOID NPC_F_UMSP_MC_DoCustomEvent_ENTER_SUBFUNC_IMEGE_COLOR_CONFIG(PNPC_BYTE	pCusBodyPos, std::string &sendDataBodyStr);
+
+NPC_VOID NPC_F_UMSP_MC_DoCustomEvent_ENTER_SUBFUNC_GET_IF_NEED_UPGRADE(PNPC_BYTE	pCusBodyPos, std::string &sendDataBodyStr);
+
+NPC_VOID NPC_F_UMSP_MC_DoCustomEvent_ENTER_SUBFUNC_REQUEST_UPGRADE(PNPC_BYTE	pCusBodyPos, std::string &sendDataBodyStr);
+
+NPC_VOID NPC_F_UMSP_MC_DoCustomEvent_ENTER_SUBFUNC_GET_UPGRADE_LEVER(PNPC_BYTE	pCusBodyPos, std::string &sendDataBodyStr);
+
+NPC_VOID NPC_F_UMSP_MC_DoCustomEvent_ENTER_SUBFUNC_RECORD_CONFIG(PNPC_BYTE	pCusBodyPos, std::string &sendDataBodyStr);
+
+NPC_VOID NPC_F_UMSP_MC_DoCustomEvent_ENTER_SUBFUNC_PRIVATE(PNPC_BYTE	pCusBodyPos, std::string &sendDataBodyStr);
+
+
+NPC_VOID NPC_F_UMSP_MC_DoCustomEvent_ENTER_SUBFUNC_IPC_REST(PNPC_BYTE	pCusBodyPos, std::string &sendDataBodyStr);
+
+
+NPC_VOID NPC_F_UMSP_MC_DoCustomEvent_ENTER_SUBFUNC_STATELAMP(PNPC_BYTE	pCusBodyPos, std::string &sendDataBodyStr);
+
+
+NPC_VOID NPC_F_UMSP_MC_DoCustomEvent_ENTER_SUBFUNC_NET_INFO(PNPC_BYTE  pCusBodyPos,std::string &sendDataBodyStr);
+
+// /
+NPC_VOID NPC_F_UMSP_MC_DoCustomEvent_ENTER_SUBFUNC_LIGHT_MODE(PNPC_BYTE  pCusBodyPos,std::string &sendDataBodyStr);
+
+///
+NPC_VOID NPC_F_UMSP_MC_DoCustomEvent_ENTER_SUBFUNC_ALARM_SWITCH(PNPC_BYTE  pCusBodyPos,std::string &sendDataBodyStr);
+
+NPC_BOOL	NPC_F_UMSP_MC_DoCustomEvent_ENTER_SUBFUNC(
+	IN		PNPC_S_UMSP_MCSRV_DATA					in_pMcSrvData,				//
+	IN		PNPC_S_DPS_MSG_HEAD 					in_pMsgHead,				//
+	IN		PNPC_BYTE								in_pMsgDataBuf, 			//NPC_S_DPS_MSG_HEAD
+	IN		NPC_INT 								in_iMsgDataLen				//
+	);
+
+
+
+
+
+#endif

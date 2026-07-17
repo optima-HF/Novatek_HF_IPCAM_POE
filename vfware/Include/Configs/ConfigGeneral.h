@@ -12,7 +12,7 @@ static ENUM_MAP em_overwrite[] =
 };
 
 
-//!	
+
 typedef struct tagCONFIG_GENERAL
 {	
 	/*!< :[0, 998] */	

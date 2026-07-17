@@ -53,7 +53,7 @@ public:
     virtual int SetListenQueue	( const int queue_len_in );
     virtual	INetCon * GetNewCon ( const int time_in = 0 );
 
-    //!
+
     //virtual int SetLocalAddr	( const char * ip_in, const int port_in )					;
     virtual int GetLocaAddr		( char * ip_out, const int ip_len_in, int& port_out )		;
 

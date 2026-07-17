@@ -30,14 +30,14 @@ enum ptz_link_type
 		{NULL,	}
 	};
 
-//! 
+
 typedef struct tagPTZ_LINK
 {
 	int iType;				/*!<  */
 	int iValue;				/*!<  */
 }PTZ_LINK;
 
-//! 
+
 typedef struct tagEVENT_HANDLER
 {
 	uint	dwRecord;				/*!<  */
@@ -70,23 +70,23 @@ typedef struct tagEVENT_HANDLER
 	uint	dwReserved[6]; 			/*!<  */
 } EVENT_HANDLER;
 
-//!
+
 typedef struct tagCONFIG_GENERIC_EVENT
 {
-	//!
+
 	VD_BOOL enable;
-	//!
+
 	EVENT_HANDLER handler;
 } CONFIG_GENERIC_EVENT;
 
-//!
+
 typedef struct tagCONFIG_ALARM_X
 {
-	//!
+
 	VD_BOOL	bEnable;
 	//! or 
 	int		iSensorType;
-	//!
+
 	EVENT_HANDLER hEvent;
 } CONFIG_ALARM;
 
@@ -94,31 +94,31 @@ typedef struct tagCONFIG_ALARM_X
 #define ALARMDEC_OUT_SLOTS_NUM 8
 #define ALARMDEC_IN_SLOTS_NUM 8
 #define ALARMDEV_OUT_SLOT_MAP_NUM 32 // 
-//!
+
 typedef struct tagCONFIG_ALARMDECODER
 {
-	//!
+
 	int iAddress;
-	//!
+
 	VD_BOOL bEnable;
-	//!
+
 	int iOutSlots[ALARMDEC_OUT_SLOTS_NUM];
-	//!
+
 	CONFIG_ALARM InSlots[ALARMDEC_IN_SLOTS_NUM];
 } CONFIG_ALARMDECODER;
 
-//!
+
 typedef struct tagCONFIG_BLINDDETECT
 {
-	//!
+
 	VD_BOOL	bEnable;
 	//!16
 	int		iLevel;
-	//!
+
 	EVENT_HANDLER hEvent;
 } CONFIG_BLINDDETECT;
 
-//!
+
 typedef struct CONFIG_REGION_DETECT
 {
 	VD_BOOL bEnable;							/*!<  */
@@ -137,7 +137,7 @@ typedef struct tagCONFIG_REGIONDETECT
 	EVENT_HANDLER hEvent;						/*!<  */
 } CONFIG_REGIONDETECT;
 
-//!
+
 enum TRIPWIRE_METHOD
 {
 	TRIPWIRE_METHOD_ANY,	//
@@ -161,7 +161,7 @@ typedef struct tagCONFIG_TRIPWIRE_DETECT
 	EVENT_HANDLER hEvent;
 }CONFIG_TRIPWIRE_DETECT;
 
-//!
+
 #define MD_REGION_ROW 32
 typedef struct tagCONFIG_MOTIONDETECT
 {
@@ -171,7 +171,7 @@ typedef struct tagCONFIG_MOTIONDETECT
 	EVENT_HANDLER hEvent;					/*!<  */
 } CONFIG_MOTIONDETECT;
 
-//!
+
 #ifdef _SUVA
 typedef struct tagCONFIG_SUVA
 {
@@ -226,18 +226,18 @@ typedef struct tagCONFIG_INTELLIGENTRED
 } CONFIG_INTELLIGENTRED;
 #endif//end langzi
 
-//!
+
 typedef struct tagCONFIG_STORAGE_SPACE_EVENT
 {
-	//!
+
 	VD_BOOL enable;
 	//!, 
 	int lowerLimit;
-	//!
+
 	EVENT_HANDLER handler;
 } CONFIG_STORAGE_SPACE_EVENT;
 	
-//!
+
 typedef struct tagCONFIG_ONEKEY_DISARM
 {
 	VD_BOOL bEnable;

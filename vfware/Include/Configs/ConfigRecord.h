@@ -3,7 +3,7 @@
 
 #include "ConfigBase.h"
 
-//!
+
 typedef struct tagCONFIG_RECORD
 {
 	int iPreRecord;			/*!<  */	

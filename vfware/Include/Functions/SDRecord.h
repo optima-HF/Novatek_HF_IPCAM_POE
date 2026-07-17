@@ -15,7 +15,7 @@
 
 
 //#############################  ###############################
-//! 
+
 typedef struct _SD_REC_FILEINFO_
 {
     char fileName[2][64];
@@ -181,6 +181,8 @@ private:
 
 	int closeAllFileHandle();
 	
+	int replaceFileNameEndTime(const char *srcFileName, const char *newEndTime, char *outBuffer);
+	
 private:
 
 	FILE					*m_pSdRecWriteFd[2];
@@ -225,6 +227,8 @@ private:
 	std::vector<FILE*> 		m_fpReadVector;
 
 	CABuffer				m_videoParsePtk;
+
+	bool 					m_createFileFlag;
 };
 
 #define g_SdRecord (*CSdRecord::instance())

@@ -60,19 +60,19 @@ public:
 private:
 
 	
-	//
+
 	bool GetInfoFromFile();
 	
-	//
+
 	bool CheckNetState();
 
-	//
+
 	int StartCloudStorageService();
 	
-	//
+
 	int StopCloudStorageService();
 	
-	//
+
 	bool CloudStorage_NP_F_CS_QuerPop(int ieventType);
 	
 	//ID
@@ -81,31 +81,31 @@ private:
 	//ID
 	int CloudStorage_NP_F_CS_DeleteEventId(NPC_UINT uiEventId);
 	
-	//
+
 	int CloudStorage_NP_F_CS_CreateUploadTask(NPC_ULONG uEventId,int ifileType,int icodeType,unsigned int bThumbFlag,unsigned int *uiTaskId);
 	
-	//
+
 	int	CloudStorage_NP_F_CS_CloseUploadTask(unsigned int uiTaskId);
 
-	//
+
 	int CloudStorage_NP_F_CS_Upload(unsigned char *pSendData,unsigned int uiDataLen, unsigned int uiTaskId);
 
-	//
+
 	int CloudStorage_NP_F_CS_UploadFileInfoToCloud(PNPC_S_CS_FILE_INFO tFileInfo,unsigned int uiTaskId,PNPC_CHAR pRemark,stHsdFileUrlID *stOutUrlId);
 	
 	//ID
 	void CloudStorage_NPC_F_UMSP_MC_CreateAlarmId(char *out_pAlarmId);
 
-	//
+
 	void CloudStorage_NPC_DevSendAlarmMsg(unsigned char *in_pFileId,unsigned char *in_link_img_id,unsigned char *in_pPicURL,char *in_pUmid,int in_iChannelNo,int in_iAlarmType);
 
-	// 
+
 	void JpegOnSnap(int iChannel, uint dwStreamType, CPacket *pPacket);
 	
 	//jpeg
 	bool CheckJpegFromat(unsigned char *Cbuffer,unsigned long ulength);
 	
-	//
+
 	int StartVideoAndImgCap(int StreamType);
 	
 	void OnCapture(int iChannel, uint iStreamType, CPacket *pPacket);
@@ -120,7 +120,7 @@ private:
 	
 	bool SendVideoToServer();
 
-	//
+
 	int ProcessImg(CPacket* pFile , int iAlarmType);
 
 	void onConfigEncode(CConfigEncode& cConfigEncode, int& iRet);

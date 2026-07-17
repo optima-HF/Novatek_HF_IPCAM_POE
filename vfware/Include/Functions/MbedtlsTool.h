@@ -1,6 +1,6 @@
 #ifndef METLS_H
 #define METLS_H
-#if 0
+#if 0 //defined(EDMPCLOUD) || defined(TUTK)
 #include "System/Object.h"
 #include "mbedtls/rsa.h"
 #include "mbedtls/pem.h"

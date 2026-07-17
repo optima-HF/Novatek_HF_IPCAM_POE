@@ -7,8 +7,8 @@
 #include <algorithm>
 #include <cstring>
 
-// 
-// 
+
+
 // )O(n^2)
 class CBigNumber 
 {

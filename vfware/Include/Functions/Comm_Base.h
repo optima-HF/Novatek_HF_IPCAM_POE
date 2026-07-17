@@ -76,7 +76,7 @@ private:
 
 	void OnDetectData(uint arg);
 
-	//
+
 	virtual void onAppEvent(appEventCode code, int index, appEventAction action, EVENT_HANDLER *param, const CConfigTable* data);
 	
 protected:

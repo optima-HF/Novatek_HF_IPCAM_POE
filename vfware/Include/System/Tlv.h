@@ -83,7 +83,7 @@ public:
 
 	int GetValue( unsigned char* buf, unsigned int len );
 
-	//!
+
 	CTlvEx* GetSubTlv( unsigned int Type );
 
 	//!list

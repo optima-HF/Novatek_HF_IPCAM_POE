@@ -38,7 +38,7 @@ typedef struct DiskFileBuf
 	int             nFrameType[32];     //32
 }DISK_FILEBUF;
 
-//   
+
 class CReadFile : public CObject
 {
 public:

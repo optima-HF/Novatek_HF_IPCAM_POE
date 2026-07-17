@@ -73,7 +73,7 @@ int NandRead(void *buf, int buflen);
 //  FACINFONANDDEVPATH  daemon 
 int NandWrite(void *buf, int buflen);
 
-// 
+
 enum ui_language_t {
 	UI_LANGUAGE_ENGLISH = 0,                //  
 	UI_LANGUAGE_CHINESE_SIMPLE =1,          //  

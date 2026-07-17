@@ -16,12 +16,12 @@ purpose:
 #include "MultiTask/Thread.h"
 #include "System/AppEvent.h"
 
-//!  
+
 typedef struct __config_alarm_info_t
 {
-	// 
+
 	uint	 iAlarmType;
-	// 
+
 	int	iAlarmMask;
 }CONFIG_ALARM_INFO_T;
 
@@ -52,7 +52,7 @@ private:
 		alarm_type_to_center_files = 159,
 	};
 public:
-	//!
+
 	PATTERN_SINGLETON_DECLARE(CmdsAlarmToCenter);
 
 	CmdsAlarmToCenter();
@@ -62,7 +62,7 @@ public:
   	bool Start();
 
 private:
-	//!
+
 	void ThreadProc(void);
 	
 	//!, 

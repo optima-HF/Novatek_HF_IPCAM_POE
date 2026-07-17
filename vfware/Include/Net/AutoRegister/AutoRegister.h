@@ -7,7 +7,7 @@
 #include "MultiTask/Timer.h"
 #include "Configs/ConfigNet.h"
 
-//
+
 typedef struct tagNetCONFIG_REG_SERVER
 {
 	int      iEnable;   //
@@ -37,7 +37,7 @@ cccccccc cccccccc ccccccccc
 }NET_CONFIG_REG_SERVER;
 
 
-//
+
 typedef struct tagNetCONFIG_AUTOREG_EX{
 int      iEnable;   //
 int      iConnectType; //0
@@ -59,7 +59,7 @@ cccccccc cccccccc ccccccccc
 */
 char strRes[128];//
 }NET_CONFIG_AUTOREG_EX;
-//!
+
 typedef struct __Net_sysattr_t
 {
 	unsigned char iVideoInCaps;     // 

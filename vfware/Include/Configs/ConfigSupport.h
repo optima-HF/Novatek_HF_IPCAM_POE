@@ -10,6 +10,8 @@ int support_ipv6();
 int support_cloud();//0: :othes:
 int support_SNMP();
 int support_WATERMASK();
-
+int support_HumanDetect();
+int support_IntrusionDetect();
+int support_CrossLineDetect();
 
 #endif //__CONFIG_SUPPORT__

@@ -181,7 +181,7 @@ typedef struct
 	char dstmac[32]; //ipmac
 }WIFI_STATIC_IP_INFO_T;
 
-//
+
 typedef struct
 {
 	int Rssi;
@@ -300,27 +300,27 @@ private:
 	int AltmCmdSetStaScan(unsigned short channel);
 	// tx power (0,3,15,63)
 	int AltmCmdSetRateTXPwerMode(int txpwr_indx);
-	// 
+
 	int AltmCmdSetMaxRate(int rate);
-	// 
+
 	int AltmCmdSetFixRate(int rate);
 	// Map  Map 
 	int AltmCmdSetTXPwerDcxo(int txpwr_L, int txpwr_M, int txpwr_H, int dcxo);
 	//STA
 	int AltmCmdSetSTADisconnected();
-	//
+
 	//int AltmCmdSetFrequence(int channel, int freq);
 	//AP
 	int AltmCmdSetSpecialOui(const char *private_data);
 	//AP
 	int AltmCmdGetApInfo();
-	//
+
 	int GetConnectedRSSI();
 
-	//
+
 	int AltmCmdGetTpRate();
 
-	//
+
 	int AltmCmdGetDriverVersion();
 
 	void SetUseWirelessDefaultBitRate();

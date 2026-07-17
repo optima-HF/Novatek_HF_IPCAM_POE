@@ -130,16 +130,18 @@ ONVIF_RET onvif_Subscribe(const char * lip, uint32 lport, Subscribe_REQ * p_req)
 ONVIF_RET onvif_Renew(Renew_REQ * p_req);
 ONVIF_RET onvif_Unsubscribe(const char * addr);
 ONVIF_RET onvif_CreatePullPointSubscription(const char * lip, uint32 lport, CreatePullPointSubscription_REQ * p_req);
-ONVIF_RET onvif_tev_SetSynchronizationPoint();
+ONVIF_RET onvif_tev_SetSynchronizationPoint(int eua_idx);
 ONVIF_RET onvif_PullMessages(PullMessages_REQ * p_req);
 /***************************************************************************************/
 void      onvif_notify(EUA * p_eua, ONVIF_NotificationMessage * p_message);
 BOOL      onvif_event_filter(ONVIF_NotificationMessage * p_message, EUA * p_eua);
 
 ONVIF_NotificationMessage * onvif_init_VideoMotionNotificationMessage(EUA * p_eua,int isStart);
+ONVIF_NotificationMessage * onvif_init_VideoSourceMotionAlarmNotificationMessage(EUA * p_eua,int isStart);
 ONVIF_NotificationMessage * onvif_init_VideoBlindNotificationMessage(EUA * p_eua,int isStart);
 ONVIF_NotificationMessage * onvif_init_VideoLossNotificationMessage(EUA * p_eua,int isStart);
 ONVIF_NotificationMessage * onvif_init_NotificationMessage3(EUA * p_eua, const char * topic);
+void      onvif_send_delayed_NotificationMessage(EUA * p_eua, const char * topic, int delay_ms);
 ONVIF_NotificationMessage * onvif_init_HumanDetectNotificationMessage(EUA * p_eua,int isStart);
 
 /*

@@ -100,7 +100,7 @@ public:
     //CICCInterface
     int OnCommand(CCmd &command);
 #endif
-    //
+
     int m_iPrtfperiad;
     bool m_bTransPrint;
 	volatile bool m_bExitNetThread;/*!<*/

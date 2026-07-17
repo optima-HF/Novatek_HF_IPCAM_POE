@@ -88,6 +88,7 @@ int	SetNetcommonConfig(void *mConn,int Index);
 int SetDebugConfig(void *mConn, int Index);
 int SetWebSocketConfig(void *mConn, int Index);
 int SetNetSnmpConfig(void *mConn, int Index);
+int SetNetPushConfig(void *mConn, int Index);
 #endif
 int SetFactoryConfig(void *mConn, int Index);
 int SetHttpsPortConfig(void *mConn,int Index);

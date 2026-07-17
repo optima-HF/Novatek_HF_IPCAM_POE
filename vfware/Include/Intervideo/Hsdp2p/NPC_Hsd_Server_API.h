@@ -14,7 +14,7 @@
 #include "HsdP2pCamRecord.h"
 
 
-//
+
 #ifdef _NPC_PT_EXPORTS
 	#define NPC_PT_API __declspec(dllexport)
 #else
@@ -38,11 +38,11 @@ extern "C"
 {
 #endif
 
-//
+
 
 bool NPC_SR_StartService();
 
-//
+
 void NPC_SR_StopService();
 
 void NPC_SR_SendFrame(int in_iMediaType,unsigned char *in_pMediaDataBuf, int in_iMediaDataLen,unsigned int		in_dwUserData);

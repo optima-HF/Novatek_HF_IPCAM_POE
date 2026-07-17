@@ -30,12 +30,12 @@ typedef enum _IntelligentType
 /******************************************************************/
 /// 
 /******************************************************************/
-// 
+
 typedef struct ANALYSE_DETECT_CAPS
 {
 	//INTELLIGENTTYPE
 	unsigned int	intelligent;
-	//
+
 	unsigned char chnnum[INTELLIGENT_NR];
 	/// 
 	unsigned int	reserve;
@@ -44,9 +44,9 @@ typedef struct ANALYSE_DETECT_CAPS
 /******************************************************************/
 /// 
 /******************************************************************/
-//
+
 //---------------------------------------------------//
-//
+
 #define MAX_RED_RIGION_NUM  8		///< 
 #define  MAX_RED_ALARM_LEVEL 8	///< 
 #define MAX_POINT_NUM 	4			///< 
@@ -56,9 +56,9 @@ typedef struct _ANALYSE_REGION
 }ANALYSE_REGION;
 typedef struct _RED_PARA
 {
-	//	
+
 	int 		enable;
-	//   
+
 	int 		channel;
 	///
 	int		iLevel;	
@@ -72,35 +72,35 @@ typedef struct _RED_PARA
 	int		reserve[4];
 }RED_PARA;
 //---------------------------------------------------//
-//
+
 typedef struct _LINE_PARA
 {
-	//	
+
 	int 		enable;
-	//   
+
 	int 		channel;
-	//
+
 	VD_POINT point[2];
-	//  
+
 	int		reserve[4];
 }LINE_PARA;
 //---------------------------------------------------//
-//
+
 typedef struct _DIRECT_PARA
 {
 }DIRECT_PARA;
 //---------------------------------------//
-//
+
 typedef struct _RECT_PARA
 {
 }RECT_PARA;
 //----------------------------------------------//
-//
+
 typedef struct _CROSS_PARA
 {
 }CROSS_PARA;
 //----------------------------------------------//
-//
+
 typedef struct _LINGER_PARA
 {
 }LINGER_PARA;
@@ -124,36 +124,36 @@ typedef struct _ANALYSE_DETECT_PARAM
 /******************************************************************/
 typedef struct _RED_RESULT
 {
-//
+
 	unsigned int red_state;
 	unsigned int warning_level;
 }RED_RESULT;
 //---------------------------------------------------//
-//
+
 typedef struct _LINE_RESULT
 {
 	unsigned int line_state;
 }LINE_RESULT;
 //---------------------------------------------------//
-//
+
 typedef struct _DIRECT_RESULT
 {
 	unsigned int direct_state;
 }DIRECT_RESULT;
 //---------------------------------------//
-//
+
 typedef struct _RECT_RESULT
 {
 	unsigned int rect_state;
 }RECT_RESULT;
 //----------------------------------------------//
-//
+
 typedef struct _CROSS_RESULT
 {
 	unsigned int cross_state;
 }CROSS_RESULT;
 //----------------------------------------------//
-//
+
 typedef struct _LINGER_RESULT
 {
 	unsigned int linger_state;

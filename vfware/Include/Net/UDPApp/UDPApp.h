@@ -24,13 +24,13 @@
 
 enum UDP_ENCODER_TYPE
 {
-	//
+
 	NOT_CONFIRMED,
-	//
+
 	MAJOR_ENCODER,
-	//
+
 	MINOR_ENCODER,
-	//
+
 	ERROR_MAJOR_ENCODER,
 };
 
@@ -38,9 +38,9 @@ enum UDP_CLI_STATUS
 {
 	//I 
 	WAITING_I_FRAME,
-	//
+
 	RECEIVING_ALL_DATA,
-	//
+
 	NR_UDP_CLI_STATUS,
 };
 
@@ -94,7 +94,7 @@ public:
 private:
 	int OpenUdpCliPort(int port);
 
-	//!
+
 	void ThreadProc(void);
 	
 private:

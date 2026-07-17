@@ -45,8 +45,8 @@ DLG_MSG;
 
 /*
  *  9*2 = 20
- * 
- * 
+
+
  */
 /* , |  */
 #define  DEFAULT_MAX_QUEUE_NUM_CMD		30
@@ -58,9 +58,9 @@ DLG_MSG;
 #define  DEFAULT_MIN_QUEUE_NUM_RECORD_VIDEO	30
 
 /*
- * 
- * 
- * 
+
+
+
  */
 #define MAX_RESERVE_PROCESS_BUFF_SIZE 1024+32
 
@@ -200,8 +200,8 @@ private:
 	CQueueNode * GetFront_Video();
 
 	/*! 
-	  * 
-	  * 
+
+
 	  * \param  void
 	  * \return void
 	  */
@@ -252,7 +252,7 @@ private:
 	CMutex *m_pMutexWaitMsgCmd;
 
 
-	// 
+
 	EnMsgType m_enLastDoNode;
 };
 

@@ -61,6 +61,15 @@ int NetGetHostIP(const char *pEthName,
 //\param [in] iScope 0x0:Global IP  0x20:Link IP
 int NetGetHostIP6(const char *pEthName, int *pPrefixLen, char *pHostIP6, const int iBufLen, const int iScope);
 
+/// Set the IPv6 address and prefix length.
+///
+/// \param [in] pEthName Interface name; NULL selects the default interface.
+/// \param [in] pHostIP6 IPv6 address.
+/// \param [in] iPrefixLen IPv6 prefix length.
+/// \retval 0 Success.
+/// \retval <0 Failure.
+int NetSetHostIP6(const char *pEthName, const char *pHostIP6, int iPrefixLen);
+
 
 
 
@@ -77,6 +86,14 @@ int NetGetGateway(const char *pEthName,
 int NetGetGateway6(const char *pEthName,
 				  char *pGateway,
                   const int iGLen, char type);
+
+/// Set the IPv6 default gateway.
+///
+/// \param [in] pEthName Interface name; NULL selects the default interface.
+/// \param [in] pGateway IPv6 gateway address.
+/// \retval 0 Success.
+/// \retval <0 Failure.
+int NetSetGateway6(const char *pEthName, const char *pGateway);
 
 
 /// ARP
@@ -195,7 +212,7 @@ int NetGetGateway2(const char *pEthName,
 		    char *pGateway,
                   const int iGLen);
                   
-// 
+
 /// 
 /// \param [in] pEthName 
 /// \param [in] addr IP
@@ -206,7 +223,7 @@ int NetGetGateway2(const char *pEthName,
 /// \retval <0  
 int NetAddRoute(const char *pEthName, struct in_addr addr, struct in_addr mask, struct in_addr gw, int nFlag);
 
-// 
+
 /// 
 /// \param [in] pEthName 
 /// \param [in] nFlag 0: host route 1: default route
@@ -349,13 +366,13 @@ typedef struct
 
 int WLanOpen(void);
 int WLanClose(void);
-//
+
 int WLanSetConfig(CONFIG_WLAN* pconfig);
 int WLanGetConfig(CONFIG_WLAN* pconfig);
 //int WLanScanDevices(WLanDeviceEnumProc proc);
 WLAN_DEVICE* WLanScanDevices(char * num);
 
-//
+
 int NetSetHostIPEx(const char *pEthName,  
 		   			const char *pHostIp,
                  			const char *pNetmask);

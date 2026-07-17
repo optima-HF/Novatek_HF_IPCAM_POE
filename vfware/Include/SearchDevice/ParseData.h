@@ -65,7 +65,7 @@ typedef struct _config_net_autosearch
 	unsigned long GateWayIP; //  IP
 	unsigned long DNSIP; // DNS IP
 
-	// 
+
 	unsigned long AlarmServerIP; // IP
 	unsigned short  AlarmServerPort; // 
 	unsigned long SMTPServerIP; // SMTP server IP
@@ -73,7 +73,7 @@ typedef struct _config_net_autosearch
 	unsigned long LogServerIP; // Log server IP
 	unsigned short  LogServerPort; // Log server port
 
-	// 
+
 	unsigned short  HttpPort; // HTTP
 	unsigned short  HttpsPort; // HTTPS
 	unsigned short  TCPPort; // TCP 
@@ -83,7 +83,7 @@ typedef struct _config_net_autosearch
 	unsigned long   McastIP; // IP
 	unsigned short  McastPort; // 
 
-	// 
+
 	unsigned char  MonMode; //  0-TCP, 1-UDP, 2-MCAST //1-TCP
 	unsigned char  PlayMode; //  0-TCP, 1-UDP, 2-MCAST//1-TCP
 	unsigned char  AlmSvrStat; //  0-, 1-
@@ -244,7 +244,7 @@ typedef struct
 	unsigned long GateWayIP; //  IP
 	unsigned long DNSIP; // DNS IP
 	unsigned long DNSIP2;
-	// 
+
 	unsigned short  TCPPort; // TCP 
 	unsigned short  UDPPort; // TCP 
 	unsigned short  HttpPort; // TCP 	

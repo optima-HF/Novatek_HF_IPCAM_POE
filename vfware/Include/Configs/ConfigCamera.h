@@ -240,6 +240,8 @@ typedef struct _CONFIG_ISP_
 	int NFLevel;
 	int UserModify;
 	int WBMode;
+	int HLCEnable;
+	int HLCLevel;
 	int Reserve;
 
 }CONFIG_ISP;
@@ -304,7 +306,7 @@ template<> void exchangeTable<CONFIG_FACE_SNAP>(CConfigExchange& xchg, CConfigTa
 void GetdefaultIspAE(int *AESensitive_night,int *ExpRefLevel_night,int *AESensitive_day,int *ExpRefLevel_day);
 
 #ifdef FACE_CAPTURE
-//
+
 typedef struct tagCONFIG_FACE_ALARM
 {
 	int  Enable;        //

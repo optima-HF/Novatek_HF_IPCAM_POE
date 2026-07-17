@@ -65,7 +65,7 @@ private:
 	CMutex	m_AudioMutex;						//
 	CMutex	m_TipTalkMutex;						//Mutex
 	CDevAudio *m_pDevAudio;
-	//
+
 	StartAudioInfo m_StartAudioInfo[AUDIO_MONITOR_TYPE+1];	
 
 	CConfigAudioInFormat m_CcfgAudio;//audio qjwang 091029

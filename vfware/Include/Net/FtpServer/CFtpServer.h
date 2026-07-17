@@ -1237,7 +1237,7 @@ class CFtpServer::CEnumFileInfo : public CFtpServer::IEnumFileInfo
 	 virtual unsigned int Seek(long lOff, unsigned int nFrom) = 0;
  };
 
- //!
+
  class CFtpServer::CFtpFile_Standard : public CFtpServer::IFtpFile
  {
  public:
@@ -1256,7 +1256,7 @@ class CFtpServer::CEnumFileInfo : public CFtpServer::IEnumFileInfo
  //////////////////////////////////////////////////////////////////////
  // CFtpServer::IFtpFileFactory CLASS
  // ftp file , IFtpFile, ftp
- // 
+
  //////////////////////////////////////////////////////////////////////
  class CFtpServer::IFtpFactory
  {

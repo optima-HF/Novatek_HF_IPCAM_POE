@@ -61,7 +61,7 @@ typedef enum _ZONE_TIME_E
 class CDlgNtpCli : public CThread
 {
 public:
-	//! 
+
     PATTERN_SINGLETON_DECLARE(CDlgNtpCli);
 	
 	CDlgNtpCli();

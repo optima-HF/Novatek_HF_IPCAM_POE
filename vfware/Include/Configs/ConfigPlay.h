@@ -6,16 +6,16 @@
 
 #define CHANNEL 16 //
 
-//!
+
 typedef struct tagCONFIG_PLAY
 {
 	//!	[0, 16]
 	int iChannels;
 	//!	[]
 	int iVolume[CHANNEL];
-	//!
+
 	int iSearchMask;
-	//!
+
 	VD_BOOL bContinue;			
 } CONFIG_PLAY;
 

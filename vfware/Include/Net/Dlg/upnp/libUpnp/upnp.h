@@ -251,16 +251,16 @@ public:
 	CMultiOperation( const char * multi_addr, const int multi_port );
 	~CMultiOperation();
 
-	//!
+
 	//!@return 
 	//!@retval 0 
 	//!@retval -1 
 	int Create();
 	
-	//
+
 	int Send( const char * buf, const int len );
 
-	//
+
 	int Send( const char * buf_in, const int len_in, const struct sockaddr_in * to_in );
 	//************************************
 	// Method:    Recv
@@ -357,8 +357,8 @@ public:
 	//!upnp
 	//!return 
 	//!retval 0  
-	//!
-	//!
+
+
 	//!retval -1 
 	int StartService();	//upnp
 	int StopService();

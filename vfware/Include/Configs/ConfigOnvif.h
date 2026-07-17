@@ -44,6 +44,8 @@ template<> void exchangeTable<CONFIG_ONVIF_SERVER>(CConfigExchange& xchg, CConfi
 void SyncWebOnvifPasswordIfNeeded(void);
 #endif //ONVIF
 
+void ConfigOnvif_MarkWebDefaultPasswordDone(void);
+
 /*BEGIN:add by longyuanbin 2019-9-24*/
 #ifdef ONVIFNEW
 typedef struct tagCONFIG_ANALYTICS_ENGINE_ANALYTICS_MODULE_ELEMENTITEM

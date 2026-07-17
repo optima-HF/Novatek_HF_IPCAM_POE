@@ -32,12 +32,12 @@ int time2second(SYSTEM_TIME * pSysTime1, SYSTEM_TIME * pSysTime2);
 int log2i(uint value);	//2
 void DumpHex(uchar *pdat);
 
-//
+
 void TestTimerStart(const char* file, int line);
 void TestTimerSample(const char* file, int line);
 void TestTimerStop(const char* file, int line);
 
-//
+
 void SYS_sleep(int ms);
 uint SYS_10msCnt(void);
 int SYS_getrtctime(DHTIME* ptime);
@@ -46,11 +46,11 @@ int SYS_getsysweek(SYSTEM_TIME * systime, char *buf, int flag);
 
 // k,M,G,Tunitindex1,2,3
 void Capa2Str(char *pstr, int bufsize, uint64 capa, int index);
-//! 
+
 void printAddr(void *pAddr, int col, int len);
 
 #ifndef SUPPORT_COOLVIEW
-// 
+
 typedef int (*dbi_send)(void* obj, unsigned char *buf, int size);
 typedef int (*dbi_recv)(void* obj, unsigned char *buf, int size);
 
@@ -71,7 +71,7 @@ int DI_destroy(struct Debug_Interface *di);
 struct Debug_Interface * DI_create(struct DI_config *cfg);
 #endif
 
-//
+
 /*void clear_time(DHTIME *ptime);
 uint iszero_time(DHTIME t);
 int compare_time(DHTIME t1,DHTIME t2);

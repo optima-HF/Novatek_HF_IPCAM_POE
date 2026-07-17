@@ -12,18 +12,6 @@
 #include "MultiTask/Timer.h"
 #define SET_THREAD_NAME(name) (prctl(PR_SET_NAME, (unsigned long)name))
 
-/* 1 =  ONVIF Server SDK  __FILE__/__LINE__/__FUNCTION__  -DONVIF_SDK_TRACE=1  */
-#ifndef ONVIF_SDK_TRACE
-#define ONVIF_SDK_TRACE 0
-#endif
-#if ONVIF_SDK_TRACE
-#define ONVIF_SDK_TRACE_LOC() printf("%s %d:%s\n", __FILE__, __LINE__, __FUNCTION__)
-#define ONVIF_SDK_TRACE_PRINTF(...) printf(__VA_ARGS__)
-#else
-#define ONVIF_SDK_TRACE_LOC() ((void)0)
-#define ONVIF_SDK_TRACE_PRINTF(...) ((void)0)
-#endif
-
 enum Commp{
  H264,
  H265,

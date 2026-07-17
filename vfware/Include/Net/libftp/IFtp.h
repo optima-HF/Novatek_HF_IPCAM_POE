@@ -63,7 +63,7 @@ public:
 	//				FTP_OK --
 	//				FTP_ERROR --, 
 	// Qualifier: /*= 0 
-	//
+
 	//************************************
 	virtual int FtpSendFileStart(char * filename, bool cover = true) = 0;
 	//FtpSendFileStart, FtpSendFileStart
@@ -71,7 +71,7 @@ public:
 	//FtpSendFileStart
 	virtual int FtpSendFileStop() = 0;
 	
-	//
+
 	virtual int FtpChangePath(char * szPath) = 0;
 
 	//, 
@@ -83,7 +83,7 @@ public:
 
 	//virtual int FtpList() = 0;//ftp, 
 	
-	//
+
 	virtual int FtpReturnRoot() = 0;//
 	
 	//ftp, 
@@ -108,8 +108,8 @@ public:
 	virtual int SetRest(const int offset=-1) = 0;
 
 	/**
-	*	
-	*	
+
+
 	*@param[in] file_name:,
 	*/
 	virtual int FtpFileStart(const char * file_name, const bool cover = true) = 0;

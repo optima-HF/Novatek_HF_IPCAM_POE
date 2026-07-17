@@ -49,7 +49,7 @@ enum FONT_STYLE
 	FS_SCALING	= 0x0010,	///< 
 };
 
-//!
+
 typedef enum FONT_ORDER
 {
 	FO_Left2Right,	//!
@@ -71,11 +71,11 @@ public:
 	ushort GetCharCode(VD_PCSTR pch, int *pn);
 	VD_BOOL GetFontSize(VD_SIZE *pSize, FONTSIZE fontsize = FONTSIZE_NORMAL);
 	uchar GetCharRaster(ushort code, uchar* p = NULL, int bufsize = 0, FONTSIZE fontsize = FONTSIZE_NORMAL);
-	//
+
 	int FindCommonChar(ushort code);
 	int GetTextExtent(VD_PCSTR str, int len=1024, FONT_STYLE fs = FS_NORMAL);
 
-	//!
+
 	FONT_ORDER_E GetFontOrder();
 	FONT_ORDER_E GetFontOrderByUnicode(ushort code);
 

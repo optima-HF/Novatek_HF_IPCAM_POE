@@ -111,7 +111,7 @@ private:
 	
 	void delList(list_head *pFrom, list_head *pTo);
 
-	//! 
+
 	void OnCapture(int iChannel, uint dwStreamType, CPacket *pPacket);
 
 	///< OSD

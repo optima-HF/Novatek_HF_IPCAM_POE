@@ -6,7 +6,7 @@
 
 #define N_COLOR_SECTION 2
 
-//! 
+
 typedef struct tagVIDEOCOLOR_PARAM
 {
 	int	nBrightness;		/*!< 	0-100 */
@@ -27,7 +27,7 @@ typedef struct tagVIDEOCOLOR_PARAM
 */
 }VIDEOCOLOR_PARAM; 
 
-//!
+
 typedef struct tagVIDEOCOLOR
 {
 	TIMESECTION			TimeSection;		/*!<  */
@@ -63,7 +63,7 @@ typedef TConfig<cameraprofile, N_SYS_CH, 4> CConfigCameraprofile;
 
 #ifdef FUN_SUPPORT_COLOR_TYPE
 
-//! 
+
 typedef struct tagVIDEOCOLOR_PARAM_EX
 {
     int iSharpness;

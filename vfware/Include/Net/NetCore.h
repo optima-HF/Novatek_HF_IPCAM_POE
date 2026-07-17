@@ -1,7 +1,7 @@
 //       NetCore.h
 //        : 
 
-//                               
+
 //
 #ifndef __NET_CORE_H__
 #define __NET_CORE_H__
@@ -150,9 +150,9 @@ typedef struct tagNetQueue
     struct timeval endTime;      /*  */
     unsigned long  totalSize;   /*  */
     int SocketSendFailFlag;    //!<, 
-                        //!
+
                         //!, dsp
-                        //!
+
     int SocketSendFailCnt;
     struct timeval SocetSendSleepTime;//!<
     int            CurrentDspRate;
@@ -169,7 +169,7 @@ typedef struct tagNode
     int buf_size;                       /**/
 } Node_t;
 
-//
+
 struct tagNetSTtateMonitor 
 {
     int ch_no;                  //
@@ -231,7 +231,7 @@ struct conn
     AudioHelper* pAudio;
     VodHelper* pVod;
 	//PicHelper*	  pPic;
-    //
+
     bool bVodFlag;
     int iVodChn;
 	
@@ -254,7 +254,7 @@ void   NetDelSubUser(struct conn *c);
 int NetOperateSubConn(struct conn *c,int iType,int iChn,unsigned long ulSequencFlag);
 
  int NetInsertDataToQueue(struct conn *c, msghdr_t *msg);
-// 
+
 
 int DvrNetSendMsg(struct conn *c, msghdr_t *msg);
 int DvrNetSendChain(struct conn *c, msghdr_t *chain);

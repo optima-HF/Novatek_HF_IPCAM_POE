@@ -125,6 +125,7 @@ extern void NetcommonTest(HttpConn *conn);
 extern void DebugConfig(HttpConn *conn);
 extern void WebSocketConfig(HttpConn *conn);
 extern void NetSnmpConfig(HttpConn *conn);
+extern void NetPushConfig(HttpConn *conn);
 #endif
 extern void FactoryConfig(HttpConn *conn);
 extern void DhcpConfig(HttpConn *conn);
@@ -255,16 +256,16 @@ static ENUM_MAP em_StreamType[] =
 	 SYSTEM_TIME endTime;
  }Filelistinfo;
 
-/* Firmware upgrade (chunked download) */
+/* ()*/
 typedef struct Upgrade{
-    int totalChunks;			// total chunk count
-	int chunkSize;				// chunk size
-    char md5[64];				// firmware MD5 from web client
-    MD5_CTX Md5Ctx;             // MD5 context for downloaded firmware
-    FILE *upgradeFile;          // saved upgrade file
-    size_t fileSize; 			// file size
-	int StartUpdate; 			// start upgrade flag
-	T_TarHeader pakHead;	    // package header
+    int totalChunks;			// 
+	int chunkSize;				// 
+    char md5[64];				// md5
+    MD5_CTX Md5Ctx;             // md5
+    FILE *upgradeFile;          // 
+    size_t fileSize; 			// 
+	int StartUpdate; 			// 
+	T_TarHeader pakHead;	    // 
 }Upgrade_t;
 
 #endif 

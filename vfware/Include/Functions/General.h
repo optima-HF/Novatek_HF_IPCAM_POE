@@ -18,6 +18,9 @@ public:
 	
 	VD_BOOL Start();
 	VD_BOOL Stop();
+
+	/** Re-apply ROI map from saved VideoRoimap config (call after encode channels are ready, e.g. after SetFormat). */
+	void ApplyRoimapConfig();
 	
 //	uint GetStandbyTime();
 

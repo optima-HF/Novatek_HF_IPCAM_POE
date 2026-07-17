@@ -48,7 +48,7 @@ public:
 	~CFtpDownloadBreak();
 
 	/**
-	*
+
 	*@param[in] local_file: 
 	*@param[in] server_file: 
 	*@return 0--

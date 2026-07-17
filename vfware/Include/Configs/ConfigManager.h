@@ -85,11 +85,11 @@ public:
 	
 	CConfigManager();
 
-	//! 
+
 	void initialize();
 	int recallConfig(const char* name, const char* user = NULL, int index = -1);
 	int recallConfigAll(const char* user = NULL);
-	//! 
+
 	void saveFile();
 	//! GUI
 	int SetDefaultConfig(int iConfigType);
@@ -104,7 +104,7 @@ public:
 	//CICCInterface
 	int OnCommand(CCmd &command);
 #endif
-    //! 
+
     int getNameByType(int type, char *name, int ilen);
 
 private:
@@ -119,7 +119,7 @@ private:
 	CConfigExchange* xchgFromName(const char* name);
 	VD_BOOL readConfig(const char* chPath, std::string& input);
 	void onTimer(uint arg);
-	//!
+
 	int setDefaultNetConfig();
 
 #ifdef DBG_PROXY
@@ -137,7 +137,7 @@ private:
 
 	MAP_TRANSLATE m_mapTranslate;			/*!< */
 
-	//
+
 	CConfigLocation			m_configLocation;	/*!<  */
 	CConfigGeneral			m_configGeneral;	/*!<  */
 
@@ -257,6 +257,7 @@ private:
 	CConfigDeveloperDebug m_configSshDebug;
 	CConfigWebSocket m_configWebSocket;
 	CConfigNetSnmp m_configNetSnmp;
+	CConfigNetPush m_configNetPush;
 #endif
 
 #ifdef FUNCTION_SUPPORT_RTSP
@@ -314,14 +315,42 @@ private:
 #if defined(WIFI_QUICKCONNECT) || defined(SIGNALINKS_WIFI)
 	CConfigWifiPair m_WifiPair;
 #endif
+#ifdef SHARPI
+	CConfigSharpIOTA m_sharpiOTA;
+#endif
+
+#ifdef TIANYING
+	CConfigTianYingOTA m_tiantingOTA;
+#endif
+
+#ifdef NEWWAYP2P
+	CConfigNEWWAYCloud m_NEWWAYCloud;
+#endif
 
 #ifdef RTMP_CLIENT
 	CConfigRTMPClient m_RTMPClient;
 #endif
 
+#ifdef ACCUMSMART
+	CConfigAccumSmartPost m_AccumSmartPost;
+#endif
+
 #ifdef PPCSP2P
 	CConfigPPCSPwd m_PPCSPwd;
 #endif
+
+#ifdef TUTK
+	CConfigTUTKPwd m_TUTKPwd;
+#endif
+
+#if defined(JIUANYS) || defined(EDMPCLOUD)
+	CConfigJiuanYsCfg m_JiuanYsCfg;
+#endif
+
+#if defined(HDMPCLOUD)
+	CConfigHdmpCfg m_HdmpCfg;
+#endif
+
 
 	CTimer m_Timer;
 	std::string m_stream;	// 

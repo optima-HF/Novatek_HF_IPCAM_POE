@@ -14,7 +14,7 @@
 #include "Net/Dlg/DlgDDNSCli.h"
 #include "Net/NetConfig.h"
 
-//! 
+
 typedef struct __config_general 
 {
 	uchar	Version[8];		/*!<  */
@@ -38,7 +38,7 @@ __attribute__((packed))
 #endif
 CONFIG_GENERAL_OLD;
 
-//! 
+
 typedef struct 
 {
 	TSECT 	Sector;				/*!< */
@@ -53,7 +53,7 @@ typedef struct
 	uchar	Reserve[3];
 }COLOR_PARAM;
 
-//! 
+
 typedef struct  
 {
 	uchar ColorVersion[8];	
@@ -62,7 +62,7 @@ typedef struct
 
 
 
-//! 
+
 typedef struct 
 {
 	uchar	Com_Version[8];		/*!<  */
@@ -118,7 +118,7 @@ enum enc_cover_type
 	ENC_COVER_NUM = 0x3
 };
 
-//! 
+
 typedef struct  
 {
 	uchar	ImageSize;			/*!<  capture_size_t(DVRAPI.H) */
@@ -130,7 +130,7 @@ typedef struct
 	ushort	usBitRate;			/*!<,0 - 4096K */	
 }ENCODE_OPTION;
 
-//! 
+
 typedef struct  
 {
 	uint	TitlefgRGBA;			/*!< RGB */
@@ -222,7 +222,7 @@ typedef struct {
 } OLD_CONFIG_CAPTURE;
 
 
-//! 
+
 typedef struct 
 {
 	uchar	RecVersion[8];					/*!<  */
@@ -259,7 +259,7 @@ typedef struct __video_cover_attr_t
 	uchar iRev[28];	// 
 }VIDEO_COVER_ATTR_T;
 
-//! 
+
 typedef struct __video_cover_caps_t
 {
 	unsigned char		iEnabled;		// 1 0 
@@ -275,19 +275,19 @@ typedef struct __video_cover_caps_t
 class CConfigConversion : public CObject
 {
 public:
-	//!	 	
+
 	CConfigConversion();
 
-	//! 	
+
 	~CConfigConversion();
 
-	//! 
+
 	void Convert();
 	
-	//! 
+
 
 	
-	//! 
+
 	int SaveOldColor(CONFIG_COLOR_OLD* pConfig, int iChannel = -1);
 	
 	//! Color
@@ -297,28 +297,28 @@ public:
 	/**/
 	int SaveOldChannelTitle(CONFIG_TITLE_OLD*pConfig);
 
-	//! 
+
 	int SaveOldEncode(CONFIG_CAPTURE_OLD* pConfig, int iChannel = -1);
 	
-	//! 
+
 	void LoadOldEncode(CONFIG_CAPTURE_OLD* pConfig, int iChannel = -1, VD_BOOL bDefault = FALSE);
 
-	//! 
+
 	int SaveOldEncode_V2201(CONFIG_CAPTURE_V2201* pConfig, int iChannel = -1);
 
-	//! 
+
 	void LoadOldEncode_V2201(CONFIG_CAPTURE_V2201* pConfig, int iChannel = -1, VD_BOOL bDefault = FALSE);
 
-	//! 
+
 	int SaveOldRecord(CONFIG_RECORD_OLD* pConfig);
 
-	//! 
+
 	void LoadOldRecord(CONFIG_RECORD_OLD* pConfig, int iChannel = -1, VD_BOOL bDefault = FALSE);
 
-	//!
+
 	int SaveOldAutoMain(CONFIG_AUTO_OLD* pConfig);
 
-	//!
+
 	void LoadOldAutoMain(CONFIG_AUTO_OLD* pConfig, VD_BOOL bDefault = FALSE);
 
 /************************************************************************/
@@ -328,7 +328,7 @@ public:
 	int m_bOldUseDHCP ;
 	CParse m_configParse;
 	void ParseConfig(); 
-	//!
+
 	void LoadNetConfigOld(CONFIG_NET *pNetConfig, VD_BOOL bDefault = FALSE);
 	int SaveNetConfigOld(CONFIG_NET *pNetConfig, int bUseDHCP, int bUpdate = 1);  //bUpdate , 1, 2
 

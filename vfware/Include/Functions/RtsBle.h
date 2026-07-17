@@ -3,8 +3,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "System/Object.h"
 
 #ifdef RTSBLE_CONFIG_WIFI
+
+#if defined(TUTK)
+#include "nimbleCtr.h"
+#endif
+
 enum BLUETOOTH_STAT
 {
     BLUETOOTH_UNINIT,
@@ -29,6 +35,11 @@ private:
     static void* BlueToothProc(void *arg);
     int startRtsBle();
     int stopRtsBle();
+	
+	#if defined(TUTK)
+	static int nimble_access_cb(nimble_access_t* param);
+	#endif
+	
     int m_BlueStat;
     int m_BlueEnable;
 	CMutex	m_Mutex; 

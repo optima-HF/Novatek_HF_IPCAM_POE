@@ -6,7 +6,7 @@
 
 #define COVERNUM 8 //
 
-//!
+
 typedef struct  tagVIDEO_WIDGET
 {
 	
@@ -24,7 +24,7 @@ typedef struct  tagNET_VIDEO_WIDGET
 	VIDEO_WIDGET	dstWidget;
 } NET_VIDEO_WIDGET;
 
-//
+
 #define COVERNUM 8
 #define MARKERNUM 1
 typedef struct  tagNET_VIDEO_COVER
@@ -34,7 +34,7 @@ typedef struct  tagNET_VIDEO_COVER
 	VIDEO_WIDGET	dstCovers[COVERNUM];
 } NET_VIDEO_COVER;
 
-//!
+
 typedef struct tagCONFIG_VIDEOWIDGET
 {
 	VIDEO_WIDGET	dstCovers[COVERNUM];

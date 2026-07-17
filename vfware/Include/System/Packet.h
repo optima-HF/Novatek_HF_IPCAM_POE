@@ -8,6 +8,7 @@
 #include <deque>
 
 #include <assert.h>
+#include "Support.h"
 #include "MultiTask/Mutex.h"
 #include "MultiTask/Guard.h"
 #include "Object.h"
@@ -15,7 +16,6 @@
 #include "Functions/Encode.h"
 #include "System/BaseTypedef.h"
 #include "Configs/ConfigVideoColor.h"
-#include "Support.h"
 
 //#define PKT_HDR_SIZE 104
 //ushort->int zhy 20150710 
@@ -57,7 +57,7 @@ enum FrameBeginEndFlag
 
 #define FRAME_MAX_NUM (8)
 
-//! 
+
 typedef struct
 {
 	uchar FrameType;					/*!<  */
@@ -69,7 +69,7 @@ typedef struct
 	uchar reserve;					/**/
 }FRAMEINFO;
 
-//! 
+
 typedef struct
 {
 	FRAMEINFO FrameInfo[FRAME_MAX_NUM];  /*!<  */
@@ -144,7 +144,7 @@ public:
 	static void config(int totalSize, int pageSize );
 	/*
 	 * @brief linuxmalloc, new ,
-	 * 
+
 	 * bDelay : true false:
 	 */
 	static void MemoryDelay(bool bDelay);
@@ -198,7 +198,7 @@ int getPackFlag(CPacket *pPkt);
 
 VD_BOOL getImageSizeFromPacket(CPacket* pPkt, VD_SIZE* pSize, int itype = PACK_TYPE_FRAME_I);
 
-//
+
 int GetFrameHeadInfo(const uchar* Buffer, unsigned int Bufferlen, int *FrameType, unsigned int *FrameLen, int *HeadLen);
 
 int GetFrameHeadInfoEx(const uchar* Buffer, unsigned int Bufferlen, int *FrameType, unsigned int *FrameLen, int *HeadLen, int *FrameRate);

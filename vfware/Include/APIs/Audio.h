@@ -157,8 +157,8 @@ typedef struct tagAUDIOIN_FORMAT
 
 typedef struct tagAUDIOIN_CAPS
 {
-       /* 
-       1line in 2 mic in */
+
+       /* bit1=line in, bit2=mic in */
        unsigned char ucAudioInType;
        //!, ucRes[2]
        //!1- 0-

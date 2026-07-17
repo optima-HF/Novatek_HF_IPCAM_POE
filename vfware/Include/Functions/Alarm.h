@@ -122,6 +122,7 @@ public:
 	void Motion(uint dwState);
 	void Loss(uint dwState);
 	void Blind(uint dwState);
+	void ApplyBlindDetectToDevice();
 #ifdef FACE_CAPTURE //add by longyuanbin
 	void FaceSnap(uint Startflag,char *pContext)
 ;
@@ -161,14 +162,13 @@ public:
 
 	void Dump();
 
-	//! 
+
 	uint GetTimeValid(int alarmtype, int type);
 
 	uint 	GetAlarmOutType();
 	void 	SetAlarmOutType(uint dwMod);
 
 	int GetWireConnectState();//GetNetState
-	VD_BOOL IsCurrentTimeInRange(SYSTEM_TIME &start_time, SYSTEM_TIME &end_time, VD_BOOL check_date = FALSE);
 	VD_BOOL CheckOneKeyDisarming(CONFIG_ONEKEY_DISARM &cfgOneKeyDisarm);
 	
 private:
@@ -203,7 +203,8 @@ private:
 
 	void OnLightLed(uint arg);
 	void OnAlarmAudio(uint arg);
-	int CheckTimePeriod(TIMESECTION (*sch)[6], unsigned sizeSch);
+	VD_BOOL IsCurrentTimeInRange(SYSTEM_TIME &start_time, SYSTEM_TIME &end_time, VD_BOOL check_date = FALSE);
+	VD_BOOL CheckTimePeriod(TIMESECTION (*sch)[6], unsigned sizeSch);
 
 private:
 	CDevAlarm 		* m_pDevAlarm;
@@ -321,34 +322,34 @@ private:
 
 	int		m_wireConnectStatus;//,0-,-1-,-2-
         
-	//
+
 	CConfigAlarm		m_CCfgAlarm;
-	//
+
 	CConfigNetAlarm 	m_CCfgNetAlarm;
-	//
+
 	CConfigTripWireDetect m_CCfgTripWire;
-	//
+
 	CConfigRegionDetect m_CCfgRegion;
-	//
+
 	CConfigMotionDetect	m_CCfgMotion;
-	//
+
 	CConfigLossDetect	m_CCfgLoss;
-	//
+
 	CConfigBlindDetect	m_CCfgBlind;
-	//
+
 	CConfigDecoderAlarm		m_CDecAlarm;	
 #ifdef _SUVA
 	CConfigSuvaDetect  m_CCfgSuva;
 #endif	
 
 #ifdef FUNCTION_SAVIA_INTELLIGENT  //add langzi 2009-12-17 savia	
-	//
+
 	CConfigIntelligentDetect  m_CCfgIntelligent;        //add langzi 2009-12-12
 #endif //end langzi
 #ifdef FUNCTION_INTELLIGENT  
 	CConfigRedDetect	m_CCfgRedDetect;
 #endif 
-	//
+
 	CConfigNetAbort		m_CCfgNetAbort;	
 	//IP
 	CConfigNetArp		m_CCfgNetArp;	

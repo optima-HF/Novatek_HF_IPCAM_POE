@@ -115,7 +115,7 @@ typedef  struct tagDSTTIMES
 	int Minute;
 }DSTTIMES;
 
-//! 
+
 typedef struct tagDST_POINT
 {
 	//!year [2000,2037]
@@ -132,7 +132,7 @@ typedef struct tagDST_POINT
 	DSTTIMES time;
 } DST_POINT;
 
-// 
+
 typedef struct tagDST_DMS
 {	
 	int iDegree;		//
@@ -141,14 +141,14 @@ typedef struct tagDST_DMS
 	int iDirection;   //  N  S  E  W
 }DST_DMS;
 
-// 
+
 typedef struct tagLocationDMS_t
 {	
 	DST_DMS latitude; //
 	DST_DMS longitude; //
 }CoordinateDMS;
 
-//!
+
 typedef struct tagCONFIG_LOCATION
 {
 	int iVideoFormat;		/*!< :¡°PAL¡±, ¡°NTSC¡±, ¡°SECAM¡± */	

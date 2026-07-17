@@ -18,7 +18,7 @@ static ENUM_MAP em_autorebootday[] =
 	{NULL, }
 };
 
-//!
+
 typedef struct tagCONFIG_AUTOMAINTAIN
 {
 	/*!< 	¡°Never¡±, ¡°Everyday¡±, ¡°Sunday¡±, ¡°Monday¡±, 

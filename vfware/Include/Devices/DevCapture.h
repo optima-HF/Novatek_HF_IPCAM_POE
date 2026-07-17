@@ -13,7 +13,7 @@
 #include "Media/ICapture.h"
 
 extern int g_nCapture;
-//! 
+
  #ifdef _VENDOR_APHD_CHNAME
 #define RASTER_LENGTH 2048
 #elif FUNC_MUTILINE_TITLE
@@ -22,7 +22,7 @@ extern int g_nCapture;
 #define RASTER_LENGTH 1024
 #endif
 
-//! 
+
 enum DataUsedType
 {
 	DATA_READY =0x0,			/*!<   */
@@ -33,10 +33,10 @@ enum DataUsedType
 	DATA_ALL = 0xf				/*!<  */
 };
 
-//!  
+
 VD_BOOL GetCaps(CAPTURE_CAPS * pCaps);
 
-//!  
+
 VD_BOOL GetExtCaps(CAPTURE_EXT_STREAM * pCaps);	
 
 //! */
@@ -55,44 +55,44 @@ class CDevCapture : /*public CThread,*/ public ICapture
 	friend class CCaptureManager;
 
 public:
-	//! 
+
 	typedef TSignal3<int, uint, CPacket *>::SigProc SIG_DEV_CAP_BUFFER;
 	
-	//! 
+
 	CDevCapture(LOGIC_CHN iChannel, ANALOG_CHN analog_chn);
 
-	//! 
+
 	~CDevCapture();
 	uint 		m_streamType;
 	/*int BindAnalogChn(ANALOG_CHN analog_chn);*/
 	ANALOG_CHN& GetAnalogChn();
 
-	//!  
+
 	static	int 	GetChannels ();
 
-	//! 
+
 	static void 	Synchronize();
 
-	//! 
+
 	VD_BOOL SetVstd(uint dwStandard);
-	//!
+
 //#ifdef LINUX
 //	VD_BOOL CreatSnap(void);
 //#endif
 
-	//! 
+
 	VD_BOOL SetCover(VD_RECT *pRect, uint Color, int Enable, int index = 0);
 
-	//! 
+
 	VD_BOOL SetTime(SYSTEM_TIME * pSysTime);
 
-	//! 
+
 	VD_BOOL SetFormat( CAPTURE_FORMAT *pFormat, uint dwType = CHL_MAIN_T);	
 	
-	//! 
+
 	VD_BOOL getImageSize(capture_size_t* pSize, uint dwType = CHL_MAIN_T);
 	
-    //! 
+
     const CAPTURE_FORMAT * GetFormat(uint dwType = CHL_MAIN_T) const;
 
 	//! I
@@ -106,24 +106,24 @@ public:
 	void SetTimeTleEn(uchar enable);
 	void SetChanTleEn(uchar enable);
 #endif
-	//! 
+
 	VD_BOOL SetTitle(CAPTURE_TITLE_PARAM_V2 *pTitle, VD_PCRECT pRect, VD_PCSTR str = NULL, FONTSIZE fontsize = FONTSIZE_NORMAL);
 #ifdef FUNC_MUTILINE_TITLE
     VD_BOOL SetMultiLineTitle(CAPTURE_TITLE_PARAM_V2 *pTitle, VD_PCRECT pRect, VD_PCSTR str = NULL, FONTSIZE fontsize = FONTSIZE_NORMAL);
 #endif   
-	//! 
+
 	VD_BOOL Start(CObject * pObj, SIG_DEV_CAP_BUFFER pProc, uint dwFlags,uint dwStreamType = CHL_MAIN_T);
 	
-	//! 
+
 	VD_BOOL Start(uint dwStreamType = CHL_MAIN_T);
 
-	//! 
+
 	VD_BOOL Stop(CObject * pObj, SIG_DEV_CAP_BUFFER pProc, uint dwFlags, uint dwStreamType = CHL_MAIN_T);
 
-	//! 
+
 	VD_BOOL Stop(uint dwStreamType = CHL_MAIN_T);
 	
-	//! 
+
 	VD_BOOL GetState(uint dwStreamType = CHL_MAIN_T);
 
 	uint GetBufferLength();
@@ -131,13 +131,13 @@ public:
 	//! I
 	void  SetIFrameNum(int number);
 	
-	//! 
+
 	VD_BOOL adjustPreBuffer();
 
-	//! 
+
 	uint GetBitRate(int dwType = CHL_MAIN_T);
 	
-	//! 
+
 	void CalculateBitRate();
     
 	//! 1
@@ -146,13 +146,13 @@ public:
 	////! 
 	//void ThreadProc();
 
-	//! 
+
 	void OnData(CPacket *pPacket, int chn, uint dwType);
 
-	//! 
+
 	void OnRecData(CPacket ** pPacket);
 
-	//! 
+
 	int GetVolume(int *pVolume);
 	//  added by billhe at 2009-5-20
 	uint GetMonitorCount();
@@ -172,16 +172,16 @@ public:
 //	//! 
 //	VD_BOOL GetSnapBuffer(CPacket **pPkt);
 //#endif
-	//! 
+
 	static CDevCapture* instance(LOGIC_CHN iChannel); 
 
 	static CCaptureManager* getManager();
 	static void stopAllCapture();
-	//! 
+
 	static void TextToRaster(uchar * pBuffer, VD_PSIZE pSize, VD_PCRECT pRect, VD_PCSTR str, FONTSIZE fontsize = FONTSIZE_NORMAL);
 
 private:	
-	// 
+
 	void statFrameInfo(CPacket *packet);
 
 private:
@@ -230,7 +230,7 @@ private:
 #endif
 	CAPTURE_FORMAT m_captureFormat[CHL_FUNCTION_NUM];
 
-	// 
+
 	enum{maxFrameType = 5};
 	struct FrameStatInfo
 	{
@@ -247,12 +247,12 @@ private:
 #ifdef _2761_EXCEPTION_CHK_
 	//0
 	//12
-	//
-	//
+
+
 	int m_AVExceptionStatus;  
 	int m_LastAudioFrames;
 	int m_LastVideoFrames;
-	//
+
 	int m_ExceptionTimes;
 #endif
 };
@@ -264,31 +264,31 @@ private:
 class CCaptureManager : public CThread
 {
 public:
-	//! 
+
 	CCaptureManager();
 
-	//! 
+
 	~CCaptureManager();
 	
-	//! 
+
 	void Init(int iChannel, CDevCapture *pDev);
 
-	//! 
+
 	void OnCap(uint arg);	
 
-	//! 
+
 	void SetTitle();
 	
-	//! 
+
 	void Start();
 
-	//! 
+
 	void Stop();
 	
-	//! 
+
 	void ThreadProc();
 
-	// 
+
 	void dumpStatInfo();
 
 private:

@@ -97,29 +97,29 @@ public:
 		snapTriggerManual,  /**/
 	};
 
-	//! 
+
 	CSnap();
 
-	//! 
+
 	~CSnap();
 
-	//! 
+
 	void init(int iNum, int iChannel);
 
-	//!	
+
 	VD_BOOL start(snapTriggerMode snapMode);
 
-	//! 
+
 	VD_BOOL stop();
-	//
+
 	VD_BOOL stopSnap();
 
 	uchar getState();
 
-	//! 
+
 	int getSnap(Snap_Data *pSnap, int seconds);
 
-	//! 
+
 	int getSnap(Snap_Data *pSnap, CSnapBuffer::snapDirection iDirection);
 	
 #ifdef SNAP_NET_THREAD_MULTI
@@ -133,7 +133,7 @@ public:
 
 private:
 
-	//! 
+
 	void OnSnap(int iChannel, uint dwStreamType, CPacket *pPacket);
 
 private:
@@ -183,10 +183,10 @@ class CSnapManager : public CObject
 public:
 	PATTERN_SINGLETON_DECLARE(CSnapManager);
 
-	//! 
+
 	CSnapManager();
 
-	//! 
+
 	~CSnapManager();
 
 	void start();
@@ -208,7 +208,7 @@ public:
 
     int storageHDD(int channel,CPacket *pPacket , uchar byFlag, bool force = false);
 
-	//! 
+
 	VD_BOOL CheckSection(uint arg, int iChannel);
 private:
 

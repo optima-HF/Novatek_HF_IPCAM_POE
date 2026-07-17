@@ -5,7 +5,7 @@
 * All rights reserved.
 *
 * VD_HTTP.cpp
-* 
+
 * HTTP
 HTTPHTTPRTSPSIP
 HTTPparseLine

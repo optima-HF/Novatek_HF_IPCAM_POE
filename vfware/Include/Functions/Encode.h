@@ -48,32 +48,32 @@ public:
 	CEncode();
 	virtual ~CEncode();
 	
-	//! 
+
 	VD_BOOL Start();
 
 private:
-	//! 
+
 	void SetInfoTitle(CAPTURE_TITLE_PARAM_V2 *pTitle, VD_PCRECT pRect, VD_PCSTR str, int iChannel);
 public:
-	//! 
+
 	void setOSDTitle(int index, int layout, VD_BOOL enable, VD_PCSTR str, int iChannel);
 	
-	//! 
+
 	void ClearInfoTitle(int iChannel);
 
 	//! DSP
 	VD_BOOL IsAlive();
 	
-	//! 
+
 	void setEncodeType(int irecType, int iChannel);
 
-	//! 
 
-	//! 
+
+
 	int getEncodeType(int iChannel);
 
 	void getCapFormat(CAPTURE_FORMAT format[]);
-		//! 
+
 	void SetTimeChannelTitle(int index, int iChannel);
 	void UpdateConfig();
 	void StartMonitorColor();
@@ -82,15 +82,15 @@ public:
 
 private:
 	void GetColorFormat(unsigned int &colorformat,int isshowweek);
-	//! 
+
 	void onConfigEncode(CConfigEncode& cConfigEncode, int& iRet);
 
-	//! 
+
 	void onConfigVideoWidget(CConfigVideoWidget& cConfigVideoWidget, int& iRet);
 
-	//! 
+
 	void onConfigVideoColor(CConfigVideoColor& cConfigVideoColor, int& iRet);
-	 //
+
 	void onConfigCameraprofile(CConfigCameraprofile& cConfigVC, int& iRet);
 #ifdef FUN_SUPPORT_COLOR_TYPE
         void onConfigVideoColorEx(CConfigVideoColor_EX & cConfigVC, int& iRet);
@@ -99,12 +99,12 @@ private:
 	/// 
 	void onConfigVideoControl(CConfigVideoControl& cConfigVCtrl, int& iRet);
 
-	//! 
+
 	void onConfigLocation(CConfigLocation& cConfigLocation, int &iRet);
 
-	//
+
 	void onConfigOsdweek(CConfigOsdWeek& cConfigOsdweek, int &iRet);
-	//! 
+
 	void onConfigChannelTitle(CConfigChannelTitle& config, int& ret);
     
 #ifdef FUNC_MUTILINE_TITLE      
@@ -122,7 +122,7 @@ private:
 	void Monitor(uint arg);
 	void ColorMonitor(uint arg);//
 
-	//! 
+
 	void AppEncodeConfig(CONFIG_ENCODE& cfgNew, CONFIG_ENCODE& cfgOld, int iChannel, uint dwStreamRestart = 0xffffffff);
 
 	void CompareEncode(CONFIG_ENCODE& cfgNew, CONFIG_ENCODE& cfgOld, 

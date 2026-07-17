@@ -71,30 +71,30 @@ set_network <network id> <variable> <value> = set network variables
 #define WIFI_DEV_AP_CONFIG			"/mnt/mtd/Config/ap.conf"
 
 
-//
+
 #define BASE_PATH  										"/mnt/custom/voice/"	// "/mnt/custom/voice/"
 
-//
+
 #define V_DI											BASE_PATH"v_di.pcm"
-//
+
 #define V_RESET_START_WAIT								BASE_PATH"v_reset_start_wait.pcm"
-//
+
 #define V_WAIT_CONNECT									BASE_PATH"v_wait_connect.pcm"
-//
+
 #define V_WAIT_CONNECT_NEXT								BASE_PATH"v_wait_connect_next.pcm"
 //WIFI
 #define V_QRCODE_CONNECT_WIFI							BASE_PATH"v_QRcode_connect_wifi.pcm"
-//
+
 #define V_CONFIG_FINISH									BASE_PATH"v_config.pcm"
-//
+
 #define V_CONFIG_NEXT									BASE_PATH"v_config_next.pcm"
-//
+
 #define V_QRCODE_FRONT_CAMERA							BASE_PATH"v_QRcode_front_camera.pcm"
 //APPWIFI
 #define V_SSID_PWD_NEXT									BASE_PATH"v_ssid_pwd_next.pcm"
-//
+
 #define V_CONNET_WAIT									BASE_PATH"v_connet_wait.pcm"
-//
+
 #define V_SSID_PWD_ERROR_BACK							BASE_PATH"v_ssid_pwd_error_back.pcm"
 
 
@@ -115,13 +115,13 @@ set_network <network id> <variable> <value> = set network variables
 #define CP_V_SD_CARD_DETECTED							BASE_PATH"v_sd_card_detected.pcm"
 //SD
 #define CP_V_SD_CARD_REMOVED							BASE_PATH"v_sd_card_removed.pcm"
-//
+
 #define CP_V_DEVICE_ADD									BASE_PATH"v_device_add.pcm"
 //,
 #define CP_V_UPGRADE_PLEASE_WAIT						BASE_PATH"v_upgrade_camera_please_wait.pcm"
-//
+
 #define CP_V_UPGRADE_SUCCESS							BASE_PATH"v_upgrade_success.pcm"
-//
+
 #define CP_V_WIRED_NETWORK_CONNECTED					BASE_PATH"v_wired_network_connected.pcm"
 
 
@@ -160,7 +160,11 @@ typedef struct Zbar_wifi_info {
     int         	 noise_level;    /**< dBm*/
 }ZBAR_WIFI_INFO;
 
+#ifdef TUTK
+#define ZBAR_WIFI_INFO_MAX 40
+#else
 #define ZBAR_WIFI_INFO_MAX 10
+#endif
 
 typedef struct Zbar_wifi_s{
     int   count;                     /**< wifi */
@@ -170,35 +174,35 @@ typedef struct Zbar_wifi_s{
 
 enum TipsVoice_Type
 {
-	//
+
 	TIPS_DI = 0,
-	//
+
 	TIPS_RESET_START_WAIT ,
 
-	//
+
 	TIPS_WAIT_CONNECT ,
 
-	//
+
 	TIPS_WAIT_CONNECT_NEXT ,
 
 	//WIFI
 	TIPS_QRCODE_CONNECT_WIFI ,
 
-	//
+
 	TIPS_CONFIG_FINISH ,
 
-	//
+
 	TIPS_CONFIG_NEXT ,
 
-	//
+
 	TIPS_QRCODE_FRONT_CAMERA , 
 
 	//APPWIFI
 	TIPS_SSID_PWD_NEXT ,
 
-	//
+
 	TIPS_CONNET_WAIT ,
-	//
+
 	TIPS_SSID_PWD_ERROR_BACK ,
 };
 
@@ -320,18 +324,20 @@ public:
 	///< 
 	bool Stop();
 
+	bool GetBleWifiConnectStatus();
 
+	int SetBleWifiConnet(char *ssid, char *pwd);
 public:
-	//
+
 	int GetZbarScanWifiResultAndSetWifi(unsigned char *Rbuffer ,unsigned long bsize);
 
-	//
+
 	int GetBlueToothScanWifiResultAndSetWifi();
 
-	//! 
+
 	int GetZbarScanJpegResult(unsigned char *Jbuffer , unsigned long size);
 
-	//! 
+
 	bool CheckJpegFromat(unsigned char *Cbuffer,unsigned long length);
 
 	// JPEG
@@ -341,14 +347,14 @@ public:
 	int analyzeJson(unsigned  char *jsonStr, char *ssid, char *pwd, int len);
 
 public:
-	//
+
 	//! IP
 	bool DHCPgetIPAddress();
 	//! IP
 	bool DHCPgetIPAddressEth0();
-	//! 
+
 	bool ClearAllNetWorkConfig();
-	//! 
+
 	bool CheckNetWorkConnectStatus();
 	//! wifi
 	int CheckWifiConnectStatus();
@@ -357,7 +363,7 @@ public:
 	
 	int GetWiFiRssi(WIFI_RSSI_INFO *wRssi);
 	int GetWiFiIfname(WIFI_IF_NAME *wIfname);
-	//! 
+
 	int GetNetWorkConnetStatusInfo(WIFII_STATUS_INFO *wifiInfo);
 
 	//! / wifi
@@ -374,7 +380,7 @@ public:
 
 	bool VoicePromptsProc();
 
-	//! 
+
 	int VoicePrompts(int type);
 
 	int set_led_status(uint red, uint blue);
@@ -383,7 +389,7 @@ public:
 
 	bool get_network_connect_status();//
 
-	//! 
+
 	int TipsVoicePlay(int tipsType);
 
 	bool StartAPWithSsid(char *apSSID);
@@ -396,16 +402,20 @@ public:
 	bool SetWifiChannelFrequencyStatus(bool status);
 	
 	int ZbarConfigQrDataCallBack(char* ssid,char* pwd);
+
+	bool SetWifiMac(const char* mac);	
 	
-private:
-	//! 
-	bool CheckCommandWithOk(char *cmd);
 	bool CleanAllWiFi();
+	bool SaveConfigWiFi();
+private:
+
+	bool CheckCommandWithOk(char *cmd);
+	
 	int AddWiFi();
 	bool SetSSID(char *ssid , int id = 0);
 	bool SetPassword(char *psk , int id = 0);
 	bool SetProtocol(int id, int en_crypt);
-	bool SaveConfigWiFi();
+	
 	bool DisableWiFi(int id = 0);
 	bool EnableWiFi(int id = 0);
 	bool SetAutoConnetctWifi();
@@ -417,7 +427,7 @@ private:
 private:
 
 	
-	//! 
+
 	void JpegOnSnap(int iChannel, uint dwStreamType, CPacket *pPacket);	
 	
 	void ThreadProc();

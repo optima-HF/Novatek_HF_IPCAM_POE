@@ -30,7 +30,7 @@ public:
 	VD_BOOL Detach(CObject * pObj, SIG_COM_BUFFER pProc);
 	void SendAlarm(uint mask, int type);
 
-	//! 
+
 	VD_BOOL GetCommState();
 
 
@@ -41,7 +41,7 @@ public:
 private:
 	void CreateProduct();
 
-	//! 
+
 	void onConfigComm(CConfigComm *pConfig, int& ret);
 
 private:

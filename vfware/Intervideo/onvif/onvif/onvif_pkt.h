@@ -369,6 +369,8 @@ int build_tr2_DeletePrivacyMask_rly_xml(char * p_buf, int mlen, const char * arg
 int build_tr2_GetPrivacyMasks_rly_xml(char * p_buf, int mlen, const char * argv);
 int build_tr2_SetPrivacyMask_rly_xml(char * p_buf, int mlen, const char * argv);
 int build_tr2_GetPrivacyMaskOptions_rly_xml(char * p_buf, int mlen, const char * argv);
+int build_tpl_GetIntelligentLighting_rly_xml(char * p_buf, int mlen, const char * argv);
+int build_tpl_SetIntelligentLighting_rly_xml(char * p_buf, int mlen, const char * argv);
 
 #endif // end of MEDIA2_SUPPORT
 

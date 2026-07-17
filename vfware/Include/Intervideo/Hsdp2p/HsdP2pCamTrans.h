@@ -38,7 +38,7 @@ public:
 	void ThreadProc();
 
 
-	//
+
 	int StartVideo(int Channel, int StreamType,bool WithAudio, int nNetType,unsigned int	 in_dwUserData);
 	int StopVideo(int Channel, int StreamType,int Type);		
 	int StartAudio(int Channel);

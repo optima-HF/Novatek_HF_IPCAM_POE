@@ -1,7 +1,6 @@
 #ifndef __WIFI_MANAGE_TOOL_H__
 #define __WIFI_MANAGE_TOOL_H__
 
-#if defined(WIFI_QUICKCONNECT) || defined(SIGNALINKS_WIFI)
 
 #include "MultiTask/Thread.h"
 #include "System/Object.h"
@@ -69,6 +68,7 @@ using std::string;
 #define WPA_WPS_CANCEL "wps_cancel"
 #define WPA_WPS_PIN "wps_pin any "
 
+#if defined(WIFI_QUICKCONNECT) || defined(SIGNALINKS_WIFI)
 
 struct nl80211_global{
 	int ioctl_sock;
@@ -139,7 +139,7 @@ public:
 	//! kill dhcp
 	static bool KillDHCProcess();
 	
-		//! 
+
 	static bool CheckCommandWithOk(char *cmd);
 	//network id
 	static bool CleanAllWiFi();

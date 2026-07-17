@@ -45,7 +45,7 @@ enum{
     DEVICE_USER_LEVEL,					//
     DEVICE_DELETE_USER_NAME,			//
     DEVICE_VENC_CONFIG_NUM,				//
-    DEVICE_SERVER_PORT,					//,8080		
+    DEVICE_SERVER_PORT,					//,8080
     DEVICE_SERVER_IPV4_DHCP,			//IPv4;	1:DHCP; 0:DHCP
 /********************************/
 	VIDEO_BRIGHTNESS = 0x30,			//
@@ -63,7 +63,7 @@ enum{
 	VIDEO_SHARPNESS,			//
 	VIDEO_VIDEOFORMAT,                      //
 /*******************************/
-//
+
 	VENC_RESOLUTION = 0x40,			//
 	VENC_FRAMERATE,				//
 	VENC_ENCODING,				//JPEG = 0,  MPEG4 = 1,  H264 = 2
@@ -71,7 +71,7 @@ enum{
 	VENC_GOP,					//I
 	VENC_QUALITY,				//0~8
 	VENC_CVBR,					//VBR,CBR 0  1
-//
+
 	//H264
 	H264_RESOLUTION_NUM = 0x50, //
 	H264_RESOLUTION_VALUE,		//,Width*Height, 10
@@ -99,7 +99,7 @@ enum{
 	
 	CPB_QUALITY_MAX = 0x6b,		//
 	CPB_QUALITY_MIN,			//
-//	
+
 	AENC_ENABLE = 0x70,			//
 	AENC_SAMPLERATE,			//8K8000
 	AENC_ENCODING,				//G711 = 0,  G726 = 1,  AAC = 2
@@ -176,6 +176,7 @@ enum{
 	VIDEO_BLC,					//
 	VIDEO_ROTA,					//
 	VIDEO_DAYNIGHT,					//
+	VIDEO_LAMP_SOURCE
 };
 
 enum{
@@ -196,6 +197,8 @@ enum{
 	 MD_ENABLE_FALSE = 0,		//
 	 MD_ENABLE_TRUE,			//
 };
+#ifndef DEV_ALARM_META_TYPES_DEFINED
+#define DEV_ALARM_META_TYPES_DEFINED
 enum{
 	MD_ALARM_FALSE = 0,			//
 	MD_ALARM_TRUE,				//
@@ -208,6 +211,7 @@ enum
     MD_ALARM,							//
     VIDEO_LOST,      					//
 };
+#endif /* DEV_ALARM_META_TYPES_DEFINED */
 
 enum{
 	GETURL_URL = 0,				//URL
@@ -358,20 +362,20 @@ enum ONVIFRECORDCMD
 
 typedef struct 
 {
-	//
+
 	int (*pPushAlarmSignal)(int cmd, char *value);  
 }OnvifServerSsaiLib,*pOnvifServerSsaiLib; 
 
 typedef struct
 {
-	// 
+
 	int (*pGetConfigEncodeParam)(int StreamType,int cmd,char *value); 
 	int (*pSetConfigEncodeParam)(int StreamType,int cmd,char *value);
-	//
+
 	int	(*pGetConfigMotionDetecParam)(int cmd,char *value);
 	int	(*pSetConfigMotionDetecParam)(int cmd,char *value);
 
-	//
+
 	int (*pGetConfigBlindMotionDetecParam)(int cmd,char *value);
 	int (*pSetConfigBlindMotionDetecParam)(int cmd,char *value);
 	

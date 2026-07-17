@@ -59,7 +59,7 @@ typedef struct tag_COMMATTRI
 	int	nBaudBase;			
 } COMMATTRI;
 
-//!
+
 typedef struct tagCONFIG_COMM_X
 {
 	/*!< :
@@ -80,7 +80,7 @@ enum KBDFunc
 };
 
 
-//!
+
 typedef struct tagCONFIG_KB_X
 {
 	/*!< :*/    

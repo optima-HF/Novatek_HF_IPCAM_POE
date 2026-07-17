@@ -5,7 +5,7 @@
 extern "C" {
 #endif
 
-// 
+
 int is_human_detect_running();
 
 int human_set_running_status(int status);

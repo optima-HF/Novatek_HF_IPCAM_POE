@@ -69,12 +69,12 @@ typedef struct _WAV_HEAD
     char            Format[4];          // "WAVE"
     char            SubChunk1ID[4];     // "fmt "
     unsigned int    SubChunk1Size;      /*
-                                         * ()
+                                         * transition bytes (variable)
                                          * 16 for PCM. This is the size of the rest of the
                                          * Subchunk which follows this number.
                                         */
     unsigned short  AudioFormat;        /*
-                                         * (10HPCM)
+                                         * (PCM=10H)
                                          * PCM=1 (i.e. Linear quantization)
                                          * Values other than 1 indicate some form of compression.
                                         */
@@ -82,7 +82,7 @@ typedef struct _WAV_HEAD
     unsigned int    SampleRate;         // (), 
     unsigned int    ByteRate;           /*
                                          * ,  = SampleRate * NumChannels * BitsPerSample / 8
-                                         * 
+
                                         */
     unsigned short  BlockAlign;         /*
                                          *  = NumChannels * BitsPerSample / 8

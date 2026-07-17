@@ -17,10 +17,10 @@
 extern "C" {
 #endif
 
-// 
+
 typedef int DHFILE;
 
-// 
+
 enum FileSystemErrorCode
 {
 	FS_NO_ERROR		= 0,
@@ -77,7 +77,7 @@ enum FileSystemFileTypes
 };
 #ifndef __SMALL_FILE_TIME_DEFINED__
 #define __SMALL_FILE_TIME_DEFINED__
-//
+
 typedef struct _DHTIME								
 {
 #ifdef __BIG_ENDIAN__
@@ -99,7 +99,7 @@ typedef struct _DHTIME
 
 #endif
 
-//
+
 typedef struct _DRIVER_INFO{
 	uint	driver_type;		///< 
 	uint	is_current;			///< 
@@ -115,13 +115,13 @@ typedef struct _DRIVER_INFO{
 	uint	index;				///< 
 }DRIVER_INFO,*pDRIVER_INFO;
 
-//
+
 typedef struct _DRIVER_SECTION{
 	DHTIME start_time;			///< 
 	DHTIME end_time;			///< 
 }DRIVER_SECTION,*pDRIVER_SECTION;
 
-//
+
 typedef struct _SYS_USE_INFO
 {
 	uchar	drive_num;					///< 
@@ -162,7 +162,7 @@ typedef struct _FILE_INFO
 	uint		checked;				///< 
 }FILE_INFO,*pFILE_INFO;
 
-//
+
 typedef struct _USER_DATA{
 	union{
 		uchar b_ud[8];
@@ -193,7 +193,7 @@ typedef struct _DRIVER_MT_HOOK		///<
 
 //#ifdef WIN32
 
-//
+
 void clear_time(DHTIME *ptime);
 uint iszero_time(DHTIME t);
 int compare_time(DHTIME t1,DHTIME t2);
@@ -219,7 +219,7 @@ void wfs_array_driver(); //
 uint wfs_format_disk(uint disk_no);
 uint wfs_format_driver(uint disk_no, uint part, uint sec_per_clus);
 
-//
+
 uint wfs_get_driver_type(uint disk_no,uint part,uint *pdriver_type);
 uint wfs_set_driver_type(uint disk_no,uint part,uint driver_type);
 uint wfs_get_driver_info(uint disk_no,uint part,DRIVER_INFO *pdriver_info);
@@ -232,7 +232,7 @@ void wfs_set_driver_mt_hook(DRIVER_MT_HOOK *hook);
 void wfs_set_driver_standy_multi(int minutes);
 uint wfs_parole_driver(uint disk_no,uint part);
 
-//
+
 uint wfs_file_open(DHFILE* p_handle,uchar read_mode,uint sys_use);
 uint wfs_file_sync(DHFILE handle,uchar channel,DHFILE handle1);
 uint wfs_file_create(uchar channel,uchar video,uchar alarm,uchar image, DHTIME time, uint redu, uint driver_type, DHFILE *p_handle);
@@ -241,7 +241,7 @@ uint wfs_file_write(DHFILE handle,uchar *pbuf, uint sec_num);
 uint wfs_file_close(DHFILE handle);
 uint wfs_file_break(DHFILE handle);
 
-//
+
 uint wfs_file_list(uchar channel,DHTIME start_time,DHTIME end_time,uint *pmax_ret_num,pFILE_INFO pfile_info,uchar type, uchar hint, uint driver_type);
 uint wfs_file_goto_prev(DHFILE handle, uint loop, uchar type, uint driver_type);
 uint wfs_file_goto_next(DHFILE handle, uint loop, uchar type, uint driver_type);
@@ -254,17 +254,17 @@ uint wfs_file_moveto_time(DHFILE handle,DHTIME time);
 uint wfs_file_move_second(DHFILE handle,uint bback,uint second);
 uint wfs_file_move_size(DHFILE handle,uint bback,uint sector);
 
-//
+
 uint wfs_get_file_info(DHFILE handle,uchar *channel,uchar *alarm, uchar *image_quality,uchar *video_audio);
 uint wfs_get_file_info2(DHFILE handle,DHTIME * pstart_time,DHTIME * pend_time,uint64 *plen);
 uint wfs_get_cur_time(DHFILE handle,DHTIME *pstart_time,uint *ms,uint *curr_offset);
 uint wfs_get_clus_size(DHFILE handle,uint *clus_size);
 uint wfs_get_file_pos(DHFILE handle,uint *pposition);
 
-// 
+
 int wfs_console(int argc, char * argv[]);
 
-//
+
 int wfs_file_sys_check();
 
 #ifdef __cplusplus

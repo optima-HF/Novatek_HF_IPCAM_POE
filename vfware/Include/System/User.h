@@ -99,7 +99,7 @@ private:
 	// ,
 	CUser(CUser &);
 
-	// 
+
 	void clear();
 
 

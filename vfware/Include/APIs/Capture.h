@@ -339,7 +339,7 @@ struct VIDEO_COVER_PARAM;
 ///
 int CaptureGetDspInfo(CAPTURE_DSPINFO *pDspInfo);
 
-//! 
+
 int CaptureGetDspInfoV2(CAPTURE_DSPINFO_V2 *pDspInfo);
 
 
@@ -467,6 +467,9 @@ int CaptureSetEncInfo(int channel, unsigned int dwType, CAPTURE_FORMAT * pFormat
 /// \retval 0  
 int CaptureStart(int  channel, unsigned int dwType);
 
+/// / JPEG NT98533
+int CaptureJpegSnap(int channel);
+
 
 /// 
 /// 
@@ -537,6 +540,7 @@ int AI_FaceCaptureSetParams(int alg_type, AI_FACE_CAP_PARAM_S * params);
 
 
 int CaptureSetRoimap(int channel, void *roi_cfg);
+void CaptureReapplyRoimap(int channel);
 
 int CaptureJPEGCreate(int channel);
 

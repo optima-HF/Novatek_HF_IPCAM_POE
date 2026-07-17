@@ -50,7 +50,7 @@ enum FTP_THREAD_TYPE
     FTP_THREAD_TYPE_REC = 2 //
 };
 
-//
+
 #define    DDBG(flag, code)        \
 if(flag)                        \
 {                                \
@@ -161,6 +161,7 @@ if(m_pPicBuffer != NULL)    \
 return 1;
 
 #define ProcessorOnRecExit(chn) pFtpOnRecUpLoad[chn]->FtpQuit();W_DELETE(pFtpOnRecUpLoad[chn]);    \
+memset(m_cRecordDirPath[chn], 0, sizeof(m_cRecordDirPath[chn]));    \
 if(pOnRecPacket != NULL)    \
 {    \
     pOnRecPacket->Release();    \
@@ -170,13 +171,13 @@ return iRet;
 
 #define ProcessorExit(ret) tracepoint();pFtpUpLoad->FtpQuit();W_DELETE(pFtpUpLoad);return ret;    //CFtpClient
 
-    //! 
+
     CFtpClient(const char * thread_name );
 
-    //! 
+
     virtual ~CFtpClient();
 
-    //! 
+
     VD_BOOL Start();
 
      //! FTP
@@ -185,7 +186,7 @@ return iRet;
     //! FTP()
     int FtpCheckUPP(DLG_MSG_FTP *MsgQueue, int ServerNo = 0);
 
-    //! 
+
     int FtpCheckFileInfo(DLG_MSG_FTP * MsgQueue,char cAlarmType);
 
      //! FTP
@@ -212,7 +213,7 @@ return iRet;
      //! FTP
     bool CheckValid(int iChannel, SYSTEM_TIME &time, uchar alarmType);
 	
-    //! 
+
     bool getFtpEmergency();
 	//! FTP
     void CheckFtpConnectStatus();
@@ -266,22 +267,26 @@ private:
     int m_iFtpConnectStatus;//FTP0-FTP_OK() , 255-FTP
    
     char m_FtpVideoTranPath[260];//FTP
-    char m_cRecordFileName[N_SYS_CH][128];//
+    char m_cRecordDirPath[N_SYS_CH][260];//FTP
+    char m_cRecordFileName[N_SYS_CH][128];//FTP
+    char m_cRecordStreamName[N_SYS_CH][128];//
     DHTIME m_lastIFrameTime[N_SYS_CH]; //I
     uint m_push_OnRec;
     uint m_send_OnRec;
     int m_OnRec_Status;//0-()1-,2-3-
-    uint64 m_iRecordFileLen ;//
+    uint64 m_iRecordFileLen[N_SYS_CH] ;//
      
     int UploadFileBreak(char* buf);
 
     VD_BOOL FtpLocate(CDHFile * pFile, int chan, SYSTEM_TIME *start_time);
+    int FinalizeOnRecordUpload(int channel, bool clearDirPath, bool closeSession);
 
     static CFtpClient* _instance[2]; //ftp, img
     
     VD_BOOL m_bRECRestarted;
     VD_BOOL m_bIMGRestarted;
     VD_BOOL m_bOnRecRestarted;
+    VD_BOOL m_bOnRecDirSwitchPending[N_SYS_CH];
 };
 
 #define g_FtpClient (*CFtpClient::instance("FTP"))

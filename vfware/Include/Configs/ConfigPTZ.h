@@ -17,7 +17,7 @@
 
 #define MAX_PTZ_PROTOCOL_LENGTH 32
 
-//!
+
 typedef struct tagCONFIG_PTZ_X
 {
 	char strProtocolName[MAX_PTZ_PROTOCOL_LENGTH];	/*!<  */	
@@ -49,7 +49,7 @@ enum config_ptz_t
 	CONFIG_PTZ_TOURINFO,
 };
 
-//!
+
 typedef struct tagCONFIG_PRESET_INFOR
 {
 	unsigned int uiPresetId;
@@ -78,7 +78,7 @@ typedef struct tagSNET_PRESET_INFOR
 	NET_PRESET_INFOR	strPresetInfor[PTZ_PRESETNUM]; /*  */
 }SNET_PRESET_INFOR;
 
-//
+
 typedef struct tagCONFIG_TOUR_INFOR
 {
     int iTourIndex;

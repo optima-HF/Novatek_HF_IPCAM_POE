@@ -65,7 +65,7 @@ private:
 	int StartUpnpService();
 	//!upnp
 	int StopUpnpService();
-	//
+
 	void InitWebPortMapParam(PORTMAPPARAM *l_PortMapParam);
 	void InitDataPortMapParam(PORTMAPPARAM *l_PortMapParam);
 #ifdef HSDP2P
@@ -89,19 +89,19 @@ private:
 	//web/
 	void CheckMappingStatus_byIndex();
 
-	//
+
 	void PutMappingStatusOK();
 
-	//
+
 	void CleanMapping_byIndex();
 	void CleanWebMapping_byIndex();
 	void CleanDataMapping_byIndex();
 
-	//
+
 	void GetUnusedWebExternalPort();
 	void GetUnusedDataExternalPort();
 
-	//	
+
 	void GetPortMappingInfoInHub();
 
 private: 

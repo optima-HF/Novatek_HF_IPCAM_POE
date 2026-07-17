@@ -15,9 +15,9 @@ class CBroadcastSocket;
 class CSearchDevGeneral : public CObject
 {
 public:
-	//!
+
 	virtual int SendSearch( ) = 0;
-	//!
+
 	virtual void DoRecvData( unsigned char* pData , int nBuflen ) = 0;
 
 public:

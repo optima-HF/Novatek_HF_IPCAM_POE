@@ -49,7 +49,7 @@ int get_support_password_type(void);
 int get_reset_gpio(void);
 int get_reset_gpio_flip(void);
 
-// 
+
 void reset_sys_config(void);
 
 

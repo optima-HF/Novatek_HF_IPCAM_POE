@@ -64,6 +64,12 @@ enum dh_log_t {
 	LOG_NET_IP_CONFLICT_END,          //IP
 
 
+	LOG_HUMAN_DETECT,
+	LOG_INTRUSION_IN,
+	LOG_INTRUSION_END,
+	LOG_TRIPWIRE_IN,
+	LOG_TRIPWIRE_END,
+	
     //record
     LOG_AUTOMATIC_RECORD = 0x0400,
     LOG_MANUAL_RECORD,
@@ -123,7 +129,7 @@ struct LOG_ITEM
     uchar    context[8]; //
 };
 
-//
+
 typedef struct _LOG_Item_Record
 {
     DHTIME    time;        //
