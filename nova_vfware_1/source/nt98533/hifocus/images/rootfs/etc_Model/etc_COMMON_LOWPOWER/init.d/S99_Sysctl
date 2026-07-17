@@ -1,0 +1,58 @@
+[ -f /etc/sysctl.conf ] && sysctl -p >&-
+# incrase net tx window size to send 4K@P60,16Mb/s without EAGAIN
+#echo 1572864 > /proc/sys/net/core/wmem_max
+# following proc command is only for NovaTek EVB
+# please mark it on customer's device
+#echo "phy_pn_swap" > /proc/nvt_ctl_sie/cmd
+echo 3 > /proc/sys/vm/drop_caches;free
+
+# --- enable usb2 pclk/domain -------------------------
+# F00200E0 bit[25] USB_PCLKEN=1 
+#mem w 0xF00200E0 0x25D2281
+# F0120020 bit[4] P8_CLKEN=1 
+#mem w 0xF0120020 0x850
+# --- enable usb2 pclk/domain -------------------------
+
+# --- usb2 phy power down ---------------------------------
+# F0020084 bit[19] USB_RSTN=0 
+#mem w 0xF0020084 0xFFF7FFFF
+  
+# F0020084 bit[19] USB_RSTN=1 to reset usb module
+#mem w 0xF0020084 0xFFFFFFFF
+
+# usb2 phy power downn
+#mem w 0xF06010D4 0xB4
+#mem w 0xF06010D0 0xFF
+#mem w 0xF0601008 0x14
+#mem w 0xF0601000 0x8A
+#mem w 0xF0601030 0x13
+#mem w 0xF060102C 0xFF
+#mem w 0xF0601028 0x20
+#mem w 0xF0601024 0xB3
+#mem w 0xF0601034 0x90
+# --- usb2 phy power down ---------------------------------
+
+# --- disable usb2 pclk/domain ------------------------
+# F00200E0 bit[25] USB_PCLKEN=0 
+#mem w 0xF00200E0 0x5D2281
+# F0120020 bit[4] P8_CLKEN=0 
+#mem w 0xF0120020 0x840
+# --- disable usb2 pclk/domain ------------------------
+
+# --- sram shutdown 0xF0011000 --- 1: shutdown 0:normal
+# bit[0] ETH_SD = 1
+# bit[1] IDE_SD = 1
+# bit[3] GRAPH_SD = 1
+# bit[4] GRAPH2_SD = 1
+# bit[8] SDIO3_SD = 1
+# bit[15] ISE_SD = 1
+# bit[19] CNN_SD = 1
+# bit[23] VPE_SD = 1
+# bit[26] USB_SD = 1
+#mem w 0xF0011000 0xCFCED5F
+
+# --- pr sram shutdown 0xF011011C --- 1: shutdown 0:normal
+# bit[0] TCM1_SD = 1
+# bit[1] TCM2_SD = 1
+# bit[2] TCM3_SD = 1
+#mem w 0xF011011C 0x37

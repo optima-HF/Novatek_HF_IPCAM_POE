@@ -1,0 +1,25 @@
+dir:
+	@mkdir -p $(TARGETDIR)
+	@mkdir -p $(INTERMEDIATEDIR)
+	@mkdir -p $(INTERMEDIATEDIR)/Console
+	@mkdir -p $(INTERMEDIATEDIR)/Devices
+	@mkdir -p $(INTERMEDIATEDIR)/DHFS
+	@mkdir -p $(INTERMEDIATEDIR)/Functions
+	@mkdir -p $(INTERMEDIATEDIR)/MultiTask
+	@mkdir -p $(INTERMEDIATEDIR)/Net
+	@mkdir -p $(INTERMEDIATEDIR)/Net/dhcp
+	@mkdir -p $(INTERMEDIATEDIR)/Net/libsmtp
+	@mkdir -p $(INTERMEDIATEDIR)/Net/ddns
+	@mkdir -p $(INTERMEDIATEDIR)/Net/RtspApp
+	@mkdir -p $(INTERMEDIATEDIR)/Net/RtspApp/OprPdu
+	@mkdir -p $(INTERMEDIATEDIR)/Net/RtspApp/Tplayer
+	@mkdir -p $(INTERMEDIATEDIR)/PPSocket
+	@mkdir -p $(INTERMEDIATEDIR)/PPSocket/ezsocket
+	@mkdir -p $(INTERMEDIATEDIR)/PPSocket/ezsocket/src
+	@mkdir -p $(INTERMEDIATEDIR)/PPSocket/ezsocket/skel
+	@mkdir -p $(INTERMEDIATEDIR)/System
+	@mkdir -p $(INTERMEDIATEDIR)/Allocator
+	@mkdir -p $(INTERMEDIATEDIR)/Configs
+	@mkdir -p $(INTERMEDIATEDIR)/Intervideo/SHDXF 
+
+	

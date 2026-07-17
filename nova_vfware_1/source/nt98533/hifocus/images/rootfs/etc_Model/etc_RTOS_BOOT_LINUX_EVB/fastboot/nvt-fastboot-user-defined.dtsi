@@ -1,0 +1,47 @@
+&fastboot {
+	user {
+		sensor0 {
+			id = <8>;
+			sen_type = <0>;
+			sen_name = "nvt_sen_os04c10";
+			vdo_size = <2688 1520>;
+			fps = <3000>;
+			expt_max = <30000>;
+			if_type = <0x5>;
+			cap_out_fmt = <0xF10C0000>;
+			data_lane = <2>;
+			shdr = <0>;
+			wait_det_ms = <0>;
+			crop_size = <0 0>;
+			fast2a {
+				data_lane = <2>;
+				vdo_size = <1280 720>;
+				fps = <24000>;
+				expt_max = <4000>;
+				sen_mode2 = <0x7>;
+				dtsi_name = "nvt-fastboot-sen_os04c10_240FPS.dtsi";
+			};
+		};
+		link {
+			pair = <
+				0x20000001 0x24000100  // HD_VIDEOCAP_0_OUT_0	HD_VIDEOPROC_0_IN_0;
+				0x24000001 0x22000100  // HD_VIDEOPROC_0_OUT_0	HD_VIDEOENC_0_IN_0;
+			>;
+			desc {
+				P20000001 {
+					qmode = <0xFFFFFFFF>;
+					qnum = <0xFFFFFFFF>;
+					bufmode = <0x2>;
+				};
+				P24000001 {
+					qmode = <0xFFFFFFFF>;
+					qnum = <0xFFFFFFFF>;
+					bufmode = <0xFF>;
+				};
+			};
+		};
+		rtos_ai {
+			method = <0>;
+		};
+	};
+};
