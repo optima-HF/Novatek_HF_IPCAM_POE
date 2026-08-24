@@ -4,10 +4,10 @@
 # ./generate_random_mac.sh []
 
 
-# 
+
 MAC_FILE="/mnt/mtd/mac.txt"
 
-# 
+
 if [ $# -ge 1 ]; then
     MAC_FILE="$1"
 fi

@@ -117,6 +117,9 @@ int AudioInSetSwitch(int mode);
 int AudioInSetState(int state);
 
 ///< 
+int AudioInIsEnabled(void);
+
+///< 
 int AudioOutClearBuffer();
 
 ///< ,0-,1-
@@ -157,7 +160,7 @@ typedef struct tagAUDIOIN_FORMAT
 
 typedef struct tagAUDIOIN_CAPS
 {
-       /* 
+
        1line in 2 mic in */
        unsigned char ucAudioInType;
        //!, ucRes[2]

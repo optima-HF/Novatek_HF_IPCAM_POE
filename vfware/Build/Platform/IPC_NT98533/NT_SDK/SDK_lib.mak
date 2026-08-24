@@ -26,6 +26,7 @@ COMLIBS_HISI=\
 	$(COMLIBSDIR_HISI)/libvendor_ai3_pub.a\
 	$(COMLIBSDIR_HISI)/libprebuilt_limit_fdet.a\
 	$(COMLIBSDIR_HISI)/libprebuilt_pvdcnn.a\
+	$(COMLIBSDIR_HISI)/libprebuilt_fdcnn.a\
 	$(COMLIBSDIR_HISI)/libprebuilt_modules_lib.a\
 	$(COMLIBSDIR_HISI)/libprebuilt_ai.a
 	

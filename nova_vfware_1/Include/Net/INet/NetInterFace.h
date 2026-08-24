@@ -6,7 +6,7 @@
 #ifndef _NETTERFACE_H
 #define _NETTERFACE_H
 
-//
+
 class CConfigCenterNet : public CNetConfigInterFace
 {
 public:
@@ -16,7 +16,7 @@ public:
 	char * 					GetHostName( char * host_name, size_t buf_size, int& name_len ) ;
 
 	/*NULL, NULL, ,  , NULL
-	*/
+
 	CONFIG_NET * 			GetConfigNet( CONFIG_NET * pConfigNet_out =NULL, bool update = false) ;
 
 	int						SaveConfigNet( CONFIG_NET * pConfigNet_in ) ;

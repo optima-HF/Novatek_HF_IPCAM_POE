@@ -27,7 +27,7 @@ enum configfile_type
 	CONFIG_MAX
 };
 
-//
+
 typedef struct tag_confFileHeader
 {
 	int type;

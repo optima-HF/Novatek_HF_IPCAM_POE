@@ -53,7 +53,7 @@ typedef struct jpeg_hdr_s
     VD_UINT8 height;          /* frame height in 8 pixel blocks */
 }jpeg_hdr_t;
 
-//
+
 typedef struct jpeg_hdrrst_s 
 {
     VD_UINT16 dri;
@@ -71,7 +71,7 @@ typedef struct jpeg_hdrrst_s
 }jpeg_hdrrst_t;
 
 
-//
+
 typedef struct jpeg_hdrqtable_s 
 {
     VD_UINT8  mbz;

@@ -91,8 +91,8 @@ typedef struct dvrip
                             (X)->dvrip_v = DVRIP_VERSION;
 
 //
-// 
-// 
+
+
 //
 typedef enum __cfg_index_t {
     CFG_GENERAL =  0,    // 
@@ -203,7 +203,7 @@ typedef enum __cfg_index_t {
     CFG_GOOLINK = 242, /*GOOLINK */
     CFG_RECState = 245, /**/
 
-    //
+
     CFG_NET_PRESET=246,/*  */
     CFG_NET_TOUR=247,/*  */
     CFG_CONFIG_PTZREGRESS=248, /*  */
@@ -263,7 +263,7 @@ typedef enum __cfg_index_t {
 	CFG_CLOUD_SET
 }CFG_INDEX;
 
-//! 
+
 enum product_t {
     /*  */
     DH_DVR_H    =        0,
@@ -291,14 +291,14 @@ enum product_t {
     /*A6*/
     DH_DVR_A6   =       60,
 
-	// 
+
 	VD_DVR      =       100,
 	VD_IPC      =       101,
 	VD_DVS      =       102,
 	VD_DECODER  =       103,
 	VD_DOME    =    104,
 	
-    // 
+
     WJA_IPC_AI      =       120,
 
 };
@@ -314,12 +314,14 @@ typedef enum audio_forat_t
     AUDIO_FORMAT_G726 = 5,
     AUDIO_FORMAT_IMAADPCM = 6,
     AUDIO_FORMAT_PCM8K = 7,
-    AUDIO_FORMAT_PCM16K = 8
+    AUDIO_FORMAT_PCM16K = 8,
+    AUDIO_FORMAT_AACLC16K = 9,
+    AUDIO_FORMAT_AACLC44K = 10
 }Em_AUDIO_FORMAT;
 
 enum EnDVRCommand
 {
-    //
+
     REQ_SYSTEM_CONFIG     = 0x00,
     ACK_REQ_SYSTEM_CONFIG = 0x00,
     SET_SYSTEM_CONFIG     = 0x01,
@@ -396,7 +398,7 @@ enum EnDVRCommand
     REQ_CHAN_TITLE    = 0xa8,            //
     REQ_CTRL_SWTCH    = 0xa9,            //
 
-    //
+
     ACK_USER_LOGIN    = 0xb0,            //
     ACK_STAT_QUERY    = 0xb1,            //
     ACK_LOGS_PARAM    = 0xb2,
@@ -513,11 +515,11 @@ typedef enum _enm_error_type_t
 
 typedef enum _tlv_msg_type_t
 {
-    // 
+
     DEV_CHANNAL_TYPE = 0, /**/
 	DEV_SYSTEM_INFO_DEV_TYPE = 1, /* 2010-05-20 ,web201
 											web*/
-    // 
+
     DEV_SYSTEM_INFO_GENERAL = 10,        /*  */
     DEV_SYSTEM_INFO_DEV_ATTR,            /*  */
     DEV_SYSTEM_INFO_DISK_DRIVER,        /*  */
@@ -577,7 +579,7 @@ typedef enum _tlv_msg_type_t
     DEV_SYSTEM_QUERYLOG =59,/**/
     DEV_SYSTEM_OPRLOG=60,/**/
     DEV_SYSTEM_QUERY_REC_PIC=61,/* */
-    // 
+
     DEV_ABILITY_DECODER = 100,//
     DEV_ABILITY_SAVIA,//
     DEV_ABILITY_AUDIO_IN,//()
@@ -590,14 +592,14 @@ typedef enum _tlv_msg_type_t
     DEV_ABILITY_SPLIT_TYPE = 109, //4
     //DEV_ ABILITY_SPLIT_TYPEDEV_ SYSTEM_INFO_SPLIT_COMBINE1
     DEV_ABILITY_SPLIT_COMBINE = 110,
-    //
 
-    //
+
+
     DEV_ABILITY_SNAP=111,
 
-    //!
+
     DEV_ABILITY_AlarmLink=112,
-    //
+
     DEV_ABILITY_IVIDEO = 113,
     DEV_ABILITY_ENCODE = 114,//
     DEV_ABILITY_DEV_TIME = 115,//ntp
@@ -621,7 +623,7 @@ typedef enum _tlv_msg_type_t
   
     DEV_SYSTEM_INFO_SUPERUSER_AUTH = 150, 	
 
-    // 
+
     DEV_CONFIG_TYPE_NET       = 200,            /**/
     DEV_CONFIG_TYPE_MAIL      = 201,            /**/
     DEV_CONFIG_TYPE_PPPOE     = 202,            /*PPPoE*/
@@ -670,7 +672,7 @@ typedef enum _tlv_msg_type_t
 	
     DEV_CONFIG_RECOVERY = 290, //
 
-    // 
+
     DEV_ALARM_ALARMIN_TYPE = 300, //
     DEV_ALARM_NETIN_TYP = 301,//
     DEV_ALARM_MOTION_TYPE = 302,
@@ -695,7 +697,7 @@ typedef enum _tlv_msg_type_t
     ALARM_MOTION_REGION_TYPE = 353, //
     ALARM_REDON_REGION_TYPE = 354, //
 	
-    // 
+
     DEV_CHANNEL_ENCODE_TYPE = 400, //
     DEV_CONFIG_TYPE_RECORD,            /**/
     DEV_CONFIG_TYPE_SNAP = 402,//    
@@ -718,7 +720,7 @@ typedef enum _tlv_msg_type_t
     ENCODE_COLOR_TYPE_EX_TABLE = 424,    // 
     ENCODE_CHANNEL_MUTILE_TITLE = 425, //OSD
     
-    // 
+
     DEV_PTZ_PRESET_TYPE = 500, //
     DEV_PTZ_TOUR_TYPE =501,//
     DEV_CONFIG_TYPE_SERIAL_COMM,    /**/
@@ -738,7 +740,7 @@ typedef enum _tlv_msg_type_t
     DEV_CONFIG_TYPE_KBD_TYPE  = 519,//
 
     
-    //
+
     INTERVIDEO_TYPE_ZXBELL =550 ,  // BELL  
     INTERVIDEO_TYPE_MEGA =551 ,  //
     INTERVIDEO_TYPE_VS300 = 552,//VS300
@@ -752,10 +754,10 @@ typedef enum _tlv_msg_type_t
 	INTERVIDEO_TYPE_BLUESTAR =559 ,  //bluestar
 	INTERVIDEO_TYPE_HAOWEI = 560,   // 
 	INTERVIDEO_TYPE_SHSS = 562,   //
-	//
+
 	CAMERA_WHITEBALANCE_TYPE = 600,
 	
-	//
+
 	MJ_CAMERA_TYPE = 601,
 	MJ_CAMERA_ADVANCE_TYPE = 602,  //
 	MJ_CAMERA_AUTOHOME_TYPE = 603,

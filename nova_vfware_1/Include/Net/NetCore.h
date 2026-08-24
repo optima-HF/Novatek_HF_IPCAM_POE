@@ -1,7 +1,7 @@
 //       NetCore.h
 //        : 
 
-//                               
+
 //
 #ifndef __NET_CORE_H__
 #define __NET_CORE_H__
@@ -47,7 +47,9 @@ struct NetCoreContext
 #define MSG_FLAGS_MORE         0x01
 #define PKT_FULL_FRAME          0x01
 
-#define  NET_PRE_MALLOC_CNT 200
+#define  NET_PRE_MALLOC_CNT 512
+/* DVRIP preview (ACK_CHAN_MONIT): cap queued bytes; drop oldest when exceeded (128MB-class devices). */
+#define  NET_MONIT_QUEUE_MAX_BYTES  (256U * 1024U)
 //-----------------------------------------------------------------------------
 // type declare
 //-----------------------------------------------------------------------------
@@ -150,9 +152,9 @@ typedef struct tagNetQueue
     struct timeval endTime;      /*  */
     unsigned long  totalSize;   /*  */
     int SocketSendFailFlag;    //!<, 
-                        //!
+
                         //!, dsp
-                        //!
+
     int SocketSendFailCnt;
     struct timeval SocetSendSleepTime;//!<
     int            CurrentDspRate;
@@ -169,7 +171,7 @@ typedef struct tagNode
     int buf_size;                       /**/
 } Node_t;
 
-//
+
 struct tagNetSTtateMonitor 
 {
     int ch_no;                  //
@@ -231,7 +233,7 @@ struct conn
     AudioHelper* pAudio;
     VodHelper* pVod;
 	//PicHelper*	  pPic;
-    //
+
     bool bVodFlag;
     int iVodChn;
 	
@@ -254,7 +256,7 @@ void   NetDelSubUser(struct conn *c);
 int NetOperateSubConn(struct conn *c,int iType,int iChn,unsigned long ulSequencFlag);
 
  int NetInsertDataToQueue(struct conn *c, msghdr_t *msg);
-// 
+
 
 int DvrNetSendMsg(struct conn *c, msghdr_t *msg);
 int DvrNetSendChain(struct conn *c, msghdr_t *chain);

@@ -127,31 +127,31 @@ public:
 	CPtz();
 	virtual ~CPtz();
 
-	//! 
+
 	void ReadConfig();
 
-	//! 
+
 	VD_BOOL LoadLuaScript();
 
-	//! 
+
 	void Init();
 
-	//! 
+
 	void StartSemiduplex();
 
-	//! 
+
 	int GetIndex(const char * name);
 
-	//! 
+
 	int GetProtocolCount();
 
-	//! 
+
 	void GetProtocolAttr(PTZ_OPT_ATTR *pAttr, int index);	
 
-	//! 
+
 	VD_BOOL Start(int iChannel, PTZ_OPT_STRUCT *pPTZStruct);
 
-	//! 
+
 	VD_BOOL Stop(int iChannel, PTZ_OPT_STRUCT *pPTZStruct);
 
 	//485,485
@@ -160,7 +160,7 @@ public:
     //485
     void WritePtzRawData(uchar * pData, uint length,int iChannel);
 
-	//!
+
 	void Send(int iChannel, int len, int Group ,uchar *buffer, uchar *lenBuffer);
 
 #ifdef FUNTION_PRESET_TITLE
@@ -175,51 +175,51 @@ public:
 	//!iPresetId
 	bool PTZ_DeletePreset(int iChannel,int iPresetId = -1);
 
-	//!
+
 	bool PTZ_ModifyPreset(int iChannel,NET_PRESET_INFOR *pszPresetInfo,bool bSetPreset=false);
 
-	//!
+
 	NET_PRESET_INFOR &PTZ_QueryPreset(int iChannel,int iPresetId);
 
 	//,
 	int PTZ_OnPtzTour(PTZ_OPT_STRUCT szPtzOpt,int iChannel);
 	
-	//
+
 	int PTZ_GetTourNumber(int iChannel);
 
-	//
+
 	int PTZ_GetTourPresetNumbers(int iChannel,int iTourNumber);
 
-	//
+
 	NET_TOUR_INFOR *PTZ_GetTourInfo(int iChannel, int iTourNumber = -1); 
 	
 	//0-1,
 	int PTZ_SetTourDwellTime(int iChannel, int iTourNumber, int iDwellTime);
 
-	//
+
 	int PTZ_GetTourDwellTime(int iChannel, int iTourNumber);
 
-	//
+
 	void PTZ_TourExecute(uint uiArg);
 
-    //!
+
     bool PTZ_SavePresetInfoFile(int iChannel = -1);
 
-    //!
+
     bool PTZ_SaveTourInfoFile(int iChannel = -1);
 
-    //!
+
     bool PTZ_LoadPresetInfoFile(void);
 
-    //!
+
     bool PTZ_LoadTourInfoFile(void);
 	bool PTZ_DefaultPreset(DefaultPreset *prest,int iChn,int flag);
 
 private:
-	//! 
+
 	VD_BOOL PtzValid(CONFIG_PTZ *pConfig);
 
-	//! 
+
 	void AppPtzConfig(CONFIG_PTZ *pConfig, int iChannel);
 
 	void onAppEvent(appEventCode code, int index, appEventAction action, EVENT_HANDLER *param, const CConfigTable* data);
@@ -227,25 +227,25 @@ private:
 	//! LUA
 	void GetProtocolAttr();
 
-	//! 
+
 	//void CheckName();
 	
-	//! 
+
 	VD_BOOL SetProtocol(int iChannel, uchar type = PTZ_WITH_VIDEO);
 
 	//! LUA
 	int Operate(uchar opttype, PTZ_OPT_STRUCT *pPTZStruct, uchar *buffer,uchar *lenBuffer);
 	
-	//! 
+
 	void SendSemiduplexCMD(void *pData, int length);
 
-	//! 
+
 	void OnClearTitle(uint arg);
 
 	//! pData
 	int ParseDHCC440Data(uchar *pData, int length, int iChannel);
 
-	//! 
+
 	void DHCC440Proc(uchar *pData, int length, int iChannel);
 
 	//! pDataLTM8230C
@@ -257,19 +257,19 @@ private:
 	//! pData
 	int ParseBanknoteData(uchar *pData, int length, int iChannel);
 
-	//! 
+
 	void BanknoteProc(uchar *pData, int length, int iChannel);
 
-	//! 
+
 	void SendAlarmOut(uint arg);
 
 #ifdef FUNTION_PRESET_TITLE
 	void onConfigPresetSet(CConfigPreset* pConfig, int & ret);
 #endif
-	//!
+
 	void onConfigPTZSet(CConfigPTZ	*pConfig, int &ret);
 
-	//!
+
 	void onConfigPTZAlarmSet(CConfigPTZAlarm *pConfig, int &ret);
 
 	void stopLinkPtz(int iChannel);
@@ -316,7 +316,7 @@ private:
 
 	CTimer			m_PtzLinkTimer;			/*!<,
 												,,,
-												*/
+
 	CMutex			m_MutexLink;			/*!<  */	
 
 	PTZ_LINK_STRUCT	m_ptzLinkCmd[ALARM_PTZLINK_NUMS][N_SYS_CH];//added by wyf on 20100919

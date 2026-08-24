@@ -94,9 +94,6 @@ public:
 	//void OnSetDHCP(VD_BOOL iUseDHCP, const IPInfo *pIpInfo = NULL, const char *pEthName = NULL); //delect langzi 2010-3-24 
 	void OnSetDHCP(VD_BOOL iUseDHCP, const IPInfo *pIpInfo = NULL, const char *pEthName = NULL, const unsigned long *pDNS = NULL); //add langzi 2010-3-24
 #endif
-#if defined(HIFOCUS) && defined(HDMPCLOUD)
-	void OnNetConfigPush(CConfigNetPush* pConfigNetPush, int &ret);
-#endif
 	bool IsTrustIP(char *ip);
 	void SaveOldConfigNet();
 	void UpdateIP();

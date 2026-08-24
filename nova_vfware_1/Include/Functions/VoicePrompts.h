@@ -82,7 +82,7 @@ typedef struct _WAV_HEAD
     unsigned int    SampleRate;         // (), 
     unsigned int    ByteRate;           /*
                                          * ,  = SampleRate * NumChannels * BitsPerSample / 8
-                                         * 
+
                                         */
     unsigned short  BlockAlign;         /*
                                          *  = NumChannels * BitsPerSample / 8

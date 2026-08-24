@@ -12,7 +12,7 @@
 
 /*  */
 typedef struct CertInfo {
-    // 
+
     std::string country;           //  (C)
     std::string state;             // / (ST)
     std::string city;              //  (L)
@@ -71,7 +71,7 @@ public:
     int aes_encrypt_decrypt_file(char* filepath, int mode);
 
     /*  */
-    // 
+
     bool generateSelfSignedCertificate(const CertInfo& info, const std::string& certFile,const std::string& keyFile);
     bool generateSelfSignedCertificateV2(const CertInfo& caInfo,
                                          const CertInfo& serverInfo,
@@ -79,7 +79,7 @@ public:
                                          const std::string& caKeyFile,
                                          const std::string& certFile,
                                          const std::string& keyFile);
-    // 
+
     bool generateSelfSignedCertificateByFile(const std::string& caCertFile,const std::string& caKeyFile,const std::string& certFile,const std::string& keyFile);
                                          
     // CA
@@ -88,48 +88,48 @@ public:
     bool generateCSR(const CertInfo& info,const std::string& csrFile,const std::string& keyFile);
     // CACSR
     bool signCSR(const std::string& csrFile,const std::string& caCertFile,const std::string& caKeyFile,const std::string& outputCertFile,int validDays = 365);
-    // 
+
     bool verifyCertificate(const std::string& certFile,const std::string& caCertFile = "");
-    // 
+
     std::string getCertificateInfo(const std::string& certFile);
-    // 
+
     CertInfo getCertificateSummary(const std::string& certFile);
-    // 
+
     bool isCertificateExpired(const std::string& certFile);
-    // 
+
     static std::pair<std::string, std::string> getCertificateValidity(const std::string& certFile);
-    // 
+
     static std::string getCertificateSerialNumber(const std::string& certFile);
-    // 
+
     static bool checkCertificateUsage(const std::string& certFile, const std::string& usage);
-    // 
+
     bool saveCertificateContent(const std::string& certContent, const std::string& filename);
-    // 
+
     bool saveKeyContent(const std::string& keyContent, const std::string& filename);
-    // 
+
     std::string getCertificateContent(const std::string& filename);
-    // 
+
     std::string getKeyContent(const std::string& filename);
 
 private:
     /*  */
     // RSA
     EVP_PKEY* generateRSAKey(int keySize);
-    // 
+
     bool setSubjectName(X509_NAME* name, const CertInfo& info);
-    // 
+
     bool addExtensions(X509* cert, X509* issuer, const std::string& usage, bool isCA = false, int pathLength = -1);
-    // 
+
     bool savePrivateKey(EVP_PKEY* key, const std::string& filename);
-    // 
+
     bool saveCertificate(X509* cert, const std::string& filename);
-    // 
+
     X509* loadCertificate(const std::string& filename);
-    // 
+
     EVP_PKEY* loadPrivateKey(const std::string& filename);
     static std::string formatTime(const ASN1_TIME* time);
     static void printOpenSSLErrors();
-    // 
+
     std::string formatASN1TimeString(const std::string& asn1TimeStr);
 
 };

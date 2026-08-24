@@ -114,7 +114,6 @@ extern void Httpupgrade(HttpConn *conn);
 extern void GB28181Config(HttpConn *conn);
 extern void RTMPConfig(HttpConn *conn);
 extern void MobileNetwork(HttpConn *conn);
-extern void AccumSmartPost(HttpConn *conn);
 extern void Net4gConfig(HttpConn *conn);
 
 

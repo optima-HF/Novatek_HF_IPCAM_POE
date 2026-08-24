@@ -46,7 +46,8 @@ SRCS_dev =					     \
 		$(SRCROOT)/Devices/DevVideo.cpp	     \
 		$(SRCROOT)/Devices/DevHDiskReader.cpp\
 		$(SRCROOT)/Devices/DevMetaDataIn.cpp
-
+		
+		
 SRCS_fun =						      \
 		$(SRCROOT)/Functions/Alarm.cpp		      \
 		$(SRCROOT)/Functions/CommFactory.cpp	      \
@@ -89,8 +90,7 @@ SRCS_fun =						      \
 		$(SRCROOT)/Functions/MbedtlsTool.cpp	      \
 		$(SRCROOT)/Functions/RtsOpensslTool.cpp	      \
 		$(SRCROOT)/Functions/RtsBle.cpp		      \
-		$(SRCROOT)/Functions/SecureBootManager.cpp    \
-		$(SRCROOT)/Functions/InfoReporting.cpp
+		$(SRCROOT)/Functions/SecureBootManager.cpp    
 
 SRCS_net =						      \
 		$(SRCROOT)/Net/NetApp.cpp		      \
@@ -129,10 +129,20 @@ SRCS_net =						      \
 		$(SRCROOT)/Net/OprPdu/IVNFactory.cpp	      \
 		$(SRCROOT)/Net/UDPApp/UDPApp.cpp	      \
 		$(SRCROOT)/Net/Teldebug/Telnet.cpp	      \
-		$(SRCROOT)/Net/Teldebug/UDPTelNetProcess.cpp
+		$(SRCROOT)/Net/Teldebug/UDPTelNetProcess.cpp  \
+		$(SRCROOT)/Net/Rtmp/RtmpsClient.cpp
+
+ifeq ($(SNMP_ENABLED), ON)
+SRCS_net += \
+		$(SRCROOT)/Net/snmp/snmp_main.cpp \
+		$(SRCROOT)/Net/snmp/core/snmp_agent.cpp \
+		$(SRCROOT)/Net/snmp/core/snmp_config.cpp \
+		$(SRCROOT)/Net/snmp/generated/ipcam_system_gen.cpp \
+		$(SRCROOT)/Net/snmp/handlers/ipcam_system_impl.cpp
+endif
 
 SRCS_InterVideo = $(SRCROOT)/Intervideo/InterVideo.cpp
-
+				
 SRCS_config =						 \
 		$(SRCROOT)/Configs/ConfigAutoMaintain.cpp\
 		$(SRCROOT)/Configs/ConfigBase.cpp	 \
@@ -153,7 +163,7 @@ SRCS_config =						 \
 		$(SRCROOT)/Configs/ConfigSupport.cpp	 \
 		$(SRCROOT)/Configs/ConfigCamera.cpp	 \
 		$(SRCROOT)/Configs/ConfigOnvif.cpp
-
+				
 SRCS_Rtsp =						      \
 		$(SRCROOT)/Net/RtspApp/RtspThread.cpp	      \
 		$(SRCROOT)/Net/RtspApp/RtspSession.cpp	      \
@@ -171,24 +181,56 @@ SRCS_Rtsp =						      \
 		$(SRCROOT)/Net/RtspApp/BaseFunc/HashTable.cpp \
 		$(SRCROOT)/Net/RtspApp/OprPdu/RtspPdu.cpp     \
 		$(SRCROOT)/Net/RtspApp/OprPdu/RtspHttp.cpp    \
+		$(SRCROOT)/Net/RtspApp/HKStreamMedia.cpp      \
 		$(SRCROOT)/Net/RtspApp/Tplayer/TPUDPServer.cpp\
-		$(SRCROOT)/Net/RtspApp/RtpUdp.cpp
+		$(SRCROOT)/Net/RtspApp/RtpUdp.cpp	      \
+		$(SRCROOT)/Net/RtspApp/HKRtsp.cpp
 
-SRCS_sdk =
-SRCS_goahead =
+SRCS_sdk = \
+                $(SRCROOT)/SDK/sofia_sdk.cpp                                                 \
+                $(SRCROOT)/SDK/config.cpp
+
+SRCS_goahead = \
+                $(SRCROOT)/GoAHead/RegisterFucMng_sub.cpp                    \
+                $(SRCROOT)/GoAHead/RegisterFucMng.cpp                        \
+                $(SRCROOT)/GoAhead/WebGoAHead.cpp
+  
 
 ifeq ($(SUPPORTPTZ),ON)
     SRCS_dev += $(SRCROOT)/Devices/DevPtz.cpp
     SRCS_fun += $(SRCROOT)/Functions/Ptz.cpp
     SRCS_config += $(SRCROOT)/Configs/ConfigPTZ.cpp
 endif
+#end
 
-SRCS_gbl = $(SRCROOT)/Main/Main.cpp
+SRCS_gbl =
 
+
+
+ifeq ($(XM_PRIVATE),ON)
+	SRCS_gbl += $(SRCROOT)/Third-party/xm_private.cpp
+endif
+
+
+ifeq ($(CLOUD_PLATFORM),ON)
+	SRCS_gbl += $(SRCROOT)/Third-party/cloud_platform.cpp
+endif
+
+
+#libcurl
 ifeq ($(LIBCURL),ON)
-	SRCS_gbl += $(SRCROOT)/Net/Curl/CurlHttp.cpp
+	# SRCS_gbl += $(SRCROOT)/Net/Curl/CurlHttp.cpp  # in libpak.a
 endif
 
-ifeq ($(RTMP_ENABLE),ON)
-	SRCS_net += $(SRCROOT)/Net/Rtmp/RtmpsClient.cpp
+
+ifeq ($(MQTT_CLIENT),ON)
+	SRCS_gbl += $(SRCROOT)/Net/MQTTClient/PahoMQTTClient.cpp
 endif
+
+ifeq ($(RTMP_CLIENT),ON)
+	SRCS_gbl += $(SRCROOT)/Net/RtmpClient/RtmpClientThread.cpp
+endif
+
+
+#4g
+# SRCS_gbl += $(SRCROOT)/Functions/JiMiMobileNetworkManageThread.cpp  # in libpak.a

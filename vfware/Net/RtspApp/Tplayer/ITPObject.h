@@ -3,23 +3,23 @@
 * All rights reserved.
 *
 * ITPObject.h
-* 
-* 
+
+
 *
 * 1.0
-* 
+
 * 2007428
 
 *
 * 1.0
-* 
-* 
-* 
+
+
+
 */
 
 /* 
 * GP
-* 
+
 * Modified by yanf,10811;070906
 */
 
@@ -88,7 +88,7 @@ namespace CommonLib
         virtual int Heartbeat() = 0;
 
         /** 
-        * 
+
         */
         virtual size_t GetBufferDataLen() = 0;
 
@@ -114,24 +114,24 @@ namespace CommonLib
         ERR_TYPE SetSelectTimeout(unsigned long sec, unsigned long usec);
 
         /** 
-        * 
+
         * 64K
         */
         ERR_TYPE SetRecvTPBuffSize(size_t size);			
 
         
         /**
-        * 
-        * 
-        * 
+
+
+
         */
         virtual void DumpBufferdData() = 0;
         
         ///////////////////////////////////////////////////////////////////////////////////
         ////
         /** 
-        * 
-        * 
+
+
         * new
         */
         ERR_TYPE SetTPRecvBuffer(char* buff, int size);

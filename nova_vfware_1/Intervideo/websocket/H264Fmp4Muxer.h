@@ -1,0 +1,44 @@
+#ifndef __H264_FMP4_MUXER_H__
+#define __H264_FMP4_MUXER_H__
+
+#include <vector>
+
+class H264Fmp4Muxer
+{
+public:
+	H264Fmp4Muxer();
+	void Reset();
+
+	bool AppendVideoFrame(const unsigned char *annexb, int len, bool isKeyFrame, int width, int height, unsigned int frameRate, unsigned long long ptsMs, std::vector<unsigned char> &outSegment);
+	const std::vector<unsigned char> &GetInitSegment() const;
+	bool HasInitSegment() const;
+
+private:
+	struct NalUnit
+	{
+		int type;
+		const unsigned char *data;
+		int size;
+	};
+
+private:
+	bool ParseAnnexbNalUnits(const unsigned char *data, int len, std::vector<NalUnit> &nals);
+	bool UpdateParameterSets(const std::vector<NalUnit> &nals);
+	bool BuildInitSegment();
+	void BuildMoofMdat(const std::vector<NalUnit> &nals, bool isKeyFrame, unsigned int duration90k, std::vector<unsigned char> &outSegment);
+	void BuildLengthPrefixedSample(const std::vector<NalUnit> &nals, std::vector<unsigned char> &sample);
+
+private:
+	std::vector<unsigned char> m_sps;
+	std::vector<unsigned char> m_pps;
+	std::vector<unsigned char> m_initSegment;
+	unsigned int m_trackId;
+	unsigned int m_sequenceNumber;
+	unsigned long long m_baseDecodeTime;
+	unsigned long long m_lastPtsMs;
+	bool m_hasLastPts;
+	int m_width;
+	int m_height;
+};
+
+#endif

@@ -23,6 +23,7 @@
 #include "System/Object.h"
 #include "MultiTask/Mutex.h"
 #include "MultiTask/Thread.h"
+#include "System/Packet.h"
 #include "Configs/ConfigEncode.h"
 #include "ez_libs/ez_socket/ez_socket.h"
 #include "System/ABuffer.h"
@@ -30,7 +31,6 @@
 #include "FrameGeneral.h"
 #include "nal_decode.h"
 #include "Functions/jpeg.h"
-#include "System/Packet.h"
 
 class CRtspSession;
 
@@ -131,7 +131,7 @@ class CRtspMedia : public CObject
 {
 public:
     #define MAX_BUFFER_LEN (1024 * 1024)     //1M
-    #define MAX_PACK_LEN (600)     //
+    #define MAX_UDP_RTP_PACKETS_PER_TICK (8)
     typedef std::deque<CPacket *> RtpQueue;
     
 public:
@@ -170,7 +170,7 @@ public:
 protected:
     virtual void PrcocessVideo(int iCh, CPacket *pPacket,uint iCodeType);
     virtual void PrcocessH265Video(int iCh, CPacket *pPacket,uint iCodeType);
-	//
+
     virtual void PrcocessJpegVideo(int iCh, CPacket *pPacket,uint iCodeType);
 
     virtual void PrcocessMultiVideo(int iCh, CPacket *pPacket,uint iCodeType);
@@ -240,7 +240,7 @@ protected:
     CMutex m_szMutex[HanderRtspNr];
 	CMutex m_MediaMutex;//,
     
-    //
+
     unsigned long   m_iDataLen[HanderRtspNr]; 
     
     //rtspSessionx(ms).
@@ -279,6 +279,7 @@ public:
     VD_BOOL GetLocalPort(VD_UINT16 &usLocalPort);
     VD_VOID SetLocalPort(VD_UINT16 usLocalPort);
     VD_BOOL CreateUdp();
+    virtual VD_BOOL DoMediaTask(int media);
     
 protected:
     void PrcocessMultiVideo(int iCh, CPacket *pPacket,uint iCodeType);

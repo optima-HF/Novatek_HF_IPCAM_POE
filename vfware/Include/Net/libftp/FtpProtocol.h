@@ -8,11 +8,7 @@
 #include <iostream>
 #include <string>
 
-#ifdef EDMPCLOUD
-#include "curl.h"
-#else
 #include <curl/curl.h>
-#endif
 
 #include "System/DVRDEF.H"
 #include "ez_libs/ez_socket/ez_socket.h"

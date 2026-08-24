@@ -18,9 +18,11 @@
 
 #include <time.h>
 #include <string>
+#include <pthread.h>
 #include "MultiTask/Mutex.h"
 #include "MultiTask/Guard.h"
 #include "MultiTask/Timer.h"
+#include "System/Packet.h"
 #include "System/ABuffer.h"
 #include "OprPdu/RtspPdu.h"
 #include "Tplayer/TPTypedef.h"
@@ -29,7 +31,6 @@
 #include "System/DigestAuthenticator.h"
 #include "RtpUdp.h"
 #include "Tplayer/TPUDPServer.h"
-#include "System/Packet.h"
 
 
 #define USE_TIMER_CHECK_OPTION  
@@ -40,7 +41,7 @@ public:
     typedef int (CRtspSession::*MethodFunc)(int engineId, int connId, CRtspPdu* pReqPdu);
     typedef int (CRtspSession::*RtspTrans)(int connId,const char* pData,int len,char *ip,unsigned short port);
     
-    #define MAX_RTSP_RECV_LEN           (4 * 1024)
+    #define MAX_RTSP_RECV_LEN           (16 * 1024)
     #define OPTION_TIMER_INTERVAL       5
     typedef enum
     {
@@ -116,9 +117,18 @@ protected:
     int         m_benableBackAudio;
     int         m_backAudiChn;
     CABuffer	m_ptkBufAudio;
+    pthread_t   m_msgTaskPid;
+    volatile bool m_msgTaskRun;
+    pthread_mutex_t m_recvBufMutex;
+    pthread_cond_t  m_recvBufCond;
+    int         m_msgEngineId;
+    int         m_msgConnId;
+    void DrainUdpMediaSockets();
     
-private:    
-    int dealBackAudio(unsigned char* data,int len);
+private:
+    static void *MsgTaskThreadEx(void *param);
+    void ProcessRecvLoop(int engineId, int connId);
+    int dealBackAudio(unsigned char* data,int len, int audioFormat);
     int GetIndexOfMethod(const std::string &method);
     void MethodFuncInit();
 

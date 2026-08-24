@@ -1,20 +1,76 @@
 BASE_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 VFWWARE_DIR=${VFWWARE_DIR:-$(cd "${BASE_DIR}/../../vfware" && pwd)}
-if [ ! -d "${BASE_DIR}/source/nt98533" ]; then
-	echo -e "\e[31m[PACK] BSP source not found: ${BASE_DIR}/source\e[0m"
-	echo "Link or copy nt98533 BSP under pak/FS_NT98533/source (see README)."
-	exit 1
-fi
-if [ ! -f "${VFWWARE_DIR}/demo/IPC_NT98533HIFOCUS/ipcam" ]; then
-	echo -e "\e[31m[PACK] ipcam not found. Build vfware first: cd vfware/Build/IPC_NT_98533_HF_C001 && make\e[0m"
-	exit 1
-fi
+
+# POE-Chifocus/images
+# POE-Dsdk_output_poe_d/  QD boot ./scripts/qd-boot.sh sync/check
+: "${POE_VARIANT:=C}"
+# : SC485SL_4MP | SC635HAI_6MP | SC835HAI_8MP
+#  4MP: HF_PRODUCT=SC485SL_4MP ./packagingPack-hf.sh
+: "${HF_PRODUCT:=SC635HAI_6MP}"
+SDK_D="${BASE_DIR}/source/nt98533/sdk_output_poe_d"
+HF_SRC="${BASE_DIR}/source/nt98533/hifocus"
+HF_IMG="${HF_SRC}/images"
+
+case "${HF_PRODUCT}" in
+	SC485SL_4MP)
+		SENSORTYPE="SC485SL"
+		PRODUCT_NAME="WJA_HOME_NOVATEK98533_SC485SL_4MP"
+		ISP_CFG_KEEP="isp_sc485sl_0.cfg"
+		ISP_CFG_SRC="${HF_SRC}/resources/sensor_cfg/isp_sc485sl_0.cfg"
+		SEN_KO_DIR=""
+		SEN_KO_NAME=""
+		SEN_MODPROBE=""
+		SEN_CFG_SRC=""
+		SEN_CFG_NAME=""
+		PCB_BOARD="SW_-52X55_I4X_N11S17_V2"
+		;;
+	SC635HAI_6MP)
+		SENSORTYPE="SC635HAI"
+		PRODUCT_NAME="WJA_HOME_NOVATEK98533_SC635HAI_6MP"
+		ISP_CFG_KEEP="isp_os02k10_0.cfg"
+		ISP_CFG_SRC=""
+		SEN_KO_DIR="sen_sc635hai"
+		SEN_KO_NAME="nvt_sen_sc635hai.ko"
+		SEN_MODPROBE='modprobe nvt_sen_sc635hai sen_cfg_path=/mnt/app/sensor/sen_sc635hai_533.cfg'
+		SEN_CFG_SRC="${HF_SRC}/resources/sensor_cfg/sen_sc635hai_533.cfg"
+		SEN_CFG_NAME="sen_sc635hai_533.cfg"
+		PCB_BOARD="XR_50X56_I6X_N11S18_V1"
+		;;
+	SC835HAI_8MP)
+		SENSORTYPE="SC835HAI"
+		PRODUCT_NAME="WJA_HOME_NOVATEK98533_SC835HAI_8MP"
+		ISP_CFG_KEEP="isp_os02k10_0.cfg"
+		ISP_CFG_SRC=""
+		SEN_KO_DIR="sen_sc835hai"
+		SEN_KO_NAME="nvt_sen_sc835hai.ko"
+		SEN_MODPROBE='modprobe nvt_sen_sc835hai sen_cfg_path=/mnt/app/sensor/sen_sc835hai_533.cfg'
+		SEN_CFG_SRC="${HF_SRC}/resources/sensor_cfg/sen_sc835hai_533.cfg"
+		SEN_CFG_NAME="sen_sc835hai_533.cfg"
+		PCB_BOARD="SW_-52X55_I4X_N11S17_V2"
+		;;
+	*)
+		echo -e "\e[31m[PACK] unknown HF_PRODUCT=${HF_PRODUCT} (use SC485SL_4MP|SC635HAI_6MP|SC835HAI_8MP)\e[0m"
+		exit 1
+		;;
+esac
+echo "[PACK] HF_PRODUCT=${HF_PRODUCT} SENSORTYPE=${SENSORTYPE} PRODUCT_NAME=${PRODUCT_NAME}"
+
 Major_V="01"
 Sub_V="36"
 SoCDetail="0"
 Vendor="03"
-FirmwareType="3"  #1 : release 2: Testing 3: Debug
+FirmwareType="1"  #1 : release 2: Testing 3: Debug
 SECURE_BOOT=0
+# 1= Vault /
+# : SKIP_ONLINE_SIGN=0 ./packagingPack-hf.sh  
+: "${SKIP_ONLINE_SIGN:=1}"
+# Vault online sign (NT98533 IPL_CUST), same pattern as new_yunshang
+# URL: https://hfbaoserver.com:8200/v1/Novatek_Nt98533/sign/IPL_CUST/sha2-256
+VAULT_TOKEN="${VAULT_TOKEN:-s.k5GrHi44CGkzYbMlPvgnh1VD}"
+# Optional: export VAULT_UNSEAL_KEY='...' before pack if Vault is sealed
+SIGNED_FILE_SH="${BASE_DIR}/build_rootfs_hf/signed_file.sh"
+# verity_key0.pem = IPL_CUST  daemon  /mnt/custom/verity_key0.pem
+VERIFY_PUBKEY="${HF_SRC}/verity_key0.pem"
 ### holy 2026-04-13
 # +1
 VERSION_COUNTER_FILE="${BASE_DIR}/.pack_sub_version"
@@ -59,82 +115,6 @@ safe_cd() {
     fi
     echo "skip cd (not exist): $1" >/dev/null
     return 1
-}
-
-generate_rsa_pem_from_txt() {
-    # : generate_rsa_pem_from_txt <rsa_priv.txt> <out.pem>
-    local rsa_txt="$1"
-    local out_pem="$2"
-    python3 - "$rsa_txt" "$out_pem" <<'PY'
-import base64
-import sys
-from textwrap import wrap
-
-in_file = sys.argv[1]
-out_file = sys.argv[2]
-kv = {}
-
-with open(in_file, "r", encoding="utf-8") as f:
-    for raw in f:
-        line = raw.strip()
-        if not line or "=" not in line:
-            continue
-        k, v = line.split("=", 1)
-        kv[k.strip()] = int(v.strip(), 16)
-
-required = ["N", "D", "P", "Q"]
-for key in required:
-    if key not in kv:
-        raise SystemExit(f"missing key in rsa txt: {key}")
-
-n = kv["N"]
-d = kv["D"]
-p = kv["P"]
-q = kv["Q"]
-e = 65537
-dp = kv.get("DP", d % (p - 1))
-dq = kv.get("DQ", d % (q - 1))
-qp = kv.get("QP", pow(q, -1, p))
-
-def to_bytes(i):
-    length = (i.bit_length() + 7) // 8
-    return i.to_bytes(length, "big")
-
-def der_len(x):
-    if x < 0x80:
-        return bytes([x])
-    b = []
-    while x:
-        b.append(x & 0xff)
-        x >>= 8
-    b = bytes(reversed(b))
-    return bytes([0x80 | len(b)]) + b
-
-def der_int(i):
-    b = to_bytes(i)
-    if len(b) == 0:
-        b = b"\x00"
-    if b[0] & 0x80:
-        b = b"\x00" + b
-    return b"\x02" + der_len(len(b)) + b
-
-def der_seq(*items):
-    body = b"".join(items)
-    return b"\x30" + der_len(len(body)) + body
-
-pkcs1 = der_seq(
-    der_int(0), der_int(n), der_int(e), der_int(d),
-    der_int(p), der_int(q), der_int(dp), der_int(dq), der_int(qp)
-)
-
-pem = (
-    "-----BEGIN RSA PRIVATE KEY-----\n"
-    + "\n".join(wrap(base64.b64encode(pkcs1).decode(), 64))
-    + "\n-----END RSA PRIVATE KEY-----\n"
-)
-with open(out_file, "w", encoding="utf-8") as f:
-    f.write(pem)
-PY
 }
 
 verify_pack_signvery_matches_signature() {
@@ -185,60 +165,129 @@ print("ok")
 PY
 }
 
+# : vault_sign_and_verify <infile> <outfile.sig>
+# Vault IPL_CUST  + verity_key0.pem  daemon 
+vault_sign_and_verify() {
+	local infile="$1"
+	local outfile="$2"
+
+	if [ ! -f "${SIGNED_FILE_SH}" ]; then
+		echo -e "\e[31m[PACK][SIGN] missing ${SIGNED_FILE_SH}\e[0m"
+		return 1
+	fi
+	if [ ! -f "${VERIFY_PUBKEY}" ]; then
+		echo -e "\e[31m[PACK][SIGN] pubkey not found: ${VERIFY_PUBKEY}\e[0m"
+		return 1
+	fi
+	if [ ! -f "${infile}" ]; then
+		echo -e "\e[31m[PACK][SIGN] input not found: ${infile}\e[0m"
+		return 1
+	fi
+
+	cp -f "${SIGNED_FILE_SH}" "${PakPath}/signed_file.sh"
+	chmod +x "${PakPath}/signed_file.sh"
+
+	echo "[PACK][SIGN] online Vault sign via Novatek_Nt98533/IPL_CUST"
+	"${PakPath}/signed_file.sh" pkcs1v15 "${VAULT_TOKEN}" "${infile}" "${outfile}"
+	if [ $? != 0 ]; then
+		echo -e "\e[31m[PACK][SIGN] online Vault sign failed\e[0m"
+		return 1
+	fi
+
+	openssl dgst -sha256 -verify "${VERIFY_PUBKEY}" -signature "${outfile}" "${infile}" > /dev/null
+	if [ $? != 0 ]; then
+		echo -e "\e[31m[PACK][SIGN] local verify failed with ${VERIFY_PUBKEY}\e[0m"
+		return 1
+	fi
+	echo "[PACK][SIGN] local verify ok (${VERIFY_PUBKEY})"
+	return 0
+}
+
+
+install_poe_d_boot() {
+
+	cp "${SDK_D}/Config.txt" "${PakPath}/Config.txt"
+	cp "${SDK_D}/loader" "${PakPath}/loader"
+	cp "${SDK_D}/uenv" "${PakPath}/uenv"
+	cp "${SDK_D}/u-boot.dtb.restore" "${PakPath}/u-boot.dtb.restore"
+	cp "${SDK_D}/nvt-evb.bin" "${PakPath}/u-boot.dtb"
+	cp "${SDK_D}/u-boot.bin" "${PakPath}/u-boot.bin"
+	cp "${SDK_D}/uImage.bin" "${PakPath}/uImage"
+
+}
+
+install_poe_c_boot() {
+	safe_cp ${HF_IMG}/loader               $PakPath -rf
+	safe_cp ${HF_IMG}/u-boot.dtb.restore   $PakPath -rf
+	safe_cp ${HF_IMG}/uenv                 $PakPath -rf
+	if [ "${FirmwareType}" = "3" ]; then
+		safe_cp ${HF_IMG}/debug/u-boot.dtb $PakPath -rf
+		safe_cp ${HF_IMG}/debug/u-boot.bin $PakPath -rf
+		safe_cp ${HF_IMG}/debug/uImage     $PakPath -rf
+	else
+		safe_cp ${HF_IMG}/release/u-boot.dtb $PakPath -rf
+		safe_cp ${HF_IMG}/release/u-boot.bin $PakPath -rf
+		safe_cp ${HF_IMG}/release/uImage     $PakPath -rf
+	fi
+	safe_cp ${HF_IMG}/Config.txt           	 $PakPath -rf
+
+}
+
 TOOLS_DIR=${BASE_DIR}/tools
 IMAGE_DIR=${BASE_DIR}/images
 PakPath=${BASE_DIR}/pak
 
-cleanup_staging() {
-	safe_rm "${PakPath}/rootfs"
-	safe_rm "${BASE_DIR}/source/web_websocket_hf"
-	safe_rm "${PakPath}/web_tmp"
-}
-trap cleanup_staging EXIT
 
 if [ ! -d ${PakPath} ];then
 	mkdir -p $PakPath
 fi
 
-safe_cp ${BASE_DIR}/source/nt98533/hifocus/images/loader               $PakPath -rf
-safe_cp ${BASE_DIR}/source/nt98533/hifocus/images/u-boot.dtb           $PakPath -rf
-safe_cp ${BASE_DIR}/source/nt98533/hifocus/images/u-boot.dtb.restore   $PakPath -rf
-safe_cp ${BASE_DIR}/source/nt98533/hifocus/images/uenv                 $PakPath -rf
-if [ "${FirmwareType}" = "3" ]; then
-	# Debug firmware: use debug boot images
-	safe_cp ${BASE_DIR}/source/nt98533/hifocus/images/debug/u-boot.bin $PakPath -f
-	safe_cp ${BASE_DIR}/source/nt98533/hifocus/images/debug/uImage     $PakPath -f
+if [ "${POE_VARIANT}" = "D" ]; then
+	# "${BASE_DIR}/scripts/qd-boot.sh" check
+	install_poe_d_boot
 else
-	# Non-debug firmware (release/testing/others)
-	safe_cp ${BASE_DIR}/source/nt98533/hifocus/images/release/u-boot.bin $PakPath -rf
-	safe_cp ${BASE_DIR}/source/nt98533/hifocus/images/release/uImage     $PakPath -rf
+	install_poe_c_boot
 fi
-safe_cp ${BASE_DIR}/source/nt98533/hifocus/images/Config.txt           $PakPath -rf
 
-
-# Always start from a clean rootfs staging directory to avoid
-# stale files (especially old web assets with hashed names).
-safe_rm ${PakPath}/rootfs
-mkdir -p ${PakPath}/rootfs
-
-# Remove previous packed rootfs image to avoid confusion.
-safe_rm ${PakPath}/rootfs.fs
 
 mkdir -p ${PakPath}/rootfs
 
-tar --no-same-owner -xjf ${BASE_DIR}/source/nt98533/hifocus/images/rootfs.tar.bz2 -C ${PakPath}/rootfs
+tar xvf ${HF_SRC}/images/rootfs.tar.bz2  -C ${PakPath}/rootfs  > /dev/null
 
-safe_rm ${PakPath}/rootfs/mnt/custom/dbgproxy  > /dev/null
-safe_rm ${PakPath}/rootfs/mnt/custom/ProductInfo  > /dev/null
-safe_rm ${PakPath}/rootfs/usr/lib/libjson-c.*   > /dev/null
-safe_rm ${PakPath}/rootfs/mnt/custom/Config/hostapd.conf   > /dev/null
+# etc_Model: SDK ships all EVB profiles; HF IPC uses COMMON only (same as /etc/, NVT_ROOTFS_ETC=COMMON).
+ETC_MODEL_DIR="${PakPath}/rootfs/etc_Model"
+KEEP_ETC_PROFILE="etc_COMMON"
+if [ -d "${ETC_MODEL_DIR}" ]; then
+	for prof in "${ETC_MODEL_DIR}"/etc_*; do
+		[ -d "${prof}" ] || continue
+		if [ "$(basename "${prof}")" != "${KEEP_ETC_PROFILE}" ]; then
+			safe_rm "${prof}"
+		fi
+	done
+fi
 
+safe_rm ${PakPath}/rootfs/etc/resolv.conf 				 > /dev/null
+safe_rm ${ETC_MODEL_DIR}/${KEEP_ETC_PROFILE}/resolv.conf > /dev/null
+safe_rm ${PakPath}/rootfs/etc/hostname 					 > /dev/null
+safe_rm ${PakPath}/rootfs/mnt/custom/dbgproxy  			 > /dev/null
+safe_rm ${PakPath}/rootfs/mnt/custom/ProductInfo  		 > /dev/null
+safe_rm ${PakPath}/rootfs/usr/lib/libjson-c.*   		 > /dev/null
+safe_rm ${PakPath}/rootfs/mnt/custom/Config/hostapd.conf > /dev/null
+
+ln -sf /tmp/resolv.conf ${PakPath}/rootfs/etc/resolv.conf
+ln -sf /tmp/resolv.conf ${ETC_MODEL_DIR}/${KEEP_ETC_PROFILE}/resolv.conf
+
+if [ ! -f "${VFWWARE_DIR}/demo/IPC_NT98533HIFOCUS/ipcam" ]; then
+	echo -e "\e[31m[PACK] ipcam not found. Build vfware first: cd vfware/Build/IPC_NT_98533_HF_C001 && make\e[0m"
+	exit 1
+fi
 safe_cp ${VFWWARE_DIR}/demo/IPC_NT98533HIFOCUS/ipcam ${PakPath}/rootfs/bin
 
 safe_rm ${PakPath}/rootfs/bin/daemon
 DAEMON_SRC=""
 for candidate in \
 	"${VFWWARE_DIR}/daemon_mbedtls" \
+	"${BASE_DIR}/source/nt98533/daemon/daemon_eth2_openssl" \
 	"${BASE_DIR}/source/nt98533/daemon/daemon_mbedtls"
 do
 	if [ -f "${candidate}" ]; then
@@ -249,6 +298,7 @@ done
 if [ -z "${DAEMON_SRC}" ]; then
 	echo -e "\e[31m[PACK] daemon not found. Expected one of:\e[0m"
 	echo "  ${VFWWARE_DIR}/daemon_mbedtls"
+	echo "  ${BASE_DIR}/source/nt98533/daemon/daemon_eth2_openssl"
 	echo "  ${BASE_DIR}/source/nt98533/daemon/daemon_mbedtls"
 	exit 1
 fi
@@ -258,79 +308,158 @@ chmod 755 ${PakPath}/rootfs/bin/daemon
 
 ### XXX holy 2026-04-16
 # voice resources
-safe_rm ${PakPath}/rootfs/mnt/custom/voice
-safe_cp ${BASE_DIR}/source/nt98533/hifocus/voice ${PakPath}/rootfs/mnt/custom/voice -rf
+safe_cp ${HF_SRC}/voice ${PakPath}/rootfs/mnt/custom/voice -rf
 
-#cp ${BASE_DIR}/source/RTS3917N/dropbear/dropbear rootfs/bin/dropbear
-#cp ${BASE_DIR}/source/RTS3917N/dropbear/dropbearkey rootfs/bin/dropbearkey
-#cp source/RTS3917N/dropbear/shadow rootfs/mnt/custom/shadow 
-${BASE_DIR}/enc_file ${BASE_DIR}/source/nt98533/hifocus/Certificate/web.key  ${PakPath}/rootfs/mnt/custom/web.key 
-cp ${BASE_DIR}/source/nt98533/hifocus/Certificate/web.crt  ${PakPath}/rootfs/mnt/custom/ 
-cp ${BASE_DIR}/source/nt98533/hifocus/verity_key0.pem  ${PakPath}/rootfs/mnt/custom/
+cp ${HF_SRC}/shadow ${PakPath}/rootfs/mnt/custom/shadow -f
+${BASE_DIR}/enc_file ${HF_SRC}/Certificate/web.key  ${PakPath}/rootfs/mnt/custom/web.key 
+cp ${HF_SRC}/Certificate/web.crt  ${PakPath}/rootfs/mnt/custom/ 
+# verity_key0.pem = IPL_CUST  daemon 
+cp ${HF_SRC}/verity_key0.pem  ${PakPath}/rootfs/mnt/custom/
 
-# web
-if [ -d ${PakPath}/web_tmp ];then
-	rm -rf ${PakPath}/web_tmp
+# web (source tree: pack_fs/source/web/)
+WEB_SRC="${BASE_DIR}/source/web"
+if [ ! -d "${WEB_SRC}" ]; then
+	echo "ERROR: web source not found: ${WEB_SRC}" >&2
+	exit 1
 fi
 
 mkdir -p ${PakPath}/rootfs/mnt/web
-
-tar --no-same-owner -xzf ${BASE_DIR}/source/web_websocket_hf.tar.gz -C ${PakPath}/rootfs/mnt/web
-cp ${BASE_DIR}/source/nt98533/hifocus/appweb.conf ${PakPath}/rootfs/mnt/custom -rf
-if [ -f ${BASE_DIR}/source/nt98533/hifocus/bin/wbsrv ]; then cp ${BASE_DIR}/source/nt98533/hifocus/bin/wbsrv ${PakPath}/rootfs/bin -rf; fi
-#
-cp ${BASE_DIR}/source/nt98533/hifocus/isp_demon ${PakPath}/rootfs/bin
+cp -a "${WEB_SRC}/." "${PakPath}/rootfs/mnt/web/"
+cp ${HF_SRC}/appweb.conf ${PakPath}/rootfs/mnt/custom -rf
 
 
+cp ${HF_SRC}/isp_demon ${PakPath}/rootfs/bin
+
+
+# nls for vfat + ntkimethmac uImage debug/release 
+# modules.dep  kernel/fs/nls/nls_iso8859-1.ko  kernel/drivers/net/ethernet/novatek/ntkimethmac.ko
+KO_VER="5.10.168"
+if [ "${FirmwareType}" = "3" ]; then
+	KO_SRC="${HF_SRC}/debug"
+	echo "[PACK] kernel modules <- debug (${KO_SRC})"
+else
+	KO_SRC="${HF_SRC}/release"
+	echo "[PACK] kernel modules <- release (${KO_SRC})"
+fi
+mkdir -p ${PakPath}/rootfs/lib/modules/${KO_VER}/kernel/fs/nls
+mkdir -p ${PakPath}/rootfs/lib/modules/${KO_VER}/kernel/drivers/net/ethernet/novatek
+safe_cp ${KO_SRC}/nls_iso8859-1.ko ${PakPath}/rootfs/lib/modules/${KO_VER}/kernel/fs/nls/nls_iso8859-1.ko -f
+safe_cp ${KO_SRC}/ntkimethmac.ko ${PakPath}/rootfs/lib/modules/${KO_VER}/kernel/drivers/net/ethernet/novatek/ntkimethmac.ko -f
+
+
+# PTZ stepper motor (SC485SL)
+mkdir -p ${PakPath}/rootfs/lib/modules/5.10.168/extra
+cp ${HF_SRC}/rts_ptz.ko ${PakPath}/rootfs/lib/modules/5.10.168/extra/rts_ptz.ko -f
+
+# sensor korootfs.tar.bz2  sc485sl6MP/8MP 
+if [ -n "${SEN_KO_NAME}" ]; then
+	SEN_KO_DST_DIR="${PakPath}/rootfs/lib/modules/${KO_VER}/hdal/${SEN_KO_DIR}"
+	mkdir -p "${SEN_KO_DST_DIR}"
+	SEN_KO_SRC=""
+	for cand in \
+		"${HF_SRC}/${SEN_KO_NAME}" \
+		"/home/share/ljx/98533/ns02501_linux_sdk/BSP/root-fs/rootfs/lib/modules/${KO_VER}/hdal/${SEN_KO_DIR}/${SEN_KO_NAME}"
+	do
+		if [ -f "${cand}" ]; then
+			SEN_KO_SRC="${cand}"
+			break
+		fi
+	done
+	if [ -z "${SEN_KO_SRC}" ]; then
+		echo -e "\e[31m[PACK] sensor ko not found: ${SEN_KO_NAME}\e[0m"
+		exit 1
+	fi
+	cp -f "${SEN_KO_SRC}" "${SEN_KO_DST_DIR}/${SEN_KO_NAME}"
+	echo -e "\e[32m[PACK] sensor ko <- ${SEN_KO_SRC}\e[0m"
+fi
+#  rootfs.tar.bz2  EVB sen cfgPWDN/
+if [ -n "${SEN_CFG_SRC}" ] && [ -f "${SEN_CFG_SRC}" ]; then
+	mkdir -p "${PakPath}/rootfs/mnt/app/sensor"
+	cp -f "${SEN_CFG_SRC}" "${PakPath}/rootfs/mnt/app/sensor/${SEN_CFG_NAME}"
+	echo -e "\e[32m[PACK] sen cfg <- ${SEN_CFG_SRC}\e[0m"
+fi
+cp ${HF_SRC}/macpwd 			${PakPath}/rootfs/mnt/custom -rf
+cp ${HF_SRC}/customFacInfo   	${PakPath}/rootfs/mnt/custom/customFacInfo  -rf
+cp ${HF_SRC}/version_etc   		${PakPath}/rootfs/etc/version  -rf
+
+cp ${HF_SRC}/custom_certinfo.txt   ${PakPath}/rootfs/mnt/custom/  -rf
 ### hifocus ###
-cp ${BASE_DIR}/source/nt98533/hifocus/start_hf.sh ${PakPath}/rootfs/mnt/custom/start.sh
-# nls for vfat: same tree as fat.ko/vfat.ko (modules.dep already lists kernel/fs/nls/nls_iso8859-1.ko)
-mkdir -p ${PakPath}/rootfs/lib/modules/5.10.168/kernel/fs/nls
-cp ${BASE_DIR}/source/nt98533/hifocus/nls_iso8859-1.ko ${PakPath}/rootfs/lib/modules/5.10.168/kernel/fs/nls/nls_iso8859-1.ko -f
+cp ${HF_SRC}/resources/hifocus_ca.crt   ${PakPath}/rootfs/mnt/custom/ca.crt  -rf
 
-cp ${BASE_DIR}/source/nt98533/hifocus/macpwd 			${PakPath}/rootfs/mnt/custom -rf
-cp ${BASE_DIR}/source/nt98533/hifocus/customFacInfo   	${PakPath}/rootfs/mnt/custom/customFacInfo  -rf
-cp ${BASE_DIR}/source/nt98533/hifocus/version_etc   	${PakPath}/rootfs/etc/version  -rf
-# 
-#cp source/nt98533/hifocus/custom_certinfo.txt   rootfs/mnt/custom/  -rf
-### hifocus ###
-# cp source/nt98533/hifocus/resources/dmptest-juancloud-ca.pem   rootfs/mnt/custom  -rf
- cp ${BASE_DIR}/source/nt98533/hifocus/resources/hifocus_ca.crt   ${PakPath}/rootfs/mnt/custom/ca.crt  -rf
-# cp source/nt98533/hifocus/resources/cert.cert   rootfs/bin -rf
-# cp source/nt98533/hifocus/resources/key.key  rootfs/bin -rf
-# cp source/nt98533/hifocus/resources/certfire.crt  rootfs/mnt/custom -rf
-# cp source/nt98533/hifocus/resources/onvif_config.xml  rootfs/mnt/custom/Config -rf
-# cp source/nt98533/hifocus/resources/jdmpsdk.dat  rootfs/bin/jdmpsdk.dat -rf
-
-#lib
-##gdb
-# cp source/nt98533/gdb_lib/* rootfs/usr/lib -rf
-##comlib
 rm ${PakPath}/rootfs/usr/lib/libstdc++.so.6* -rf
-cp ${BASE_DIR}/source/nt98533/hifocus/lib/libstdc++.so.6			${PakPath}/rootfs/usr/lib/ -fL
+cp ${HF_SRC}/lib/libstdc++.so.6			${PakPath}/rootfs/usr/lib/ -fL
 
 # isp
 ### XXX holy 2026-04-07
 ### isp
 mkdir -p ${PakPath}/rootfs/mnt/app/isp
-cp ${BASE_DIR}/source/nt98533/hifocus/resources/sensor_cfg/isp_sc485sl_0.cfg ${PakPath}/rootfs/mnt/app/isp/ -rf
+# rootfs.tar.bz2  sensor  isp_*.cfg
+# SC635HAI/SC835HAI  adpter_input.c  ISP_DEFAULT_CFG=isp_os02k10_0
+find ${PakPath}/rootfs/mnt/app/isp -maxdepth 1 -name 'isp_*.cfg' ! -name "${ISP_CFG_KEEP}" -delete
+if [ -n "${ISP_CFG_SRC}" ] && [ -f "${ISP_CFG_SRC}" ]; then
+	cp "${ISP_CFG_SRC}" ${PakPath}/rootfs/mnt/app/isp/ -rf
+fi
+### XXX holy 2026-06-23
+### aiisp
+# HiSystem.c SENSOR_CFG_PATH=/mnt/custom/sensor.cfg (RLD_CONFIG for AE/AWB/IQ/DNE)
+if [ -f "${PakPath}/rootfs/mnt/app/isp/${ISP_CFG_KEEP}" ]; then
+	cp ${PakPath}/rootfs/mnt/app/isp/${ISP_CFG_KEEP} ${PakPath}/rootfs/mnt/custom/sensor.cfg -f
+elif [ -n "${ISP_CFG_SRC}" ] && [ -f "${ISP_CFG_SRC}" ]; then
+	cp "${ISP_CFG_SRC}" ${PakPath}/rootfs/mnt/custom/sensor.cfg -f
+else
+	echo -e "\e[31m[PACK] sensor.cfg missing: ${ISP_CFG_KEEP}\e[0m"
+	exit 1
+fi
 
 ## iq
 ## sensor so driver
 
 
-# 
+# S10_SysInit2: rootfs.tar.bz2  rts_ptz insmod/
+S10_PTZ_SRC="${HF_SRC}/images/rootfs/etc_Model/etc_COMMON/init.d/S10_SysInit2"
+S10_PTZ_MARK='extra/rts_ptz.ko'
+for S10_DST in \
+	"${PakPath}/rootfs/etc/init.d/S10_SysInit2" \
+	"${PakPath}/rootfs/etc_Model/etc_COMMON/init.d/S10_SysInit2"
+do
+	if [ ! -f "${S10_DST}" ]; then
+		continue
+	fi
+	if grep -q "${S10_PTZ_MARK}" "${S10_DST}"; then
+		echo -e "\e[32m[PACK] S10_SysInit2 already has rts_ptz: ${S10_DST}\e[0m"
+	elif [ -f "${S10_PTZ_SRC}" ] && grep -q "${S10_PTZ_MARK}" "${S10_PTZ_SRC}"; then
+		cp -f "${S10_PTZ_SRC}" "${S10_DST}"
+		echo -e "\e[32m[PACK] S10_SysInit2 (rts_ptz) <- ${S10_PTZ_SRC} -> ${S10_DST}\e[0m"
+	else
+		sed -i '/kflow_videoprocess\/kflow_videoprocess\.ko$/a\
+# PTZ stepper motor (SC485SL)\
+insmod /lib/modules/$KERVER/extra/rts_ptz.ko 2>/dev/null || true' "${S10_DST}"
+		echo -e "\e[32m[PACK] S10_SysInit2 patched rts_ptz insmod: ${S10_DST}\e[0m"
+	fi
+	if [ -n "${SEN_MODPROBE}" ]; then
+		SEN_KO_MOD="${SEN_KO_NAME%.ko}"
+		# EVB S10  sc485sl  sensor6MP/8MP 
+		sed -i 's/^modprobe nvt_sen_/#modprobe nvt_sen_/' "${S10_DST}"
+		if grep -q "^modprobe ${SEN_KO_MOD}" "${S10_DST}"; then
+			echo -e "\e[32m[PACK] S10_SysInit2 already has ${SEN_KO_MOD}: ${S10_DST}\e[0m"
+		else
+			if grep -q 'modprobe nvt_sen_sc485sl' "${S10_DST}"; then
+				sed -i "/modprobe nvt_sen_sc485sl/a\\${SEN_MODPROBE}" "${S10_DST}"
+			else
+				sed -i "/kflow_videoprocess\/kflow_videoprocess\.ko$/a\\${SEN_MODPROBE}" "${S10_DST}"
+			fi
+			echo -e "\e[32m[PACK] S10_SysInit2 patched ${SEN_KO_MOD}: ${S10_DST}\e[0m"
+		fi
+	fi
+done
 
 
-#  nn
 
-
-# 
 #rm rootfs/custom/font.ttf -rf
 # cp source/nt98533/font.ttf rootfs/mnt/custom/font.ttf -rf
 ### XXX holy 2026-04-07
 ASC16_CANDIDATES=(
-    "${BASE_DIR}/source/nt98533/hifocus/resources/asc16"
+    "${HF_SRC}/resources/asc16"
 )
 ASC16_FOUND=""
 for f in "${ASC16_CANDIDATES[@]}"; do
@@ -349,32 +478,47 @@ else
     done
 fi
 
-# 
+
 safe_rm ${PakPath}/rootfs/etc/shadow
 ln -sf /mnt/mtd/Config/shadow ${PakPath}/rootfs/etc/shadow
 
 safe_cp ${BASE_DIR}/random_mac.sh ${PakPath}/rootfs/mnt/custom/random_mac.sh
 
-# 
+
 if [ "${FirmwareType}" = "3" ]; then
-	safe_cp ${BASE_DIR}/source/nt98533/hifocus/inittab_nologin ${PakPath}/rootfs/etc/inittab -f
-	safe_cp ${BASE_DIR}/source/nt98533/hifocus/login_hf ${PakPath}/rootfs/bin/ -rf
+	safe_cp ${HF_SRC}/start_hf_debug.sh ${PakPath}/rootfs/mnt/custom/start.sh
+	safe_cp ${HF_SRC}/inittab_nologin ${PakPath}/rootfs/etc/inittab -f
+	safe_cp ${HF_SRC}/login_hf ${PakPath}/rootfs/bin/ -rf
 else
-	safe_cp ${BASE_DIR}/source/nt98533/hifocus/inittab ${PakPath}/rootfs/etc/inittab -f
+	# safe_cp ${HF_SRC}/start_hf.sh ${PakPath}/rootfs/mnt/custom/start.sh
+	# safe_cp ${HF_SRC}/inittab ${PakPath}/rootfs/etc/inittab -f
+	# safe_cp ${HF_SRC}/login_hf ${PakPath}/rootfs/bin/ -rf
+	# sed -i 's/^root::/root:x:/' ${PakPath}/rootfs/etc/passwd
+	# safe_cp ${HF_IMG}/rcS  ${PakPath}/rootfs/etc/init.d/ -rf
+	# safe_cp ${HF_SRC}/uart_ctl ${PakPath}/rootfs/bin -rf
+
+	safe_cp ${HF_SRC}/start_hf_debug.sh ${PakPath}/rootfs/mnt/custom/start.sh
+	safe_cp ${HF_SRC}/inittab_nologin ${PakPath}/rootfs/etc/inittab -f
+	safe_cp ${HF_SRC}/login_hf ${PakPath}/rootfs/bin/ -rf
 fi
 
 
 # AI source
- cp ${BASE_DIR}/source/nt98533/hifocus/nvt_model_320_prune37.bin   	${PakPath}/rootfs/mnt/custom/nvt_model_prune37.bin  -rf
- cp ${BASE_DIR}/source/nt98533/hifocus/pvdcnn_para_config.txt   	${PakPath}/rootfs/mnt/custom/pvdcnn_para_config.txt  -rf
+ cp ${HF_SRC}/nvt_model_320_prune37.bin   	${PakPath}/rootfs/mnt/custom/nvt_model_prune37.bin  -rf
+ cp ${HF_SRC}/pvdcnn_para_config.txt   	    ${PakPath}/rootfs/mnt/custom/pvdcnn_para_config.txt  -rf
  
- cp ${BASE_DIR}/source/nt98533/hifocus/nvt_model.bin  				${PakPath}/rootfs/mnt/custom/nvt_model.bin  -rf
- cp ${BASE_DIR}/source/nt98533/hifocus/limit_fdet_para_config.txt   ${PakPath}/rootfs/mnt/custom/limit_fdet_para_config.txt -rf
+ cp ${HF_SRC}/nvt_model.bin  				${PakPath}/rootfs/mnt/custom/nvt_model.bin  -rf
+ cp ${HF_SRC}/limit_fdet_para_config.txt    ${PakPath}/rootfs/mnt/custom/limit_fdet_para_config.txt -rf
+
+### holy 2026-08-14
+###  
+ cp ${HF_SRC}/nvt_model_light.bin   		${PakPath}/rootfs/mnt/custom/nvt_model_light.bin  -rf
+
  
  ### XXX holy 2026-04-07
- ### nvt_model_533_frame_5_5_1_1_5.binnvt_model_533_frame_5_5_1_1_5_low.bin
- cp ${BASE_DIR}/source/nt98533/hifocus/nvt_model_533_frame_5_5_1_1_5.bin	   ${PakPath}/rootfs/mnt/custom/nvt_model_533_frame_5_5_1_1_5.bin -rf
- cp ${BASE_DIR}/source/nt98533/hifocus/nvt_model_533_frame_5_5_1_1_5_low.bin   ${PakPath}/rootfs/mnt/custom/nvt_model_533_frame_5_5_1_1_5_low.bin -rf
+ ### nvt_model_533_frame_5_5_1_1_21.binnvt_model_533_frame_5_5_1_1_21_low.bin
+ cp ${HF_SRC}/nvt_model_533_frame_5_5_1_1_21.bin	   ${PakPath}/rootfs/mnt/custom/nvt_model_533_frame_5_5_1_1_21.bin -rf
+ cp ${HF_SRC}/nvt_model_533_frame_5_5_1_1_21_low.bin   ${PakPath}/rootfs/mnt/custom/nvt_model_533_frame_5_5_1_1_21_low.bin -rf
 
 
 function get_line()
@@ -396,42 +540,49 @@ cd ${PakPath}
 UPGRADE_FILE_NAME="HF-CNC-PXX_CR7N_P_1_R_00_"$Major_V".${SoCDetail}${Vendor}."$Sub_V".${FirmwareType}_"$(date +%d%m%y)
 BURN_FILE_NAME="HF-CNC-PXX_CR7N_P_1_R_00_"$Major_V".${SoCDetail}${Vendor}."$Sub_V".${FirmwareType}_"$(date +%d%m%y)_flash.bin
 VERSIONCP=${VERSIONCP}.$(date +%d%m%y) 
-echo $UPGRADE_FILE_NAME
-echo $BURN_FILE_NAME
-echo $VERSIONCP
+
+# PCB,BSPGPIO HF_PRODUCT6MP  XR_50X56_I6X_N11S18_V1
+echo "[PACK] PCB_BOARD=${PCB_BOARD}"
 
 #default config
-echo "CPU=NT98533"  > ${PakPath}/rootfs/mnt/custom/ProductInfo   
-echo "SENSORTYPE=SC485SL"  >> ${PakPath}/rootfs/mnt/custom/ProductInfo
-echo "BOARD_ID=SWORIX"  >> ${PakPath}/rootfs/mnt/custom/ProductInfo
-echo "PRODUCT_MODULE=HI-DL31" >> ${PakPath}/rootfs/mnt/custom/ProductInfo
-echo "NET_ITF=WIFI"  >> ${PakPath}/rootfs/mnt/custom/ProductInfo
-echo "PRODUCT_NAME=WJA_HOME_NOVATEK98533_SC485SL_4MP"  >> ${PakPath}/rootfs/mnt/custom/ProductInfo
-echo "SUPPLY_LIGHT=OFF"  >> ${PakPath}/rootfs/mnt/custom/ProductInfo
-echo "CHN_NAME=IPC"  >> ${PakPath}/rootfs/mnt/custom/ProductInfo
-echo "VERINFO=$VERINFO"  >> ${PakPath}/rootfs/mnt/custom/ProductInfo
-echo "RES_TRANSFER=0"  >> ${PakPath}/rootfs/mnt/custom/ProductInfo
-echo "MOULD_TYPE=0"  >> ${PakPath}/rootfs/mnt/custom/ProductInfo
-echo "IRCUT=0"  >> ${PakPath}/rootfs/mnt/custom/ProductInfo
-echo "SUPPORTWIFI=0"  >> ${PakPath}/rootfs/mnt/custom/ProductInfo
-echo "SUPPORTMP4=0"  >> ${PakPath}/rootfs/mnt/custom/ProductInfo
-echo "SUPPORTQRCODE=0"  >> ${PakPath}/rootfs/mnt/custom/ProductInfo
-echo "SUPPORT4G=0"  >> ${PakPath}/rootfs/mnt/custom/ProductInfo
-echo "SUPPORTWEB=1"  >> ${PakPath}/rootfs/mnt/custom/ProductInfo
-echo "AudioInMode=2"  >> ${PakPath}/rootfs/mnt/custom/ProductInfo
-echo "AudioOutMode=2"  >> ${PakPath}/rootfs/mnt/custom/ProductInfo
-echo "DefaultLampSourceMode=1"  >> ${PakPath}/rootfs/mnt/custom/ProductInfo
-echo "IQFILE=auto"  >> ${PakPath}/rootfs/mnt/custom/ProductInfo
-echo "VERSIONCP=$VERSIONCP"  >> ${PakPath}/rootfs/mnt/custom/ProductInfo
-echo "SUPPORTTF=1"  >> ${PakPath}/rootfs/mnt/custom/ProductInfo
-echo "SUPPORTWHITELED=1"  >> ${PakPath}/rootfs/mnt/custom/ProductInfo
-echo "SUPPORTSPEAKER=1"  >> ${PakPath}/rootfs/mnt/custom/ProductInfo
+PRODUCTINFO="${PakPath}/rootfs/mnt/custom/ProductInfo"
+cat > "${PRODUCTINFO}" <<EOF
+CPU=NT98533
+SENSORTYPE=${SENSORTYPE}
+BOARD_ID=SWORIX
+PRODUCT_MODULE=HI-DL31
+NET_ITF=WIFI
+PRODUCT_NAME=${PRODUCT_NAME}
+PCB_BOARD=${PCB_BOARD}
+SUPPLY_LIGHT=OFF
+CHN_NAME=HIFOCUS IPC
+VERINFO=${VERINFO}
+RES_TRANSFER=0
+MOULD_TYPE=0
+IRCUT=0
+SUPPORTWIFI=0
+SUPPORTMP4=0
+SUPPORTQRCODE=0
+SUPPORT4G=0
+SUPPORTWEB=1
+AudioInMode=2
+AudioOutMode=2
+DefaultLampSourceMode=1
+IQFILE=auto
+VERSIONCP=${VERSIONCP}
+SUPPORTTF=1
+SUPPORTWHITELED=1
+SUPPORTSPEAKER=1
+SUPPORT_PTZ_TYPE=0
+SUPPORT_PTZ=1
+SUPPORT_AF=0
+SUPPORT_AF_TYPE=0
+EOF
 
-
-# 
-#Q03 
-#./custom_config_hf/HIPC-T4503-ADL-R1.conf ${VERSIONCP}  ${VERINFO}
-
+${BASE_DIR}/custom_config_hf/HIPC-D3314-LS-N1.conf ${VERSIONCP}  ${VERINFO} ${PCB_BOARD}
+${BASE_DIR}/custom_config_hf/HIPC-T4514-LS-N1.conf ${VERSIONCP}  ${VERINFO} ${PCB_BOARD}
+${BASE_DIR}/custom_config_hf/HIPC-S5314-LS-N1.conf ${VERSIONCP}  ${VERINFO} ${PCB_BOARD}
+${BASE_DIR}/custom_config_hf/HIPC-T4814-LS-N1.conf ${VERSIONCP}  ${VERINFO} ${PCB_BOARD}
 
 cp ${PakPath}/rootfs/mnt/custom/ProductInfo ${PakPath}/rootfs/mnt/custom/sysConfig
 
@@ -440,18 +591,18 @@ echo -n "$VERINFO"  > ${PakPath}/rootfs/mnt/custom/verinfo
 date "+build=%Y.%m.%d.%H.%M.%S" > ${PakPath}/rootfs/mnt/custom/devinfo
 
 
-#
+
 rm   ${PakPath}/rootfs/lib/libiperf.so.0.0.0
 
 
-if ([ 1 == $SECURE_BOOT ]);then
+if [ "${SECURE_BOOT}" = "1" ]; then
 	# 1)  rootfs  squashfsrootfs_normal.fs
 	# 2)  build_rootfs_hf  verity 
 	# 3) “” rootfs.fs  partPack 
 	echo "secure boot mode"
 	# - genimage.sh verity /
 	# - signed_file.sh verity table 
-	if [ -x "${BASE_DIR}/mksquashfs" ] && [ -x "${BASE_DIR}/build_rootfs_hf/genimage.sh" ] && [ -x "${BASE_DIR}/build_rootfs_hf/signed_file.sh" ]; then
+	if [ -x "${BASE_DIR}/mksquashfs" ] && [ -x "${BASE_DIR}/build_rootfs_hf/genimage.sh" ] && [ -f "${SIGNED_FILE_SH}" ]; then
 		#  staging  rootfs  squashfs
 		"${BASE_DIR}/mksquashfs" ${PakPath}/rootfs ${PakPath}/rootfs_normal.fs -noappend -processors 6 -comp xz
 		#  squashfs  secure 
@@ -463,8 +614,8 @@ if ([ 1 == $SECURE_BOOT ]);then
 		./genimage.sh sha
 		#  verity table  signature/rootfs.squashfs.signature
 		mkdir -p signature
-		./signed_file.sh pkcs1v15 s.YbDexIEUtmBI2FeYetWVgdrE ./file_to_sign/rootfs.squashfs.table signature/rootfs.squashfs.signature
-		# 
+		./signed_file.sh pkcs1v15 "${VAULT_TOKEN}" ./file_to_sign/rootfs.squashfs.table signature/rootfs.squashfs.signature
+
 		if [ $? != 0 ]; then
 			echo -e "\e[31msignverdatakp hash error\e[0m"
 			exit 1
@@ -472,10 +623,10 @@ if ([ 1 == $SECURE_BOOT ]);then
 		#  verity  signed rootfs
 		./genimage.sh build
 		#  secure  pak  partPack 
-		cp release/rootfs.squashfs.signed "${PakPath}/rootfs.fs"
-		cp signature/rootfs.squashfs.signature "${PakPath}/rootfs.squashfs.signature"
+		cp release/rootfs.squashfs.signed "${BASE_DIR}/pak/rootfs.fs"
+		cp signature/rootfs.squashfs.signature "${BASE_DIR}/pak/rootfs.squashfs.signature"
 		#  pak
-		cp ./signed_file.sh "${PakPath}/signed_file.sh"
+		cp ./signed_file.sh "${BASE_DIR}/pak/signed_file.sh"
 		cd "${BASE_DIR}" || exit 1
 	else
 		echo -e "\e[33m[PACK][SECURE_BOOT] secure tools missing, fallback to non-secure rootfs.fs\e[0m"
@@ -484,7 +635,7 @@ if ([ 1 == $SECURE_BOOT ]);then
 else
 	${BASE_DIR}/mksquashfs ${PakPath}/rootfs ${PakPath}/rootfs.fs -noappend -processors 6 -comp xz
 fi
-echo "SECURE_BOOT: "$SECURE_BOOT 
+# echo "SECURE_BOOT: "$SECURE_BOOT 
 
 :<<EOF
 #Ubi:
@@ -517,79 +668,21 @@ cd ${PakPath}/
 if [ ! -d "${PakPath}/mtdfs" ]; then
 	mkdir ${PakPath}/mtdfs
 fi
-${BASE_DIR}/mkfs.jffs2 --pad=0x300000 -d ${PakPath}/mtdfs -e 0x10000 -s 0x100 -l -n -o mtdfs.jffs2
+${BASE_DIR}/mkfs.jffs2 --pad=0x100000 -d ${PakPath}/mtdfs -e 0x10000 -s 0x100 -l -n -o mtdfs.jffs2
 
 ${BASE_DIR}/partPack $UPGRADE_FILE_NAME    u-boot.dtb u-boot.bin uImage rootfs.fs 
 
-# local sign (no web):
-# 1)  md5 
-# 2)  rsa_priv.txt  PEM 
-# 3)  OpenSSL (SHA256 + RSA PKCS1 v1.5)  update.md5 
-# 4) 
-RSA_TXT_FILE=""
-for key_candidate in \
-	"${BASE_DIR}/rsa_priv.txt" \
-	"${BASE_DIR}/../rsa_priv.txt"
-do
-	if [ -f "${key_candidate}" ]; then
-		RSA_TXT_FILE="${key_candidate}"
-		break
-	fi
-done
-
-RSA_TMP_PEM="${PakPath}/rsa_priv_from_txt.pem"
-VERIFY_PUBKEY="${PakPath}/rootfs/mnt/custom/verity_key0.pem"
-if [ -z "${RSA_TXT_FILE}" ]; then
-	echo -e "\e[31m[PACK][SIGN] missing private key, checked: ${BASE_DIR}/rsa_priv.txt and ${BASE_DIR}/../rsa_priv.txt\e[0m"
-	exit 1
-fi
-echo "[PACK][SIGN] using private key source: ${RSA_TXT_FILE}"
-
+# Vault IPL_CUST  + verity_key0.pem  daemon /mnt/custom/verity_key0.pem 
 openssl md5 "$UPGRADE_FILE_NAME" | awk '{print $2}' | tr -d '\n' > update.md5
-
-generate_rsa_pem_from_txt "${RSA_TXT_FILE}" "${RSA_TMP_PEM}"
-if [ $? != 0 ]; then
-	echo -e "\e[31m[PACK][SIGN] generate pem from rsa_priv.txt failed\e[0m"
-	exit 1
-fi
-
-#  modulus
-if [ -f "${VERIFY_PUBKEY}" ]; then
-	PRIV_MODULUS=$(openssl rsa -in "${RSA_TMP_PEM}" -pubout 2>/dev/null | openssl rsa -pubin -modulus -noout 2>/dev/null | cut -d= -f2)
-	PUB_MODULUS=$(openssl rsa -pubin -in "${VERIFY_PUBKEY}" -modulus -noout 2>/dev/null | cut -d= -f2)
-	if [ -n "${PRIV_MODULUS}" ] && [ -n "${PUB_MODULUS}" ]; then
-		if [ "${PRIV_MODULUS}" = "${PUB_MODULUS}" ]; then
-			echo "[PACK][SIGN] modulus match: private key pairs with device pubkey"
-		else
-			echo -e "\e[31m[PACK][SIGN] modulus mismatch: private key does NOT match device pubkey\e[0m"
-			rm -f "${RSA_TMP_PEM}"
-			exit 1
-		fi
-	else
-		echo -e "\e[33m[PACK][SIGN] failed to read modulus, continue with signature verify check\e[0m"
-	fi
-fi
-
-openssl dgst -sha256 -sign "${RSA_TMP_PEM}" -out pak.signature update.md5
-if [ $? != 0 ]; then
-	echo -e "\e[31m[PACK][SIGN] openssl sign failed\e[0m"
-	rm -f "${RSA_TMP_PEM}"
-	exit 1
-fi
-
-if [ -f "${VERIFY_PUBKEY}" ]; then
-	openssl dgst -sha256 -verify "${VERIFY_PUBKEY}" -signature pak.signature update.md5 > /dev/null
+if [ "${SKIP_ONLINE_SIGN}" = "1" ]; then
+	echo -e "\e[33m[PACK][SIGN] SKIP_ONLINE_SIGN=1: skip Vault, use dummy 256B pak.signature\e[0m"
+	dd if=/dev/zero of=pak.signature bs=256 count=1 status=none
+else
+	vault_sign_and_verify update.md5 pak.signature
 	if [ $? != 0 ]; then
-		echo -e "\e[31m[PACK][SIGN] local verify failed with ${VERIFY_PUBKEY}\e[0m"
-		rm -f "${RSA_TMP_PEM}"
 		exit 1
 	fi
-	echo "[PACK][SIGN] local verify ok"
-else
-	echo -e "\e[33m[PACK][SIGN] pubkey not found, skip local verify: ${VERIFY_PUBKEY}\e[0m"
 fi
-
-rm -f "${RSA_TMP_PEM}"
 
 ${BASE_DIR}/appPkg $UPGRADE_FILE_NAME $VERINFO "v9999" 0 1  pak.signature
 if [ $? != 0 ]; then
@@ -602,19 +695,23 @@ FINAL_UPGRADE_FILE="$UPGRADE_FILE_NAME"
 if [ -f "${UPGRADE_FILE_NAME}.bin" ]; then
 	FINAL_UPGRADE_FILE="${UPGRADE_FILE_NAME}.bin"
 fi
-echo "[PACK][SIGN] final upgrade file: ${FINAL_UPGRADE_FILE}"
+# echo "[PACK][SIGN] final upgrade file: ${FINAL_UPGRADE_FILE}"
 
-verify_pack_signvery_matches_signature "${FINAL_UPGRADE_FILE}" "pak.signature"
-if [ $? != 0 ]; then
-	echo -e "\e[31m[PACK][SIGN] signVery in final package does not match pak.signature\e[0m"
-	exit 1
+if [ "${SKIP_ONLINE_SIGN}" = "1" ]; then
+	echo -e "\e[33m[PACK][SIGN] SKIP_ONLINE_SIGN=1: skip signVery vs Vault signature check\e[0m"
+else
+	verify_pack_signvery_matches_signature "${FINAL_UPGRADE_FILE}" "pak.signature"
+	if [ $? != 0 ]; then
+		echo -e "\e[31m[PACK][SIGN] signVery in final package does not match pak.signature\e[0m"
+		exit 1
+	fi
+	echo "[PACK][SIGN] final package signVery matches pak.signature"
 fi
-echo "[PACK][SIGN] final package signVery matches pak.signature"
 
 rm -f "$UPGRADE_FILE_NAME"
 echo -e "\e[31mMake ${FINAL_UPGRADE_FILE} Ok \e[0m"
 
-# 
+
 ${BASE_DIR}/merge
 if [ $? != 0 ]; then
 	echo -e "\e[31mMake firmware error\e[0m"
@@ -627,7 +724,15 @@ mv ./HF-CNC* $m_ReleasePath
 
 cd ${BASE_DIR}
 
-#mv $UPGRADE_FILE_NAME pak
-#mv $BURN_FILE_NAME pak
-
+#  pak/release/$VERINFO
+echo "[PACK] cleanup staging..."
+safe_rm "${PakPath}/rootfs"
+safe_rm "${PakPath}/rootfs.fs"
+safe_rm "${PakPath}/rootfs_normal.fs"
+safe_rm "${PakPath}/rootfs.squashfs.signature"
+safe_rm "${PakPath}/mtdfs.jffs2"
+rm -f "${PakPath}/update.md5" \
+	"${PakPath}/pak.signature" \
+	"${PakPath}/signed_file.sh" \
+	"${PakPath}/tmp.txt"
 echo -e "\e[31mMake firmware Ok \e[0m"

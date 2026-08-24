@@ -1,0 +1,9 @@
+VERITY header information for /home/share/new_nova/pack_fs/build_rootfs_hf/images/rootfs.squashfs.tree
+UUID:            	c9b31cac-b325-4902-a25b-009533289d2b
+Hash type:       	1
+Data blocks:     	2244
+Data block size: 	4096
+Hash block size: 	4096
+Hash algorithm:  	sha256
+Salt:            	a0c7c558377281211165b29d521cb0eb62b27a3579e1f4f198ef28c68b8a39f9
+Root hash:      	1af0a83bd6f5a8eed858a4281aafc08ff3d99e43794885bc7c9875b221d84548

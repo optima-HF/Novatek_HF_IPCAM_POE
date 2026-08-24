@@ -3,18 +3,18 @@
 * All rights reserved.
 *
 * ITPListener.h
-* 
-* 
+
+
 *
 * 1.0
-* 
+
 * 2007428
 
 *
 * 1.0
-* 
-* 
-* 
+
+
+
 */
 #ifndef _ITPLISTENER_H_
 #define _ITPLISTENER_H_
@@ -30,8 +30,8 @@ namespace CommonLib
         virtual ~ITPListener(){};
 
         /** 
-        * 
-        * 
+
+
         * @c len
         *
         * @warning @c connId,id,id
@@ -56,7 +56,7 @@ namespace CommonLib
         * ()
         *
         * @remarks 
-        *          
+
         */
         virtual int onSendDataAck(int engineId, int connId, int id) = 0;
 
@@ -64,10 +64,10 @@ namespace CommonLib
         * @brief 
         *
         * @c onSendDataAck
-        * 
+
         *
         * @remarks 
-        *  
+
         */
         virtual int onSendDataFail(int engineId, int connId, int id) = 0;
     };

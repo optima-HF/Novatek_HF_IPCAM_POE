@@ -88,7 +88,7 @@ private:
 
 	CDHFile *m_pDHFile;
 
-	// 
+
 	STM_INFO *m_pDHFileInfo;
 
 	CMutex m_Mutex;

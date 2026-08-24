@@ -68,12 +68,6 @@ private:
 
 	void InitWebPortMapParam(PORTMAPPARAM *l_PortMapParam);
 	void InitDataPortMapParam(PORTMAPPARAM *l_PortMapParam);
-#ifdef HSDP2P
-	void InitMobPortMapParam(PORTMAPPARAM *l_PortMapParam);
-	int AddMobPortMapping();
-	void GetUnusedMobExternalPort();
-	void CleanMobMapping_byIndex();
-#endif
 
 
 	void InitRtspPortMapParam(PORTMAPPARAM *l_PortMapParam);

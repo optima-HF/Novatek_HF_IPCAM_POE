@@ -204,7 +204,7 @@ typedef struct {
 #ifndef __SMALL_FILE_TIME_DEFINED__
 #define __SMALL_FILE_TIME_DEFINED__
 
-//
+
 typedef struct _DHTIME                                
 {
     uint second        :6;                    //        1-60        
@@ -239,7 +239,7 @@ typedef struct {    //
 
 typedef struct tagTIMESECTION
 {
-    //!
+
     VD_BOOL enable;
     //!:
     int startHour;
@@ -314,7 +314,7 @@ enum xm_msg_t {
     XM_SYSTEM_END
 };
 
-//
+
 typedef enum app_event_code
 {
     appEventInit = 0,
@@ -347,7 +347,7 @@ typedef enum app_event_code
     appEventAlarmDecoder_AV,
     
 	appEventVideoCrossline	= 29,
-	//
+
 	appEventVideoshake		= 30,
 	appEventVideoflost,
 	appEventVideolight,
@@ -451,7 +451,7 @@ enum fmt_time_flag{
 #define PRINT_TIME(s,x) \
     do{printf("%s[%d-%d-%d %d:%d:%d]\n", \
     (s), (x).year, (x).month, (x).day, (x).hour, (x).minute, (x).second);}while(0)
-//
+
 //1.PRINT_TIME("",dhtime);
 //2.PRINT_TIME("systimeX:",systimeX);
 
@@ -579,7 +579,7 @@ static int g_wja_log_flag = 0;
 #define COLOR_WHITE "\033[1;37m"
 
 /*
- *
+
  */
 #define LOG_TRCPR(fmt,...) do{ \
 	if(g_wja_log_level<=SYSTEM_LOG_TRC)\
@@ -596,7 +596,7 @@ static int g_wja_log_flag = 0;
 }while(0);\
 
 /*
-*
+
  */
 #define LOG_DBGPR(fmt,...) do{ \
 	if(g_wja_log_level<=SYSTEM_LOG_DBG)\
@@ -613,7 +613,7 @@ static int g_wja_log_flag = 0;
 }while(0);\
 	
 /*
- *
+
  */
 #define LOG_INFOPR(fmt,...) do{ \
 	if(g_wja_log_level<=SYSTEM_LOG_INFO)\
@@ -630,7 +630,7 @@ static int g_wja_log_flag = 0;
 }while(0);\
 
 /*
- *
+
  */
 #define LOG_WARNPR(fmt,...) do{ \
 	if(g_wja_log_level<=SYSTEM_LOG_WARN)\
@@ -646,7 +646,7 @@ static int g_wja_log_flag = 0;
 	}\
 }while(0);\
 /*
- *
+
  */
 #define LOG_ERRPR(fmt,...) do{ \
 	if(g_wja_log_level<=SYSTEM_LOG_ERR)\
@@ -663,7 +663,7 @@ static int g_wja_log_flag = 0;
 }while(0);\
 
 /*
- *
+
  */
 #define LOG_FATALPR(fmt,...) do{ \
 	if(g_wja_log_level<=SYSTEM_LOG_FATAL)\

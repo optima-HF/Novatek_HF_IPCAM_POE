@@ -56,6 +56,7 @@ static ENUM_MAP emVideoResolution[] =
 		{"8K", CAPTURE_SIZE_8K},
 		{"2880x1600", CAPTURE_SIZE_2880_1620},
 		{"2688x1520", CAPTURE_SIZE_2688_1520},
+		{"3200x1800", CAPTURE_SIZE_3200_1800},
 		{"360P", CAPTURE_SIZE_360P},
 		{NULL, }
 	};
@@ -72,7 +73,7 @@ static ENUM_MAP emVideoBitRateControl[] =
 
 
 
-//! 
+
 enum ENCODE_TYPE_BY_RECORD
 {
 	ENCODE_TYPE_TIM = 0,
@@ -105,7 +106,7 @@ typedef struct  tagAUDIO_FORMAT
 	unsigned char ucRes[2];
 } AUDIO_FORMAT;
 
-//!
+
 typedef struct  tagMEDIA_FORMAT
 {
 	VIDEO_FORMAT vfFormat;			/*!<  */			
@@ -114,7 +115,7 @@ typedef struct  tagMEDIA_FORMAT
 	VD_BOOL	bAudioEnable;			/*!<  */	
 } MEDIA_FORMAT;
 
-//!
+
 typedef struct tagNET_ENCODE
 {
 	int  iChannel;
@@ -129,7 +130,7 @@ typedef struct tagNET_ENCODE
 } NET_ENCODE;
 
 
-//!
+
 typedef struct tagCONFIG_ENCODE
 {
 	MEDIA_FORMAT dstMainFmt[ENCODE_TYPE_NUM];		/*!<  */	
@@ -188,7 +189,7 @@ uint getChannelRemainedPower(CONFIG_ENCODE *pConfig, int iChannel);
 int VD_round(int value, int divisor);
 
 
-// 
+
 typedef struct tagCONFIG_AUDIOIN_FORMAT
 {
 	uint BitRate;			/**< kbps192kbps128kbps*/
@@ -241,7 +242,7 @@ static ENUM_MAP em_AudioIn[] =
 };
 
 
-// 
+
 typedef struct tagCONFIG_VOICE_PROMPTS
 {
     int     Enable;             ///< 

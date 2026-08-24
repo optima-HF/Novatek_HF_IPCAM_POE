@@ -1,0 +1,33 @@
+# POE-D / QD16MB NOR  hifocus POE-C 
+[[Sector0]:
+FileName=loader
+StartAddr = 0x000000
+Length = 0x10000
+Sector1]:
+FileName=u-boot.dtb
+StartAddr = 0x10000
+Length = 0x20000
+Sector2]:
+FileName=u-boot.dtb.restore
+StartAddr = 0x30000
+Length = 0x20000
+[Sector3]:
+FileName=u-boot.bin
+StartAddr = 0x50000
+Length = 0xA0000
+[Sector4]:
+FileName=uenv
+StartAddr = 0xF0000
+Length = 0x10000
+[Sector5]:
+FileName=uImage
+StartAddr=0x100000
+Length = 0x200000
+[Sector6]:
+FileName=rootfs.fs
+StartAddr = 0x300000
+Length = 0xA00000
+[Sector7]:
+FileName=mtdfs.jffs2
+StartAddr = 0xD00000
+Length = 0x300000

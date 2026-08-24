@@ -15,7 +15,7 @@
 
 #include "Linkage.h"
 
-//
+
 #define REC_SYS					0x0001		/*!< 	*/
 #define REC_TIM					0x0002		/*!< 	*/
 #define REC_MTD					0x0004		/*!< 	*/
@@ -25,7 +25,7 @@
 #define REC_CLS					0x0040		/*!<  */
 #define REC_ALL					0x007e		/*!< ()	*/
 
-//! 
+
 /*!
 
 
@@ -69,7 +69,7 @@ enum storagePathTypes
 	MAX_STORAGE,
 };
 
-//! 
+
 typedef struct tagInfoGroup
 {
 	VD_BOOL bUsed;							/*!<  FALSE:TRUE:*/
@@ -130,8 +130,8 @@ private:
 	
 #ifdef RECORD_NET_THREAD_MULTI
 #define DHSTORE_BUF_SIZE 	512*1024
-	//! 
-	//!
+
+
 	PACKET_GROUP_RECORD	m_packet_group;
 	//!packet group
 	uint				m_pg_totoal_len;
@@ -294,44 +294,44 @@ private:
 	CRecord(int iChannel, enum capture_channel_t type);
 	~CRecord();
 
-	//! 
+
 	VD_BOOL Start(uint arg);
 	
-	//! 
+
 	VD_BOOL Stop(uint arg);
 	
-	//! 
+
 	VD_BOOL Pack(packetTypes types = packetAuto);
 
-	//! 
+
 	uint getMode();
 
-	//! 
+
 	void switchEncodeType(uint arg);
 
-	//! 
+
 	int checkStart(uint arg);
 	
-	//! 
+
 	int checkStop(uint arg);
 	
-	//! 
+
 	void setFileInfo(const MEDIA_FORMAT& format);
 	
-	//! 
+
 	void setFileType(uint rec_mode);
 	
 	
-	//! 
+
 	VD_BOOL setInfo(void * pcontext, uint length, storageInfoTypes type);
 	
-	//! 
+
 	void setRedundancy(uchar redundancy);
 	
-	//! 
+
 	int getPacketLen(SYSTEM_TIME *pTime);
 	
-	//! 
+
 	void updateSystemTime(SYSTEM_TIME *systime);
 
 	int getFileLength();
@@ -350,34 +350,34 @@ private:
 	enum capture_channel_t m_Record_Type;
 };
 
-//
+
 class CRecordManager : public CThread
 {
 public:
 	PATTERN_SINGLETON_DECLARE(CRecordManager);
 
-	//! 
+
 	CRecordManager();
 
-	//! 
+
 	~CRecordManager();
 
-	//! 
+
 	VD_BOOL Start();
 
 	//! ,
 	VD_BOOL Stop();
 
-	//! 
+
 	uint StartRec(uint arg, int channel = -1);
 
-	//! 
+
 	uint StopRec(uint arg, int channel = -1);
 
-	//! 
+
 	uint GetState(uint arg = 0);
 
-	//! 
+
 	uint GetRecMode(int iChannel);
 
 	uint64 LoadRecordControl();
@@ -386,20 +386,20 @@ public:
 	
 	VD_BOOL SaveRecordControl(uint64 RecCtrl, VD_BOOL bLogSave);
 	
-	//! 
+
 	void UpdateSystemTime(SYSTEM_TIME *systime);
 
-	//! 
+
 	int CheckLimit(uint arg, int iChannel);
     
-    //! 
+
 	VD_BOOL CheckStoragePath(int storageType, int fileType = 0, int iChannel = -1);
 
 
-	//! 
+
 	VD_BOOL setInfo(void * pcontext, uint length, storageInfoTypes type, int iChannel);
 
-	//! 
+
 	void pack(packetTypes types, int iChannel);
 
 	int getLength(int channel);
@@ -423,23 +423,23 @@ private:
 	//! , 
 	void ThreadProc();
 
-	//! 
+
 	void dateChanged(SYSTEM_TIME *current_time);
 	
-	//! 
+
 	void timerWork(SYSTEM_TIME *pTime);
 	
-	//! 
+
 	void timerPack(SYSTEM_TIME *pTime, int iChannel);
 	
-	//! 
+
 	VD_BOOL CheckSection(uint arg, int iChannel);
 	//!,flag=01
 	void ConvertState(CONFIG_WORKSHEET* psheet, const CONFIG_RECSTATE* pState, VD_BOOL type);
 	//! CMOS
 	VD_BOOL CheckCmos(int iChannel);
 
-	//! 
+
 	void AppRecordConfig(CONFIG_RECORD *pConfig, int iChannel);
 	
     //! CMOS  
@@ -451,16 +451,16 @@ private:
 	//! Encode
 	void onConfigEncode(CConfigEncode& cCfgEncode, int& iRet);
 
-	//! 
+
 	void onConfigRecord(CConfigRecord& cCfgRecord, int& iRet);
     
 	//! StoragePath
 	void onConfigStoragePath(CConfigStoragePath& cCfgStoragePath, int& ret);
     
-	//! 
+
 	void onAppEvent(appEventCode code, int index, appEventAction action, EVENT_HANDLER *param, const CConfigTable* pData);
 
-    //!
+
 	uint StartPair(int chn, uint arg);
 	uint StopPair(int chn, uint arg);
 	VD_BOOL PackPair(int chn, packetTypes types = packetAuto);

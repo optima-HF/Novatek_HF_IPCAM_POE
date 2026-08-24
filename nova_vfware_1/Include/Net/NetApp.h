@@ -51,7 +51,7 @@ int listens;
 int closings;
 }TCP_STATE_STAT;
 
-//
+
 typedef struct _IPInfo{
 	IPADDR HostIP; 
 	IPADDR SubMask;
@@ -67,15 +67,15 @@ public:
 	CNetApp();
 	~CNetApp();
 public:
-	//!
+
 	VD_BOOL Start();
-	//!
+
 	VD_BOOL Stop();
 	//IP
 	int GetNetIPInfo(const char *pEthName, IPInfo *pInfo, VD_BOOL update = FALSE);
 	//0: IPDHCP, 1: 
 	int SetNetIPInfo(const char *pEthName, const IPInfo *pInfo, VD_BOOL update = TRUE);
-	//!
+
 	void OnNetCommApp(CConfigNetCommon* pConfigNetCommon, int &ret);
 	void OnNetIPFilter(CConfigNetIPFilter* pConfigNetIPFilter, int &ret);
 	
@@ -94,7 +94,6 @@ public:
 	//void OnSetDHCP(VD_BOOL iUseDHCP, const IPInfo *pIpInfo = NULL, const char *pEthName = NULL); //delect langzi 2010-3-24 
 	void OnSetDHCP(VD_BOOL iUseDHCP, const IPInfo *pIpInfo = NULL, const char *pEthName = NULL, const unsigned long *pDNS = NULL); //add langzi 2010-3-24
 #endif
-
 	bool IsTrustIP(char *ip);
 	void SaveOldConfigNet();
 	void UpdateIP();
@@ -138,6 +137,7 @@ private:
     int            m_iArpCheckStatus;//-10-1-IP
 
 #ifdef HIFOCUS
+	CConfigNetPush m_ConfigNetPush;
 	CConfigDeveloperDebug m_ConfigDeveloperDebug;
 	VD_BOOL SshDebugState;
 #endif

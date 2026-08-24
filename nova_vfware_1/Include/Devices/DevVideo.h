@@ -16,7 +16,7 @@ public:
 	virtual ~CDevVideo();
 
 public:
-	//!  
+
 	static	int 	GetChannels ();		
 
 	VD_BOOL SetControl(int channel, VIDEO_CONTROL* cVCtrl);

@@ -151,6 +151,7 @@ enum capture_size_t {
 	CAPTURE_SIZE_2880_1620, //2880*1620
 	CAPTURE_SIZE_360P,	//640*360	
 	CAPTURE_SIZE_2688_1520,	//2688*1520
+	CAPTURE_SIZE_3200_1800,	//3200*1800 SC635HAI
 	CAPTURE_SIZE_EXT_NR,//CAPTURE_SIZE_WJA_NR
 };
 
@@ -467,9 +468,6 @@ int CaptureSetEncInfo(int channel, unsigned int dwType, CAPTURE_FORMAT * pFormat
 /// \retval 0  
 int CaptureStart(int  channel, unsigned int dwType);
 
-/// / JPEG NT98533
-int CaptureJpegSnap(int channel);
-
 
 /// 
 /// 
@@ -560,8 +558,8 @@ int CaptureRegionGetParams(int rule_idex, void *invasion);
 int CaptureRegionDetectGetState(int rule_idex, unsigned int* pData);
 
 int CaptureTripwireSetParams(int rule_idex, void *tripwire);
-
 int CaptureTripwireGetParams(int rule_idex, void *tripwire);
+int CaptrueTripwireSetEnable(unsigned char enable);
 
 int CaptureTripwireDetectGetState(int rule_idex, unsigned int* pData);
 

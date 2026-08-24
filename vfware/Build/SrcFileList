@@ -203,8 +203,7 @@ ifeq ($(SUPPORTPTZ),ON)
 endif
 #end
 
-SRCS_gbl =  \
-		$(SRCROOT)/Main/Main.cpp
+SRCS_gbl =
 
 
 
@@ -217,22 +216,12 @@ ifeq ($(CLOUD_PLATFORM),ON)
 	SRCS_gbl += $(SRCROOT)/Third-party/cloud_platform.cpp
 endif
 
-ifeq ($(HSDP2P),ON)
-	SRCS_gbl += $(SRCROOT)/Intervideo/hsd/src/NPC_NET_CurlHttp.cpp \
-				$(SRCROOT)/Intervideo/hsd/src/NPC_UMSP_OTAUpgrade.cpp
-else ifeq ($(HSDP2PCLOUDSTORAGE), ON)
-	SRCS_gbl += $(SRCROOT)/Intervideo/hsd/src/NPC_NET_CurlHttp.cpp \
-				$(SRCROOT)/Intervideo/hsd/src/NPC_UMSP_OTAUpgrade.cpp
-endif
 
 #libcurl
 ifeq ($(LIBCURL),ON)
-	SRCS_gbl += $(SRCROOT)/Net/Curl/CurlHttp.cpp
+	# SRCS_gbl += $(SRCROOT)/Net/Curl/CurlHttp.cpp  # in libpak.a
 endif
 
-ifeq ($(HDMPCLOUD),ON)
-	SRCS_gbl += $(SRCROOT)/Functions/InfoReporting.cpp
-endif
 
 ifeq ($(MQTT_CLIENT),ON)
 	SRCS_gbl += $(SRCROOT)/Net/MQTTClient/PahoMQTTClient.cpp
@@ -242,9 +231,6 @@ ifeq ($(RTMP_CLIENT),ON)
 	SRCS_gbl += $(SRCROOT)/Net/RtmpClient/RtmpClientThread.cpp
 endif
 
-ifeq ($(ACCUMSMART),ON)
-	SRCS_gbl += $(SRCROOT)/Intervideo/accumsmart/AccumSmartThread.cpp
-endif
 
 #4g
-SRCS_gbl += $(SRCROOT)/Functions/JiMiMobileNetworkManageThread.cpp
+# SRCS_gbl += $(SRCROOT)/Functions/JiMiMobileNetworkManageThread.cpp  # in libpak.a

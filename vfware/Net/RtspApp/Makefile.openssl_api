@@ -1,0 +1,27 @@
+############################################################################
+# Build libopenssl_api.a for RTSPS TLS wrapper (replaces libsslv23.a)
+# Usage: make -f Makefile.openssl_api
+############################################################################
+CROSS ?= arm-ca32-linux-uclibcgnueabihf-
+CC = $(CROSS)gcc
+AR = $(CROSS)ar
+
+VFWARE_ROOT := $(abspath ../..)
+INC = $(VFWARE_ROOT)/Include
+PLATFORM = $(VFWARE_ROOT)/Build/Platform/IPC_NT98533
+
+CFLAGS = -Wall -fPIC -I$(INC)
+
+all: libopenssl_api.a
+	cp libopenssl_api.a $(PLATFORM)/
+
+libopenssl_api.a: openssl_api.o
+	$(AR) rcs $@ $^
+
+openssl_api.o: openssl_api.c $(INC)/openssl_api.h
+	$(CC) $(CFLAGS) -c openssl_api.c -o $@
+
+clean:
+	rm -f openssl_api.o libopenssl_api.a
+
+.PHONY: all clean

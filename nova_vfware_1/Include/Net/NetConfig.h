@@ -59,7 +59,7 @@ typedef struct __config_net
     IPDEF  GateWayIP;              //  IP
     IPDEF  DNSIP;                  // DNS IP
 
-    // 
+
     IPDEF      AlarmServerIP;          // IP
     ushort AlarmServerPort;        // 
     IPDEF      SMTPServerIP;           // SMTP server IP
@@ -67,7 +67,7 @@ typedef struct __config_net
     IPDEF      LogServerIP;            // Log server IP
     ushort LogServerPort;          // Log server port
 
-    // 
+
     ushort HttpPort;               // HTTP
     ushort HttpsPort;              // HTTPS
     ushort TCPPort;                // TCP 
@@ -77,7 +77,7 @@ typedef struct __config_net
     IPDEF      McastIP;                // IP
     ushort McastPort;              // 
 
-    // 
+
     uchar    MonMode;                //  TCP|UDP|MCAST <--> 0|1|2
     uchar    PlayMode;               //  TCP|UDP|MCAST <--> 0|1|2
     uchar    AlmSvrStat;             //  </>
@@ -202,7 +202,7 @@ typedef struct __trust_ip
 } CONFIG_TRUSTIP;
 
 #define MAX_REMOTE_SERVER     16
-//
+
 typedef struct __remote_server 
 {
     IPDEF       ip;
@@ -229,17 +229,17 @@ enum EnMonMode
 // 
 enum EnMonitorModeSet
 {
-    // 
+
     EnMonitorModeSet_HighPerformance = 1,
-    // 
+
     EnMonitorModeSet_RealTime,
-    // 
+
     EnMonitorModeSet_Fluency,
-    // 
+
     EnMonitorModeSet_Auto,
 };
 
- // 
+
 typedef struct __config_monitor_t
 {
     uint m_iMonitorModeSet; // EnMonitorModeSet
@@ -379,7 +379,7 @@ typedef  struct _rtsp_ability_    //
 	unsigned char Res[31] ;//
 }RTSP_ABILITY;
 
-//
+
 typedef struct
 {
     unsigned long dwFlag;//0¡°¡±    1 
@@ -414,11 +414,11 @@ typedef  struct _talk_ability_
        uchar ucSurportTalkIn ;
 // 1:0
        uchar ucTalkInMask;
-//  
+
 //0 g711a 1 pcm8k16b 2 g711u
        uchar ucSurportTalkOut;  //   1:0
        uchar ucTalkOutMask;
-//  
+
  //0 g711a 1 pcm8k16b  2 g711u
 } TALK_ABILITY;
 
@@ -427,11 +427,11 @@ typedef  struct _audio_ability_
 {
     uint uiAudio ;  //0~311~32 10
     uint uiAudioMask ;
-//  
+
 //0 g711a 1 pcm8k16b  2 g711u
  } AUDIO_IN_ABILITY;
 
-//
+
 typedef  struct _newnetopr_ability_     
 {
 	unsigned int uiNetOprAbilty;//  0  1  0  1  10
@@ -448,7 +448,7 @@ typedef  struct _alarm_support_ability_
 
 
 // add by ilena zhou 2010-07-01
-//   
+
 typedef struct _rv_audio_ability_
 {
     //0~31~,""AUDIO_IN_ABILITY
@@ -504,7 +504,7 @@ typedef struct _NET_WRIELESS{
 }NET_WRIELESS;
 
 
-//
+
 enum SNAP_TYPE
 {
     SNAP_TYPE_TRIGGER = 0,
@@ -539,26 +539,26 @@ typedef struct _ABILITY_SNAP
     uint uiRes[27];
 }ABILITY_SNAP_T;
 
-//
+
 typedef struct  _ENCODE_CAPS_NET
  {
     uint uiMaxEncodePower;  
-    //
+
 
     ushort usSupportChannel;  
     //-  DSP  
     ushort usChannelSetSync; 
     //- DSP  0-, 1-
 
-    //
+
     uchar ucVideoStandardMask;
     // 0 PAL 1 NTSC
     uchar ucEncodeModeMask; 
     // 0 VBR1 CBR
 
     ushort usStreamCap;  
-    //
-    //
+
+
     //1
     //jpg
 
@@ -610,7 +610,7 @@ typedef struct  tagALARM_GUARD
 
     int iEnable;  // 01
 
-    //
+
     // or 01
     //0~66
     //, 
@@ -629,7 +629,7 @@ typedef struct _NET_DISK_PARTION_INFO_
     unsigned char ucPartion;    //
     unsigned char ucFSType;
 
-    //
+
 
     // 0 WFS  2
 
@@ -639,7 +639,7 @@ typedef struct _NET_DISK_PARTION_INFO_
 
     //  ucPartType==0ucPartType==1
 
-    //  
+
 
     //  WFS2
 
@@ -657,7 +657,7 @@ typedef struct _NET_DISK_PARTION_INFO_
 
      unsigned char ucSpaceType;   
 
-    //
+
 
     //  47  6 5 4    0 KB1MB2GB3TB
 
@@ -683,11 +683,11 @@ typedef struct _NET_DISK_INFO_
 
     unsigned char ucPartMethod;      
 
-    // 
+
 
     // 0 0  1
 
-    //    
+
 
     //  1  0  1
 
@@ -709,7 +709,7 @@ typedef struct _NET_DISK_INFO_
 
      unsigned char ucSpaceType;   
 
-    //
+
 
     //  47  6 5 4    0 KB1MB2GB3TB
 
@@ -725,7 +725,7 @@ typedef struct _NET_DISK_INFO_
 }NET_DISK_INFO;
  
 
-//
+
 
 typedef struct _NET_CTRL_DISK_INFO_
 {
@@ -751,7 +751,7 @@ typedef struct _NET_CTRL_DISK_INFO_
 
     //  WFS 1ucPartType
 
-    //  
+
 
     //  WFS2
 
@@ -773,7 +773,7 @@ typedef struct _NET_CTRL_DISK_INFO_
 
     unsigned int uiPartSpace[4];  
 
-    // 
+
 
     // 50%-50% 2 
 
@@ -788,7 +788,7 @@ typedef struct _NET_CTRL_DISK_INFO_
 } NET_CTRL_DISK_INFO;
 
 
-//
+
 
 typedef struct _NET_CTRL_DISK_PARTION
 {
@@ -861,7 +861,7 @@ typedef struct tagNetOprLog
 }NET_OPR_SYSYTEM_LOG;
 
 
-//! 
+
 typedef struct tagEVENT_HANDLER_NET
 {
     uint    dwRecord;                /*!<  */
@@ -920,7 +920,7 @@ typedef struct _MutlineTitle_
     char strMutlineTitle[MUTLINT_TITLE_SIZE]; 
 }MUTILE_TITLE;
 
-//! 
+
 
 enum ENCODE_TYPE_BY_SUBSTREAM
 {
@@ -1005,11 +1005,11 @@ typedef struct tagCONFIG_SNAP_NET
     int SnapCount;
 } CONFIG_SNAP_NET;
 
-//
+
 typedef struct  _TIME_ABILITY
 {
-   //
-   //
+
+
    //0 Dst 
    // SNTPudp 123 ntp
    // NTPudp37tcp37
@@ -1018,7 +1018,7 @@ typedef struct  _TIME_ABILITY
    uchar ucRes[11];   //
 } TIME_ABILITY;
 
-//
+
 typedef struct _NET_DST_CFG
 {
     DST_POINT iDST [2];
@@ -1044,12 +1044,12 @@ typedef struct _NET_VIDEO_OUT_OSD_CFG
 //ftp
 typedef struct  _FTP_ABILITY
 {
-    //
+
     //0 ftp
     //1 ftp
     uchar ucSupFtp;
 
-    // 
+
     uchar ucRes[15];
 } FTP_ABILITY;
 
@@ -1060,7 +1060,7 @@ typedef struct _PTZ_RAW_DATA_S
     char acData[32];//
 }PTZ_RAW_DATA_S;
 
-//! 
+
 typedef struct tagNET_GENERAL
 { 
     /*!< 
@@ -1100,7 +1100,7 @@ typedef struct tagNET_GENERAL
     uchar ucMenuLayer;// 0 HDMI1 VGA2 TV9897
     uchar ucResolution;//0:1920*1080 , 1:1280*1024 , 2:1024*768 , 3:800*600
  
-    /*  
+
 
     0English 1 SimpChinese 2 TradChinese 3 ¡°Italian¡±,
     4 ¡°Spanish¡±, 5¡°Japanese¡±, 6¡°Russian¡±, 7¡°French¡±, 8¡°German¡±
@@ -1108,7 +1108,7 @@ typedef struct tagNET_GENERAL
 
     uint uiSupportLanguage;
 
-     /* 
+
 
     0 English1 SimpChinese2 TradChinese3¡°Italian¡±,4 ¡°Spanish¡±, 
 
@@ -1136,7 +1136,7 @@ typedef struct tagCONFIG_AUDIO_FORMAT_NET
 
 }CONFIG_AUDIO_FORMAT_NET;
 
-//
+
 typedef  struct _KBD_ability_    
 {
     unsigned char ucAbilty;//
@@ -1160,7 +1160,7 @@ typedef struct _OSD_ZOOM_ability_
 
 typedef struct _ABILITY_WATERMARK
 {
-    //! 
+
     uint uiChMask;
     uint uiRes[3];/**/
     uchar ucMaxCounts[16];/*!<*/

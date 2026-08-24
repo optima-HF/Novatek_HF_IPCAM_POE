@@ -80,7 +80,6 @@ int SetLibRtmpConfig(void *mConn,int Index);
 int SetRtspConfig(void *mConn,int Index);
 int SetGB28181Config(void *mConn,int Index);
 int SetRTMPConfig(void *mConn,int Index);
-int SetAccumSmartPost(void *mConn,int Index);
 int Set4gConfig(void *mConn,int Index);
 
 int	SetNetcommonConfig(void *mConn,int Index);
@@ -88,6 +87,7 @@ int	SetNetcommonConfig(void *mConn,int Index);
 int SetDebugConfig(void *mConn, int Index);
 int SetWebSocketConfig(void *mConn, int Index);
 int SetNetSnmpConfig(void *mConn, int Index);
+int SetNetPushConfig(void *mConn, int Index);
 #endif
 int SetFactoryConfig(void *mConn, int Index);
 int SetHttpsPortConfig(void *mConn,int Index);

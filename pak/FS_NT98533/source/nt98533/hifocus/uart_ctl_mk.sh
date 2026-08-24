@@ -1,0 +1,1 @@
+arm-ca32-linux-uclibcgnueabihf-gcc  uart_ctl.c -O2 -fPIE -fstack-protector -ffunction-sections -fdata-sections -pie -Wl,--gc-sections -Xlinker -z -Xlinker noexecstack -Xlinker -z -Xlinker relro -Xlinker -z -Xlinker now  -o uart_ctl

@@ -3,18 +3,18 @@
 * All rights reserved.
 *
 * TPTCPServer.h
-* 
+
 * TCP
 *
 * 1.0
-* 
+
 * 2007428
 
 *
 * 1.0
-* 
-* 
-* 
+
+
+
 */
 #ifndef TPTCPSERVER
 #define TPTCPSERVER

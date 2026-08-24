@@ -81,7 +81,7 @@ typedef LPVOID					ez_threadparam_t;
 /*-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-*/
 
 #define ez_EINPROGRESS WSAEINPROGRESS
-//
+
 #define ez_snprintf _snprintf
 
 #endif /* __EZ_CONFIG_WIN32 */

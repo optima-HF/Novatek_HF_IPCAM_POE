@@ -40,9 +40,9 @@ typedef struct tagONVIF_SERVER_CONFIG
 
 typedef TConfig<CONFIG_ONVIF_SERVER,1,4> CConfigOnvifServer;
 template<> void exchangeTable<CONFIG_ONVIF_SERVER>(CConfigExchange& xchg, CConfigTable& table, CONFIG_ONVIF_SERVER& config, int index, int app);
-/** Align web admin vs ONVIF user[0] when one side is still factory/empty; see ConfigOnvif.cpp */
-void SyncWebOnvifPasswordIfNeeded(void);
 #endif //ONVIF
+
+void ConfigOnvif_MarkWebDefaultPasswordDone(void);
 
 /*BEGIN:add by longyuanbin 2019-9-24*/
 #ifdef ONVIFNEW

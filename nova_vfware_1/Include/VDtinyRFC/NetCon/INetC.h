@@ -33,7 +33,7 @@ class INetCon
 public:
     virtual ~INetCon() {}
 
-    //!
+
     virtual int Create ( const char * ip_in = NULL, const int port_in = 0 ) = 0;
     virtual int Close() = 0;
 
@@ -60,7 +60,7 @@ public:
     virtual int Recv ( char * buf_out, int& buf_len_in_out, const int time_in = 0 ) = 0;
 
     //!for tcp server specially
-    //!
+
     virtual int SetListenQueue	( const int queue_len_in )									= 0;
     /*!
     \breif 

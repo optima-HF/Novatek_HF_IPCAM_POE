@@ -33,8 +33,7 @@ CFLAGS_RELEASE += $(CFLAGS)
 CFLAGS := $(CFLAGS_RELEASE)
 endif
 
-SRCS_gbl_existing := $(foreach f,$(SRCS_gbl),$(wildcard $(f)))
-TMPOBJS_gbl = $(patsubst $(SRCROOT)/%.cpp, $(INTERMEDIATEDIR)/%.o, $(SRCS_gbl_existing))
+TMPOBJS_gbl = $(patsubst $(SRCROOT)/%.cpp, $(INTERMEDIATEDIR)/%.o, $(SRCS_gbl))
 OBJS_gbl = $(patsubst $(SRCROOT)/%.c, $(INTERMEDIATEDIR)/%.o, $(TMPOBJS_gbl))
 
 TMPOBJS_sys = $(patsubst $(SRCROOT)/%.cpp, $(INTERMEDIATEDIR)/%.o, $(SRCS_sys))
@@ -105,7 +104,6 @@ DIST_LINK_OBJS := $(LIBAPP_SUM)
 endif
 
 CLDFLAGS+= -O2 -fstack-protector -ffunction-sections -fdata-sections -no-pie -Wl,--gc-sections -Xlinker -z -Xlinker noexecstack -Xlinker -z -Xlinker relro -Xlinker -z -Xlinker now
-# libpak.a is built with -no-pie; do not use -fPIE/-pie here
 
 all: PreBuild $(DIST)
 	@echo dist: $(DIST)
@@ -117,6 +115,8 @@ $(INTERMEDIATEDIR):
 $(DIST): $(DIST_LINK_OBJS) $(LDLIBS) $(COMLIBS)
 	@mkdir -p $(dir $@)
 	@mkdir -p $(TARGETDIR)
+	@echo here?
+
 	$(CPP) $(CFLAGS) $(CLDFLAGS) -o $@ -Wl,--start-group $+ -Wl,--end-group $(LFLAGS) $(LDLIBSO)
 
 
@@ -153,7 +153,9 @@ $(INTERMEDIATEDIR)/%.d:$(SRCROOT)/%.cpp
 	@mv $@.tmp $@
 
 ifneq ($(MAKECMDGOALS), clean)
+ifneq (,$(wildcard $(SRCROOT)/Main/Main.cpp))
 sinclude $(OBJD)
+endif
 endif
 
 print:

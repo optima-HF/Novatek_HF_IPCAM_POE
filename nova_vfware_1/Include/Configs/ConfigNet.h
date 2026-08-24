@@ -34,18 +34,14 @@ const int DEFAULT_RTSP_PORT             =  554;
 const int DEFAULT_RTSPS_PORT			=  322;
 const int DEFAULT_RTMP_PORT				=  1935;
 const int DEFAULT_RTMPS_PORT			=  19350;
-#ifdef HSDP2P
-const int DEFAULT_MOB_PORT				=  5800;
-#else
 //SDK,1883
 const int DEFAULT_MOB_PORT				=  0;
-#endif
 const char * const DEFAULT_WJA_HOST_IP		=  "116.77.34.136";
 const int DEFAULT_WJA_TCP_PORT              =  15555;
 
-//
+
 #define  NAME_PASSWORD_LEN  64
-#define  EMAIL_ADDR_LEN  32
+#define  EMAIL_ADDR_LEN  128
 #define  N_MIN_TSECT 2
 #define  N_ALARMSERVERKEY 5
 
@@ -190,23 +186,23 @@ const char * GetDdnsstrByID( int ddns_id );
 int GetIDbyDdnss(const char * key);
 
 #if defined(_FUN_DDNS_NEW_QingDaoMeiBu)
-//!
+
 int MakeQingDaoMeiBu(char* ServerName);
 #endif
-//!
+
 typedef struct tagREMOTE_SERVER
 {
-    //!
+
     char ServerName[NAME_PASSWORD_LEN];
     //!IP
     IPADDR ip;
-    //!
+
     int Port;
-    //!
+
     char UserName[NAME_PASSWORD_LEN];
-    //!
+
     char Password[NAME_PASSWORD_LEN];    
-    //!
+
     VD_BOOL Anonymity;
 }REMOTE_SERVER;
 
@@ -219,7 +215,7 @@ typedef struct tagCONFIG_NET_APP
     int UDPPort; //!UDP    
     int MaxConn; //!    
 
-    unsigned char ucMonMode; //! {"TCP","UDP","MCAST",¡­}  0|1|2    
+    unsigned char ucMonMode; //! {"TCP","UDP","MCAST",}  0|1|2    
     unsigned char ucUseTransPlan; //!
     unsigned char ucTransPlan; //! 2 1 01
     unsigned char ucHighSpeedDownload; //!
@@ -237,7 +233,7 @@ typedef struct tagWJA_SERVER_INFO
 typedef struct tagCONFIG_NET_ETH
 {
     char strEthName[16]; 
-    //¡±eth0¡±; 
+    //eth0; 
     char strMacAddr[32];//xx.xx.xx.xx.xx.xx()
     
     IPADDR HostIP; //!IP    
@@ -279,7 +275,7 @@ typedef struct tagIPADDR_SERVER
     //!ddnsddnskey;
     int iKey;
 
-    //! 
+
     REMOTE_SERVER Server;    
 }IPADDR_SERVER;
 
@@ -290,24 +286,24 @@ enum image_transfer_policy
     IMAGE_AUTOADAPT,                   //
 };
 
-//
+
 enum recd_download_policy
 {
-    //
+
     DOWNLOADING_AT_NORMALSPEED = 0,
 
-    //
+
     DOWNLOADING_AT_HIGHSPEED,
 };
 
-//!
+
 typedef struct tagCONFIG_NET_COMMON
 {
-    //!
+
     char HostName[NAME_PASSWORD_LEN];
     //!IP
     IPADDR HostIP;
-    //!
+
     IPADDR Submask;
     //!IP
     IPADDR Gateway;
@@ -315,26 +311,28 @@ typedef struct tagCONFIG_NET_COMMON
     int HttpPort;
     //!TCP
     int TCPPort;
-	//!
+
 	int MobPort;
     //!SSL
     int SSLPort;
     //!UDP
     int UDPPort;
-    //!
+
     int MaxConn;
-    //! {"TCP","UDP","MCAST",¡­}
+    //! {"TCP","UDP","MCAST",}
     int MonMode;
-    //!
+
     int MaxBps;
-    //!
+
     //char TransferPlan[NAME_PASSWORD_LEN];
     int TransferPlan;
-    //!
+
     VD_BOOL bUseTransferPlan;
 
-    //!
+
     VD_BOOL bUseHSDownLoad;
+
+	VD_BOOL bHttpEnable;
 } CONFIG_NET_COMMON;
 
 typedef struct tagCONFIG_NET_IPV6
@@ -372,27 +370,27 @@ typedef struct tagCONFIG_WJA_SERVER_INFO
 #define MAX_FILTERIP_NUM 64
 typedef struct tagCONFIG_NET_IPFILTER
 {
-     //!
+
     VD_BOOL Enable;
      //!: /
     int     FilterType;
-          //!
+
     IPADDR BannedList[MAX_FILTERIP_NUM];    
-    //!
+
     IPADDR TrustList[MAX_FILTERIP_NUM];    
 }CONFIG_NET_IPFILTER;
-//!
+
 typedef struct tagCONFIG_NET_MULTICAST
 {
-    //!
+
     VD_BOOL Enable;
-    //!
+
     REMOTE_SERVER Server;    
 }CONFIG_NET_MULTICAST;
 //!pppoe
 typedef struct tagCONFIG_NET_PPPOE
 {
-    //!
+
     VD_BOOL Enable;
     //!PPPOE
     REMOTE_SERVER Server;    
@@ -401,16 +399,16 @@ typedef struct tagCONFIG_NET_PPPOE
 //!Vserver
 typedef struct tagCONFIG_NET_VSERVER
 {
-	//
+
 	VD_BOOL Enable;
-	//
+
 	REMOTE_SERVER Server;
 }CONFIG_NET_VSERVER;
 
 //!DDNS
 typedef struct tagCONFIG_NET_DDNS
 {
-    //!
+
     VD_BOOL Enable;
     //!DDNS
     int DDNSKey;
@@ -444,29 +442,29 @@ typedef struct tagCONFIG_UPNP
 }CONFIG_UPNP;
 //end
 
-//!
+
 typedef struct tagCONFIG_NET_ALARMSERVER
 {
-    //!
+
     VD_BOOL Enable;
-    //!
+
     int AlarmServerKey;
-    //!
+
     REMOTE_SERVER Server;    
 }CONFIG_NET_ALARMSERVER;
 //!ftp
 typedef struct tagCONFIG_FTP_SERVER {
-    //!
+
     VD_BOOL Enable;             
     //!FTP
     REMOTE_SERVER Server;
     //!IP
     IPADDR SpareIP;
-    //!
+
     char            RemotePathName[VD_MAX_PATH];            
-    //!
+
     int         FileMaxLen; 
-    //!
+
     TIMESECTION  UpLoadPeriod[N_MIN_TSECT];
     VD_BOOL Emergency;//
 }CONFIG_FTP_SERVER;
@@ -483,7 +481,7 @@ typedef union{
 }FTPMask;
 typedef struct tagTSECT_MULTISTATE {
     TIMESECTION Tsect;
-   //
+
     FTPMask StateMask; 
 }TSECT_MULTISTATE;
 typedef struct tagCONFIG_FTP_APPLICATION {
@@ -493,13 +491,13 @@ typedef struct tagCONFIG_FTP_APPLICATION {
 //!NTP
 typedef struct tagCONFIG_NET_NTP
 {
-    //!
+
     VD_BOOL Enable;
     //!PPPOE
     REMOTE_SERVER Server;
-    //!
+
     int UpdatePeriod;
-    //!
+
     int TimeZone;
 }CONFIG_NET_NTP;
 
@@ -508,17 +506,17 @@ typedef struct tagCONFIG_NET_NTP
 //!EMAIL
 typedef struct tagCONFIG_NET_EMAIL
 {
-    //!
+
     VD_BOOL Enable;
     //!smtp 
     //!ip,
     REMOTE_SERVER Server;
     VD_BOOL bUseSSL;
-    //!
+
     char SendAddr[EMAIL_ADDR_LEN];
-    //!
+
     char Recievers[MAX_EMAIL_RECIEVERS][EMAIL_ADDR_LEN];
-    //!
+
     char Title[MAX_EMAIL_TITLE_LEN];
     //!email
     TIMESECTION Schedule[N_MIN_TSECT];
@@ -534,13 +532,13 @@ typedef struct tagCONFIG_EMAIL
     IPADDR_SERVER Server;
     int bUseSSL;
 
-    //!
+
     char SendAddr[EMAIL_ADDR_LEN];
 
-    //!
+
     char Recievers[MAX_EMAIL_RECIEVERS][EMAIL_ADDR_LEN];
 
-    //!
+
     char Title[MAX_EMAIL_TITLE_LEN];
 
     //!email
@@ -551,15 +549,15 @@ typedef struct tagCONFIG_EMAIL
 
 typedef struct tagCONFIG_NTP
 {
-//!
+
     IPADDR_SERVER szNtpServer;
-//!
+
     int UpdatePeriod;
-//!
+
     int TimeZone;
 }CONFIG_NTP;
 
-//
+
 typedef struct tagCONFIG_NET_SNIFFER
 {
     IPADDR        SrcIP;            //
@@ -567,7 +565,7 @@ typedef struct tagCONFIG_NET_SNIFFER
     IPADDR        DestIP;            //
     int    DestPort;        //
 } CONFIG_NET_SNIFFER;
-//
+
 typedef struct tagServerInfo
 {
     char    strUsr[64];    //
@@ -578,7 +576,7 @@ typedef struct tagServerInfo
 }ServerInfo;
 
 #define SERVER_NUM 1
-//
+
 typedef struct tagCONFIG_REG_SERVER
 {
     int         enable;
@@ -590,7 +588,7 @@ typedef struct tagCONFIG_REG_SERVER
 typedef struct
 {
    int channel;//!, 0
-   ushort device_type;//!, 0¡ª  4 VS300 3 RTSP
+   ushort device_type;//!, 0  4 VS300 3 RTSP
    ushort device_port;//
    uint device_ip;//, ip
    uint device_channel;//!
@@ -725,10 +723,6 @@ enum p2p_access {
 	P2P_CLOSELI,	// 
 	P2P_PPCS,		// 
 	P2P_NEWWAY,		// 
-	P2P_YSCLOUD,		// 
-	P2P_EDMPCLOUD,		// 
-	P2P_TUTKCLOUD,		// TUTK
-    P2P_HDMPCLOUD,      //  hifocus
 };
 
 typedef struct _cloud 
@@ -744,49 +738,7 @@ typedef struct _NetDahuaTCPConfig
 }NetDahuaTCPConfig;
 #endif
 
-#ifdef TUYAP2P
-//
-typedef struct _CONFIG_TUYA_CLOUD
-{
-	int		Enable;
-	char	UUID[32];
-	char	AuthKey[64];
-	char	DevPID[32];
-	char	ShortURL[32];
-	int		RecordingLength;//
-	int		AlarmEnable;//
-	int		AlarmZoneSwitch;//
-	int		OnvifSwitch;//onvif
-	int		OnvifPwdInitFlag;//onvif
-	int		OnvifIpType;//IP,0-IP,1-IP
-}CONFIG_TUYA_CLOUD;
-#endif
-#ifdef QIPCP2P
-//360
-typedef struct _CONFIG_QIPC_CLOUD
-{
-	int		Enable;
-	char	ProductKey[32];//PID
-	char	DeviceName[32];//UUID
-	char	DeviceSecrect[64];//Authkey
-	char	DeviceOwner[72];//id
-}CONFIG_QIPC_CLOUD;
-#endif
 
-#ifdef NEWWAYP2P
-typedef struct _CONFIG_NEWWAY_CLOUD
-{
-	int		Enable;
-	int 	EnablePreview;
-	char 	DeviceName[32];
-	char 	UUID[32];	
-	char 	SeverAddr[64];
-	char 	SeverInitString[256];
-	char 	TimeZoneAbbr[16]; //
-	char 	TimeZoneName[64]; //
-	char 	TimeZoneText[128]; //
-}CONFIG_NEWWAY_CLOUD;
-#endif
 
 
 #ifdef ENC_SUPPORT_CUSTOMTOMSNAP
@@ -863,107 +815,11 @@ typedef struct _CONFIG_LIBRTMP
 }CONFIG_LIBRTMP;
 #endif
 
-#ifdef ACCUMSMART
-typedef struct _CONFIG_ACCUMSMART_POST_ADDR
-{
-	int enable; //0:   1:
-	char postUrl[512]; //post
-}CONFIG_ACCUMSMART_POST_ADDR;
-#endif
-
-#ifdef PPCSP2P
-typedef struct _CONFIG_PPCS_PASSWORD
-{
-	char password[32];
-}CONFIG_PPCS_PASSWORD;
-#endif
-
-#ifdef TUTK
-typedef struct _CONFIG_TUTK_PASSWORD
-{
-	char password[32];
-	int isFollowingSystem;
-	int language;
-	char region[128];
-}CONFIG_TUTK_PASSWORD;
-#endif
 
 
-#if defined(JIUANYS) || defined(EDMPCLOUD)
-typedef struct _CONFIG_JIUANYS_CONF
-{
-	char password[128];
-    int alarmStat;
-	int mainttainFlag; //0:     1:
-    int pushApp;//app
-    int pushAppType;// bit1motion bit2human 
-    char dstCoutry[32];
-    int pushDelayTime;//
-                    //?
-    int lightSensLevel ;//?
-    int enableSpotLightalarm;//
-    int spotLightalarmTime;//
-    int enablePowerLed;//
-    int enableAudioAlarm;//
-    int audioAlarmDelay;//
-    int audoAlarmType;// 0 1
-    int audioAlarmVol;//
-    int audioTalkVol;//
-    int bPromptSounds;//
-    int ptzSpeed;//
-    int apConnect;//ap
-    int humanDetect;//
-    int mdAlarmSch[7];
-    int pusAlarmSch[7];
-    char wifiName[64];
-    char pwdName[64];
-    TIMESECTION	mdAlarmSchedule[N_WEEKS][N_TSECT];//
-    TIMESECTION	pusAlarmSchedule[N_WEEKS][N_TSECT];//
-    // // ONVIF 4
-    int  onvifNum;  //
-    int  onvifEn; // 
-    char onvifUser[4][64]; // 
-    char onvifPwd[4][64]; // 
 
-    int rtmpEn; // rtmp
-    char rtmpUrl[256]; // rtmp
-}CONFIG_JIUANYS_CONF;
-#endif
 
-#if defined(HDMPCLOUD)
-typedef struct _CONFIG_HDMP_CONF
-{
-	char password[128];
-    int alarmStat; // 
-	int mainttainFlag; //0:     1:
-    int pushApp;//app
-    int pushAppType;// bit1motion bit2human 
-    char dstCoutry[32];
-    int pushDelayTime;//
-                    //?
-    int lightSensLevel ;//?
-    int enableSpotLightalarm;//
-    int spotLightalarmTime;//
-    int enablePowerLed;//
-    int enableAudioAlarm;//
-    int audioAlarmDelay;//
-    int audoAlarmType;// 0 1
-    int audioAlarmVol;//
-    int audioTalkVol;//
-    int bPromptSounds;//
-    int ptzSpeed;//
-    int apConnect;//ap
-    int humanDetect;//
-    int mdAlarmSch[7];
-    int pusAlarmSch[7];
-    char wifiName[64];
-    char pwdName[64];
-    TIMESECTION	mdAlarmSchedule[N_WEEKS][N_TSECT];//
-    TIMESECTION	pusAlarmSchedule[N_WEEKS][N_TSECT];//
 
-    int res[64];
-}CONFIG_HDMP_CONF;
-#endif
 
 #ifdef HIFOCUS
 typedef struct tagCONFIG_DEVELOPER_DEBUG
@@ -981,7 +837,10 @@ typedef struct tagCONFIG_NET_SNMP
 {
 	VD_BOOL bEnable;
 	uint SnmpType;
+	char ReadCommunity[64];
+	char WriteCommunity[64];
 	char UserName[64];
+	uint SecurityLevel;
 	uint AuthenMode;
 	char AuthenPwd[64];
 	uint EncryptMode;
@@ -991,6 +850,14 @@ typedef struct tagCONFIG_NET_SNMP
 	uint TrapPort;
 	uint SNMPPort;
 }CONFIG_NET_SNMP;
+
+typedef struct tagCONFIG_NET_PSUH
+{
+	VD_BOOL Enable;
+	uint Interval;
+	char PushUrl[512];
+	char reserved[64];
+}CONFIG_NET_PUSH;
 #endif
 
 #define  N_FTP_SERVICE   2          //ftp  
@@ -1023,6 +890,7 @@ typedef TConfig<CONFIG_NET_HTTPS, 1, 4> CConfigNetHttps;
 typedef TConfig<CONFIG_DEVELOPER_DEBUG, 1, 4> CConfigDeveloperDebug;
 typedef TConfig<CONFIG_WEB_SOCKET, 1, 4> CConfigWebSocket;
 typedef TConfig<CONFIG_NET_SNMP, 1, 4> CConfigNetSnmp;
+typedef TConfig<CONFIG_NET_PUSH, 1, 4> CConfigNetPush;
 #endif
 
 //zmyadd
@@ -1037,16 +905,7 @@ typedef TConfig<GB_28181, 1, 4> CConifgGB28181;
 typedef TConfig<NetDahuaTCPConfig, 1, 4> CConfigNetDahuaTCP;
 #endif
 
-#ifdef TUYAP2P
-typedef TConfig<CONFIG_TUYA_CLOUD, 1, 4> CConfigTUYACloud;
-#endif
-#ifdef QIPCP2P
-typedef TConfig<CONFIG_QIPC_CLOUD, 1, 4> CConfigQIPCCloud;
-#endif
 
-#ifdef NEWWAYP2P
-typedef TConfig<CONFIG_NEWWAY_CLOUD, 1, 4> CConfigNEWWAYCloud;
-#endif
 
 #if defined(WIFI_QUICKCONNECT) || defined(SIGNALINKS_WIFI)
 typedef TConfig<CONFIG_WIFI_PAIR, 1, 4> CConfigWifiPair;
@@ -1068,26 +927,11 @@ typedef TConfig<CONFIG_RTMP_CLIENT, 1, 4> CConfigRTMPClient;
 typedef TConfig<CONFIG_LIBRTMP, 1, 4> CConfigLIBRTMP;
 #endif
 
-#ifdef ACCUMSMART
-typedef TConfig<CONFIG_ACCUMSMART_POST_ADDR, 1, 4> CConfigAccumSmartPost;
-#endif
-
-#ifdef PPCSP2P
-typedef TConfig<CONFIG_PPCS_PASSWORD, 1, 4> CConfigPPCSPwd;
-#endif
-
-#ifdef TUTK
-typedef TConfig<CONFIG_TUTK_PASSWORD, 1, 4> CConfigTUTKPwd;
-#endif
 
 
-#if defined(JIUANYS) || defined(EDMPCLOUD)
-typedef TConfig<CONFIG_JIUANYS_CONF, 1, 4> CConfigJiuanYsCfg;
-#endif
 
-#if defined(HDMPCLOUD)
-typedef TConfig<CONFIG_HDMP_CONF, 1, 4> CConfigHdmpCfg;
-#endif
+
+
 
 
 typedef struct XinhuoPidCid

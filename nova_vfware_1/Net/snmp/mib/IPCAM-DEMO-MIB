@@ -1,0 +1,83 @@
+IPCAM-DEMO-MIB DEFINITIONS ::= BEGIN
+
+IMPORTS
+    MODULE-IDENTITY, OBJECT-TYPE, NOTIFICATION-TYPE, Integer32, enterprises
+        FROM SNMPv2-SMI
+    DisplayString
+        FROM SNMPv2-TC;
+
+ipcamDemoMIB MODULE-IDENTITY
+    LAST-UPDATED    "202603140000Z"
+    ORGANIZATION    "IPCAM"
+    CONTACT-INFO    "support@ipcam"
+    DESCRIPTION     "IPCAM demo MIB"
+    ::= { enterprises 99999 }
+
+ipcamDemoObjects OBJECT IDENTIFIER ::= { ipcamDemoMIB 1 }
+ipcamDemoNotifications OBJECT IDENTIFIER ::= { ipcamDemoMIB 2 }
+
+ipcamVersion OBJECT-TYPE
+    SYNTAX      DisplayString (SIZE(0..63))
+    MAX-ACCESS  read-only
+    STATUS      current
+    DESCRIPTION "Firmware version"
+    ::= { ipcamDemoObjects 1 }
+
+ipcamOnlineUsers OBJECT-TYPE
+    SYNTAX      Integer32 (0..2147483647)
+    MAX-ACCESS  read-write
+    STATUS      current
+    DESCRIPTION "Online users"
+    ::= { ipcamDemoObjects 2 }
+
+ipcamOnlineUserTable OBJECT-TYPE
+    SYNTAX      SEQUENCE OF IpcamOnlineUserEntry
+    MAX-ACCESS  not-accessible
+    STATUS      current
+    DESCRIPTION "Online user table"
+    ::= { ipcamDemoObjects 3 }
+
+ipcamOnlineUserEntry OBJECT-TYPE
+    SYNTAX      IpcamOnlineUserEntry
+    MAX-ACCESS  not-accessible
+    STATUS      current
+    DESCRIPTION "Online user entry"
+    INDEX       { ipcamOnlineUserIndex }
+    ::= { ipcamOnlineUserTable 1 }
+
+IpcamOnlineUserEntry ::= SEQUENCE {
+    ipcamOnlineUserIndex        Integer32,
+    ipcamOnlineUserName         DisplayString,
+    ipcamOnlineUserRemoteAddr   DisplayString
+}
+
+ipcamOnlineUserIndex OBJECT-TYPE
+    SYNTAX      Integer32 (1..2147483647)
+    MAX-ACCESS  not-accessible
+    STATUS      current
+    DESCRIPTION "Online user index"
+    ::= { ipcamOnlineUserEntry 1 }
+
+ipcamOnlineUserName OBJECT-TYPE
+    SYNTAX      DisplayString (SIZE(0..63))
+    MAX-ACCESS  read-only
+    STATUS      current
+    DESCRIPTION "Online user name"
+    ::= { ipcamOnlineUserEntry 2 }
+
+ipcamOnlineUserRemoteAddr OBJECT-TYPE
+    SYNTAX      DisplayString (SIZE(0..63))
+    MAX-ACCESS  read-only
+    STATUS      current
+    DESCRIPTION "Online user remote address"
+    ::= { ipcamOnlineUserEntry 3 }
+
+ipcamOnlineUsersTrap NOTIFICATION-TYPE
+    OBJECTS     { ipcamOnlineUsers }
+    STATUS      current
+    DESCRIPTION
+        "Reports ipcamOnlineUsers every 30 seconds. The agent increments
+         ipcamOnlineUsers by 1 before each report is sent."
+    ::= { ipcamDemoNotifications 1 }
+
+END

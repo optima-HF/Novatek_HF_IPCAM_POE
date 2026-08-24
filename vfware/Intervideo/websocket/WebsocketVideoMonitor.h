@@ -12,13 +12,8 @@
 #include "H265Fmp4Muxer.h"
 #include "H264Fmp4Muxer.h"
 
-#if defined(EDMPCLOUD) || defined(TUTK)
-#include "libwebsockets_edmp/libwebsockets.h"
-#include "libwebsockets_edmp/lws_config.h"
-#else
 #include "libwebsockets.h"
 #include "lws_config.h"
-#endif
 
 using std::string;
 

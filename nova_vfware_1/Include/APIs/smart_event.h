@@ -7,10 +7,14 @@ extern "C" {
 
 #include <stdio.h>
 
-#define SMARTEV_CRL_MAX_NUMS  1     /* smartev_state_t 32 */
-#define SMARTEV_REG_MAX_NUMS  1     /* smartev_state_t 32 */
+/* ai  */
+#define SMARTEV_CRL_MAX_NUMS  6     /* smartev_state_t 32 */
+#define SMARTEV_REG_MAX_NUMS  3     /* smartev_state_t 32 */
 #define SMARTEV_RES_MAX_NUMS  32    /* 32 */
 #define SMARTEV_MOTION_MAX_NUMS 1   /* smartev_state_t 32 */
+
+/*  */
+#define SMARTEV_ENABLE_SOFTWARE_OFFLOAD 1   /*  */ 
 
 /*  */
 #define SMARTEV_COLOR_RED     "\033[1;31m"
@@ -34,15 +38,24 @@ extern "C" {
 typedef unsigned int  smartev_coord_t;      /*  */
 typedef unsigned char smartev_sens_t;       /*  */
 typedef unsigned char smartev_bool_t;       /*  */
-typedef signed long smartev_category_t;     /*  */
+typedef unsigned char smartev_category_t;     /*  */
 typedef float smartev_score_t;              /*  */
 typedef unsigned long long smartev_tick_t;  /*  */
 typedef unsigned short smartev_tcd_t;       /*  */
+typedef unsigned long int smartev_ptr_t;    /*  */
 
 typedef enum {
 	SMARTEV_TYPE_PVDCNN = (1 << 0),
-	SMARTEV_TYPE_MOTION = (1 << 1)
+	SMARTEV_TYPE_MOTION = (1 << 1),
+	SMARTEV_TYPE_FDCNN  = (1 << 2)
 } smartev_type_t;
+
+typedef enum {
+    SMARTEV_CATEGORY_NONE = 0,
+    SMARTEV_CATEGORY_HUMAN = (1 << 1),
+    SMARTEV_CATEGORY_VEHICLE = (1 << 2),
+    SMARTEV_CATEGORY_FACE = (1 << 3)
+} smartev_event_mask_t;
 
 /* web 0-8192 */
 typedef struct {
@@ -67,9 +80,19 @@ typedef struct {
 } smartev_state_t;
 
 /*  */
+typedef struct {
+    smartev_ptr_t blk;
+    smartev_ptr_t pa;
+    smartev_ptr_t va;
+    unsigned int w;
+    unsigned int h;
+    unsigned int size;
+} smartev_mem_t;
+
+/*  */
 /**
- * 
- * 
+
+
  * outin
  * outin
 */
@@ -93,6 +116,7 @@ typedef struct {
     smartev_sens_t sensitivity;     /* (1-100)bsp */
     smartev_dir_t dir;              /*  */
     smartev_tcd_t time_cooldown;    /*  */
+    smartev_category_t event_mask;     /*  */
     smartev_pt_t pt[4];         /* ( 0-8192)bsp */
 } smartev_reg_rule_t;
 
@@ -102,6 +126,11 @@ int smartev_destroy(void);
 int smartev_pvdcnn_open(void);
 int smartev_pvdcnn_close(void);
 int smartev_pvdcnn_det(smartev_result_t *ev_r, int *out_num);
+int smartev_pvdcnn_det_v2(smartev_mem_t *mem, smartev_result_t *ev_r, int *out_num);
+int smartev_fdcnn_open(void);
+int smartev_fdcnn_close(void);
+int smartev_fdcnn_det(smartev_result_t *ev_r, int *out_num);
+int smartev_fdcnn_det_v2(smartev_mem_t *mem, smartev_result_t *ev_r, int *out_num);
 int smartev_motion_open(void);
 int smartev_motion_close(void);
 int smartev_motion_det();

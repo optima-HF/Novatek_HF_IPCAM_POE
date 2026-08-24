@@ -39,7 +39,7 @@ print_boot_logo
 hostname HF
 
 #ubiattach -m 7 -d 1 /dev/ubi_ctrl 
-#ubimkvol /dev/ubi1 -N  mtd -m  
+#ubimkvol /dev/ubi1 -N  mtd -m  	
 #mount -t ubifs /dev/ubi1_0 /mnt/mtd
 
 mount -t jffs2 /dev/mtdblock7 /mnt/mtd
@@ -132,27 +132,48 @@ fi
 #cp /mnt/mtd/Config/appweb.conf /var/
 cp /mnt/custom/devinfo /var/
 
-if [ ! -e /mnt/mtd/Config/shadow ]; then
+if [ ! -e /mnt/mtd/Config/shadow ] && [ -f /mnt/custom/shadow ]; then
 	cp /mnt/custom/shadow /mnt/mtd/Config/shadow
 fi
 
+
+(
+exec 1>&3 2>&4
+uart_ctl&
+sleep 1
 daemon &
 sleep 2
 
-if [ ! -e /mnt/mtd/dropbear_rsa_host_key ]; then
-	/bin/dropbearkey -t rsa -f /mnt/mtd/dropbear_rsa_host_key
-	echo "Create /mnt/mtd/dropbear_rsa_host_key"
-	sleep 4
-fi
+#if [ ! -e /mnt/mtd/dropbear_rsa_host_key ]; then
+#	/bin/dropbearkey -t rsa -f /mnt/mtd/dropbear_rsa_host_key
+#	echo "Create /mnt/mtd/dropbear_rsa_host_key"
+#	sleep 4
+#fi
 
 isp_demon &
 ipcam &
 sleep 3
 
-/mnt/custom/macpwd &
+/mnt/custom/macpwd  > /dev/null &
+)&
 
-#echo " start.sh: SYS ReBoot!!!!!!!!!!"
-#reboot -f
+count=1
+restored=0
+while :; do
+    ps | grep -E '(^|\s)-sh(\s|$)' | grep -v grep > /tmp/detect.log 
+    if [ $? -eq 0 ] && [ $restored -eq 0 ]; then
+        if [ -e /dev/console ]; then
+            exec 1>&3 2>&4
+            echo "Restored output to /dev/console"
+			echo 1 > /var/output_mode
+            restored=1
+			exit 0
+        fi
+    fi
+done
+
+
+
 
 
 

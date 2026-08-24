@@ -34,12 +34,8 @@ const int DEFAULT_RTSP_PORT             =  554;
 const int DEFAULT_RTSPS_PORT			=  322;
 const int DEFAULT_RTMP_PORT				=  1935;
 const int DEFAULT_RTMPS_PORT			=  19350;
-#ifdef HSDP2P
-const int DEFAULT_MOB_PORT				=  5800;
-#else
 //SDK,1883
 const int DEFAULT_MOB_PORT				=  0;
-#endif
 const char * const DEFAULT_WJA_HOST_IP		=  "116.77.34.136";
 const int DEFAULT_WJA_TCP_PORT              =  15555;
 
@@ -219,7 +215,7 @@ typedef struct tagCONFIG_NET_APP
     int UDPPort; //!UDP    
     int MaxConn; //!    
 
-    unsigned char ucMonMode; //! {"TCP","UDP","MCAST",¡­}  0|1|2    
+    unsigned char ucMonMode; //! {"TCP","UDP","MCAST",}  0|1|2    
     unsigned char ucUseTransPlan; //!
     unsigned char ucTransPlan; //! 2 1 01
     unsigned char ucHighSpeedDownload; //!
@@ -237,7 +233,7 @@ typedef struct tagWJA_SERVER_INFO
 typedef struct tagCONFIG_NET_ETH
 {
     char strEthName[16]; 
-    //¡±eth0¡±; 
+    //eth0; 
     char strMacAddr[32];//xx.xx.xx.xx.xx.xx()
     
     IPADDR HostIP; //!IP    
@@ -323,7 +319,7 @@ typedef struct tagCONFIG_NET_COMMON
     int UDPPort;
 
     int MaxConn;
-    //! {"TCP","UDP","MCAST",¡­}
+    //! {"TCP","UDP","MCAST",}
     int MonMode;
 
     int MaxBps;
@@ -592,7 +588,7 @@ typedef struct tagCONFIG_REG_SERVER
 typedef struct
 {
    int channel;//!, 0
-   ushort device_type;//!, 0¡ª  4 VS300 3 RTSP
+   ushort device_type;//!, 0  4 VS300 3 RTSP
    ushort device_port;//
    uint device_ip;//, ip
    uint device_channel;//!
@@ -727,10 +723,6 @@ enum p2p_access {
 	P2P_CLOSELI,	// 
 	P2P_PPCS,		// 
 	P2P_NEWWAY,		// 
-	P2P_YSCLOUD,		// 
-	P2P_EDMPCLOUD,		// 
-	P2P_TUTKCLOUD,		// TUTK
-    P2P_HDMPCLOUD,      //  hifocus
 };
 
 typedef struct _cloud 
@@ -746,49 +738,7 @@ typedef struct _NetDahuaTCPConfig
 }NetDahuaTCPConfig;
 #endif
 
-#ifdef TUYAP2P
 
-typedef struct _CONFIG_TUYA_CLOUD
-{
-	int		Enable;
-	char	UUID[32];
-	char	AuthKey[64];
-	char	DevPID[32];
-	char	ShortURL[32];
-	int		RecordingLength;//
-	int		AlarmEnable;//
-	int		AlarmZoneSwitch;//
-	int		OnvifSwitch;//onvif
-	int		OnvifPwdInitFlag;//onvif
-	int		OnvifIpType;//IP,0-IP,1-IP
-}CONFIG_TUYA_CLOUD;
-#endif
-#ifdef QIPCP2P
-//360
-typedef struct _CONFIG_QIPC_CLOUD
-{
-	int		Enable;
-	char	ProductKey[32];//PID
-	char	DeviceName[32];//UUID
-	char	DeviceSecrect[64];//Authkey
-	char	DeviceOwner[72];//id
-}CONFIG_QIPC_CLOUD;
-#endif
-
-#ifdef NEWWAYP2P
-typedef struct _CONFIG_NEWWAY_CLOUD
-{
-	int		Enable;
-	int 	EnablePreview;
-	char 	DeviceName[32];
-	char 	UUID[32];	
-	char 	SeverAddr[64];
-	char 	SeverInitString[256];
-	char 	TimeZoneAbbr[16]; //
-	char 	TimeZoneName[64]; //
-	char 	TimeZoneText[128]; //
-}CONFIG_NEWWAY_CLOUD;
-#endif
 
 
 #ifdef ENC_SUPPORT_CUSTOMTOMSNAP
@@ -865,107 +815,11 @@ typedef struct _CONFIG_LIBRTMP
 }CONFIG_LIBRTMP;
 #endif
 
-#ifdef ACCUMSMART
-typedef struct _CONFIG_ACCUMSMART_POST_ADDR
-{
-	int enable; //0:   1:
-	char postUrl[512]; //post
-}CONFIG_ACCUMSMART_POST_ADDR;
-#endif
-
-#ifdef PPCSP2P
-typedef struct _CONFIG_PPCS_PASSWORD
-{
-	char password[32];
-}CONFIG_PPCS_PASSWORD;
-#endif
-
-#ifdef TUTK
-typedef struct _CONFIG_TUTK_PASSWORD
-{
-	char password[32];
-	int isFollowingSystem;
-	int language;
-	char region[128];
-}CONFIG_TUTK_PASSWORD;
-#endif
 
 
-#if defined(JIUANYS) || defined(EDMPCLOUD)
-typedef struct _CONFIG_JIUANYS_CONF
-{
-	char password[128];
-    int alarmStat;
-	int mainttainFlag; //0:     1:
-    int pushApp;//app
-    int pushAppType;// bit1motion bit2human 
-    char dstCoutry[32];
-    int pushDelayTime;//
-                    //?
-    int lightSensLevel ;//?
-    int enableSpotLightalarm;//
-    int spotLightalarmTime;//
-    int enablePowerLed;//
-    int enableAudioAlarm;//
-    int audioAlarmDelay;//
-    int audoAlarmType;// 0 1
-    int audioAlarmVol;//
-    int audioTalkVol;//
-    int bPromptSounds;//
-    int ptzSpeed;//
-    int apConnect;//ap
-    int humanDetect;//
-    int mdAlarmSch[7];
-    int pusAlarmSch[7];
-    char wifiName[64];
-    char pwdName[64];
-    TIMESECTION	mdAlarmSchedule[N_WEEKS][N_TSECT];//
-    TIMESECTION	pusAlarmSchedule[N_WEEKS][N_TSECT];//
-    // // ONVIF 4
-    int  onvifNum;  //
-    int  onvifEn; // 
-    char onvifUser[4][64]; // 
-    char onvifPwd[4][64]; // 
 
-    int rtmpEn; // rtmp
-    char rtmpUrl[256]; // rtmp
-}CONFIG_JIUANYS_CONF;
-#endif
 
-#if defined(HDMPCLOUD)
-typedef struct _CONFIG_HDMP_CONF
-{
-	char password[128];
-    int alarmStat; // 
-	int mainttainFlag; //0:     1:
-    int pushApp;//app
-    int pushAppType;// bit1motion bit2human 
-    char dstCoutry[32];
-    int pushDelayTime;//
-                    //?
-    int lightSensLevel ;//?
-    int enableSpotLightalarm;//
-    int spotLightalarmTime;//
-    int enablePowerLed;//
-    int enableAudioAlarm;//
-    int audioAlarmDelay;//
-    int audoAlarmType;// 0 1
-    int audioAlarmVol;//
-    int audioTalkVol;//
-    int bPromptSounds;//
-    int ptzSpeed;//
-    int apConnect;//ap
-    int humanDetect;//
-    int mdAlarmSch[7];
-    int pusAlarmSch[7];
-    char wifiName[64];
-    char pwdName[64];
-    TIMESECTION	mdAlarmSchedule[N_WEEKS][N_TSECT];//
-    TIMESECTION	pusAlarmSchedule[N_WEEKS][N_TSECT];//
 
-    int res[64];
-}CONFIG_HDMP_CONF;
-#endif
 
 #ifdef HIFOCUS
 typedef struct tagCONFIG_DEVELOPER_DEBUG
@@ -1051,16 +905,7 @@ typedef TConfig<GB_28181, 1, 4> CConifgGB28181;
 typedef TConfig<NetDahuaTCPConfig, 1, 4> CConfigNetDahuaTCP;
 #endif
 
-#ifdef TUYAP2P
-typedef TConfig<CONFIG_TUYA_CLOUD, 1, 4> CConfigTUYACloud;
-#endif
-#ifdef QIPCP2P
-typedef TConfig<CONFIG_QIPC_CLOUD, 1, 4> CConfigQIPCCloud;
-#endif
 
-#ifdef NEWWAYP2P
-typedef TConfig<CONFIG_NEWWAY_CLOUD, 1, 4> CConfigNEWWAYCloud;
-#endif
 
 #if defined(WIFI_QUICKCONNECT) || defined(SIGNALINKS_WIFI)
 typedef TConfig<CONFIG_WIFI_PAIR, 1, 4> CConfigWifiPair;
@@ -1082,26 +927,11 @@ typedef TConfig<CONFIG_RTMP_CLIENT, 1, 4> CConfigRTMPClient;
 typedef TConfig<CONFIG_LIBRTMP, 1, 4> CConfigLIBRTMP;
 #endif
 
-#ifdef ACCUMSMART
-typedef TConfig<CONFIG_ACCUMSMART_POST_ADDR, 1, 4> CConfigAccumSmartPost;
-#endif
-
-#ifdef PPCSP2P
-typedef TConfig<CONFIG_PPCS_PASSWORD, 1, 4> CConfigPPCSPwd;
-#endif
-
-#ifdef TUTK
-typedef TConfig<CONFIG_TUTK_PASSWORD, 1, 4> CConfigTUTKPwd;
-#endif
 
 
-#if defined(JIUANYS) || defined(EDMPCLOUD)
-typedef TConfig<CONFIG_JIUANYS_CONF, 1, 4> CConfigJiuanYsCfg;
-#endif
 
-#if defined(HDMPCLOUD)
-typedef TConfig<CONFIG_HDMP_CONF, 1, 4> CConfigHdmpCfg;
-#endif
+
+
 
 
 typedef struct XinhuoPidCid

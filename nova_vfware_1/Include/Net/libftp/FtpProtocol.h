@@ -1,6 +1,20 @@
 #ifndef _FTPPROTOCOL_H
 #define _FTPPROTOCOL_H
 
+#ifdef WIN32
+#pragma warning(disable : 4996)
+#endif
+
+#include <iostream>
+#include <string>
+
+#include <curl/curl.h>
+
+#include "System/DVRDEF.H"
+#include "ez_libs/ez_socket/ez_socket.h"
+#include "Net/libftp/IFtp.h"
+
+// opensslmbedtlscurl
 #define TLS 0 //0:FTP 1:FTPS
 #ifdef USEOPENSSL
 #define USE_OPENSSL 1 
@@ -14,31 +28,6 @@
 #define TLS 1 //0:FTP 1:FTPS
 #endif 
 
-#ifdef WIN32
-#pragma warning(disable : 4996)
-#endif
-
-#include <iostream>
-#include "System/DVRDEF.H"
-#include "ez_libs/ez_socket/ez_socket.h"
-
-
-#include "Net/libftp/IFtp.h"
-#if USE_OPENSSL
-#include <openssl/ssl.h>
-#include <openssl/err.h>
-#endif
-
-#if  USE_MEDTLS
-#include "mbedtls/net_sockets.h"
-#include "mbedtls/ssl.h"
-#include "mbedtls/entropy.h"
-#include "mbedtls/ctr_drbg.h"
-#include "mbedtls/debug.h"
-#include "mbedtls/error.h"
-#endif 
-
-
 /****/
 #define FTP_SEND_NOT_OVER	1	//
 #define FTP_OK				0
@@ -49,16 +38,14 @@
 #define FTP_SEND_TIMEOUT	-5
 #define FTP_EXIST			-6	//, ,
 
-
 /****/
 #define FTP_SOCKET ez_socket_t
 #define FTP_Printf printf
 #define FTP_Close ez_close
 
 #define FTP_MAX_LEN 		1500
-#define FTP_RECV_TIME 		5000
-#define FTP_SEND_TIME		2000
-
+#define FTP_RECV_TIME 		20000
+#define FTP_SEND_TIME		10000
 
 /****/
 //#define FTP_DBG_PROTOCOL
@@ -99,7 +86,6 @@ public:
 	int FtpQuit();
 	int FtpSendCommand(const char* cmd);
 
-	
 	/*
 	*@description 
 	*@param[out] buf: 
@@ -125,8 +111,9 @@ public:
 
 	int FtpSize(const char *filename);// 
 	int FtpRename(const char * sourc, const char * dst);
+	int FtpDelete(const char * filename);
 	int FtpRest(int offset);
-	
+
 	int FtpAppend(const char *filename);/**/
 	int FtpStor(const char *filename);/**/
 	int FtpRetr(const char *filename);//
@@ -141,45 +128,58 @@ protected:
 	std::string m_password;
 
 	std::string m_filename;
-	//std::string m_filename_tmp;
-	//int m_ServerFileSize;	//
-	//int m_SendFileSize; //
-
 	std::string Initial_dir;
+	std::string m_current_dir;
+	std::string m_transferResponse;
 
-	FTP_SOCKET m_Ctrlsocket;
-	FTP_SOCKET m_Datasocket;
-	bool login_success;	//
+	bool login_success;
 
-	int m_UseTLS;
-	int m_tranType; //bit1:ftp bit2:fpts
-	#if USE_OPENSSL
-	SSL_CTX *m_ssl_ctx;
-	SSL *m_ssl_ctrl;
-	SSL *m_ssl_data;
-	#endif
-	#if USE_MEDTLS
-	mbedtls_ssl_context *m_ssl;
-	mbedtls_ssl_context *m_ssl_data;
-    mbedtls_ssl_config *m_conf;
-    mbedtls_net_context m_server_fd;
-    mbedtls_entropy_context *m_entropy;
-    mbedtls_ctr_drbg_context *m_ctr_drbg;
-	mbedtls_ssl_session* m_saved_session;
-	mbedtls_ssl_session m_save_session;
-	#endif
+	int m_lastRestOffset;
+
+	enum TransferMode
+	{
+		TRANSFER_IDLE = 0,
+		TRANSFER_UPLOAD = 1,
+		TRANSFER_DOWNLOAD = 2,
+	};
+
+	TransferMode m_transferMode;
+	bool m_uploadAppendMode;
+	bool m_firstChunk;
+	curl_off_t m_transferOffset;
+
+	long m_lastResponseCode;
+	CURL* m_transferEasy;
 
 	int OpenSSLConnect();
 	int CleanupSSL();
-	
-	
+
 	int FtpConnect();
 	int FtpSend(char * buf, int buflen);
 	int FtpRecv(char * buf, int &buflen, int timeout);//timeout:
 	int FtpRecv(FTP_SOCKET ftp_sock, char * buf, int &buflen, int timeout);//timeout:
 
 	int FtpSendAndGet( const char * strCommand, const char * param, char * Response, int &ReponseState );
+
 private:
+	static void EnsureCurlGlobalInit();
+
+	int CheckTlsBackend() const;
+	int MapCurlResult(CURLcode code) const;
+
+	std::string BuildBaseUrl() const;
+	std::string BuildUrlFromPath(const std::string& path) const;
+	std::string ResolveRemotePath(const std::string& input) const;
+
+	void ConfigureEasyHandle(CURL* easy, std::string* responseText) const;
+	void CleanupTransferHandle();
+
+	CURL* CreateEasyHandle(std::string* responseText) const;
+	int RunFtpCommand(const std::string& command, std::string* responseText, long* responseCode) const;
+	int RunQuotedCommand(const std::string& command, std::string* responseText, long* responseCode) const;
+
+	int UploadChunk(const char* buf, int buflen);
+	int DownloadChunk(char* buf, int& buflen);
 };
 
 /************************************************************************/
@@ -209,7 +209,8 @@ public:
 
 	int FtpSize(const char *filename);// 
 	int FtpRename(const char * sourc, const char * dst);
-	
+	int FtpDelete(const char * filename);
+
 	int SetRest(const int offset);
 	int FtpFileStart(const char * file_name, const bool cover = true) = 0;
 	int FtpFileData(char * buf, int& buflen) = 0;
@@ -250,7 +251,8 @@ public:
 	int FtpSendFileStop();
 private:
 	int m_ServerFileSize;	//ftp,
-	int m_SendFileSize;	// 
+	int m_SendFileSize;	//
+	std::string m_pendingUpload; // 
 };
 
 class CFtpDownload : public IFtpApp
@@ -267,7 +269,7 @@ public:
 	{FTP_Printf("CFtpDownload don't support this function\n");return FTP_ERROR;}
 	int FtpSendFileStop()
 	{FTP_Printf("CFtpDownload don't support this function\n");return FTP_ERROR;}
-	
+
 	int FtpPwd( char * cur_dir );
 	int FtpFileStart(const char * file_name, const bool cover = true);
 	int FtpFileData(char * buf, int& buflen);
@@ -277,3 +279,4 @@ private:
 };
 
 #endif
+

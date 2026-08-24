@@ -51,19 +51,19 @@ typedef struct {
 	INT			AudioOutOFF;
 	INT			IOOFF;						//IO
 	INT			ThreeMachineSupport;	//
-	CHAR 		PTPUUID[32];           	    //  		// //tutk UID
+	CHAR 		PTPUUID[32];
 	CHAR		sensor[32];                 //
 	INT			nChannel;					// NVR
 	CHAR 		PTPCMEI[32];           	    //device CMEI
 	CHAR        PTPDevKey[76];                //yd  72
 	CHAR		ChipID[32];					//ID
-	CHAR		Triplet[128];				//JDMP  				//tutk Account
+	CHAR		Triplet[128];
 	CHAR		EncryptionData[800];		//,681
-	CHAR   		ProductId[32]; 			//edmpid
-	CHAR		DeviceSecret[48];		//edmp				//tutk Authkey
-	CHAR 		QrCode[128];			//edmp
-	CHAR		NgwDomain[128]; 		//edmp ngw
-	CHAR   		DeviceCode[16]; 		//edmp 
+	CHAR   		ProductId[32];
+	CHAR		DeviceSecret[48];
+	CHAR 		QrCode[128];
+	CHAR		NgwDomain[128];
+	CHAR   		DeviceCode[16];
 	CHAR 		PTPIMEI[32];           	//device IMEI (hifocus4g)
 }SAVENANDINFO_T;
 

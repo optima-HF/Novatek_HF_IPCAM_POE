@@ -52,6 +52,21 @@ typedef struct PTZ_ATTR
 } PTZ_ATTR;
 
 
+typedef struct {
+	int PresetId;    // 
+	int IsSet;       // 1=/0=JSONtrue/false
+	int IsGuard;     // 1=/0=
+} PresetPoint;
+
+
+typedef enum {
+	PRESET_POINT_CLEAR = 0, // 
+	PRESET_POINT_SET = 1,   // 
+	PRESET_POINT_GOTO = 2,  // 
+	PRESET_SET_GUARD = 3,   // 
+	PRESET_CLEAR_GUARD = 4, // 
+} PresetOption;
+
 /// 
 /// 
 /// \param	

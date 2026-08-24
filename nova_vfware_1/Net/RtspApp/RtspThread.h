@@ -39,10 +39,23 @@
 #define RTSP_CONN_NUM    10     //rtspserverclient
 #endif
 
+#define RTSP_UDP_RTP_RCVBUF    (4 * 1024)
+#define RTSP_UDP_RTP_SNDBUF    (64 * 1024)
+#define RTSP_UDP_RTCP_RCVBUF   (16 * 1024)
+#define RTSP_UDP_RTCP_SNDBUF   (4 * 1024)
+
 //socket
 int VDSocketTcpSend(int connId,const char* pData,int len);
 int VDSocketUdpSend(int connId,const char* pData,int len,char *ip,unsigned short port);
+void VDUdpDrainSocket(int socket);
 int VDCreateUdpSocket(char * ip,unsigned short port);
+int VDCreateUdpSocketEx(char * ip, unsigned short port, int rcvBufSize, int sndBufSize);
+int VDCreateRtspRtpSocket(char *ip, unsigned short port);
+int VDCreateRtspRtcpSocket(char *ip, unsigned short port);
+#ifdef FUNCTION_SUPPORT_RTSP_MULTICAST
+int VDSetupRtspMulticastSocket(int sock, char *ifIp);
+int VDSocketMulticastSend(int sock, const char *pData, int len, char *ip, unsigned short port);
+#endif
 
 class CRtspSrv : public CThread, public CommonLib::ITPListener 
 {
@@ -58,10 +71,10 @@ public:
 	/*  */
 	VD_BOOL Stop();
 
-    // 
+
     int TPSendPdu(int connId, CRtspPdu *rtspPdu);
 	
-	//
+
     int SendPdu(int connId,CRtspPdu *rtspPdu);
 	int SendMsg(int connId, const char *data, int len);	
 	

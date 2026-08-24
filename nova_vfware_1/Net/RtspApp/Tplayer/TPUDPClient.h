@@ -3,18 +3,18 @@
 * All rights reserved.
 *
 * TPUDPClient.h
-* 
+
 * UDP
 *
 * 1.0
-* 
+
 * 2007428
 
 *
 * 1.0
-* 
-* 
-* 
+
+
+
 */
 #ifndef TPUDPCLIENT
 #define TPUDPCLIENT

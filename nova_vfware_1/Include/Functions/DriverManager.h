@@ -39,7 +39,7 @@ public:
 	VD_BOOL Start();
 	VD_BOOL Stop();	
 	
-	//
+
 	void InitializeFS();
 	uint GetFSError();
 	void UpdateState();
@@ -59,30 +59,30 @@ public:
 	VD_BOOL GetFSInfo(SYS_USE_INFO *info);
 	VD_BOOL WakeupCurrDriver();
 
-	//
+
 	void StartHddAlm();
 	void OnHddAlmTimer(uint param);
 
-	//
+
 	void NotifyHDDError(appEventCode appCode);
 	void NotifyHDDSpace(int iPercent);
 	void NotifyHDDNone();
 	void NotifyHDDState();//
 
-	//! 
+
 	void SetAlarmState(VD_BOOL bState);
 
-	//! 
+
 	VD_BOOL GetAlarmState();
 
 	//add by nike.xie 2009-07-08  
 	VD_BOOL GetHDDNotExistFlag();
 	VD_BOOL CheckHDDNotExist();
 
-	//
+
 	uint GetHDDErrorState(int type);		//;type == 0----type == 1----
 
-	// 
+
 	void onConfigStorageNotExist(CConfigStorageNotExist* pConfig, int& ret);
 	void onConfigStorageFailure(CConfigStorageFailure* pConfig, int& ret);
 	void onConfigStorageLowSpace(CConfigStorageLowSpace* pConfig, int& ret);

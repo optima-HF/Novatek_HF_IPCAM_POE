@@ -20,7 +20,7 @@ public:
 	virtual char * 			GetHostName( char * host_name, size_t buf_size, int& name_len ) = 0;
 
 	/*NULL, NULL, ,  , NULL
-	*/
+
 	virtual CONFIG_NET * 	GetConfigNet( CONFIG_NET * pConfigNet_out =NULL, bool update = false ) = 0;
 
 	virtual int				SaveConfigNet( CONFIG_NET * pConfigNet_in ) = 0;

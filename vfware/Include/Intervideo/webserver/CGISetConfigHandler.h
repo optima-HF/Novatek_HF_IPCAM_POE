@@ -80,7 +80,6 @@ int SetLibRtmpConfig(void *mConn,int Index);
 int SetRtspConfig(void *mConn,int Index);
 int SetGB28181Config(void *mConn,int Index);
 int SetRTMPConfig(void *mConn,int Index);
-int SetAccumSmartPost(void *mConn,int Index);
 int Set4gConfig(void *mConn,int Index);
 
 int	SetNetcommonConfig(void *mConn,int Index);

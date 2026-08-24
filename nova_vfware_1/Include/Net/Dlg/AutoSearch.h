@@ -60,7 +60,7 @@ private:
 	CAutoSearch();
 	virtual ~CAutoSearch();
 	
-	//
+
     void ThreadProc(void);
     
     unsigned char* str2mac(char *strMac, unsigned char *mac);

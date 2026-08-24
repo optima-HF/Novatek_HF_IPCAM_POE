@@ -1,5 +1,6 @@
 #ifndef __WEBUTIL__
 #define __WEBUTIL__
+#include <stdint.h>
 #include "Configs/ConfigVideoWidget.h"
 #include "Configs/ConfigChannelTitle.h"
 #include "Intervideo/webserver/appweb/appweb.h"
@@ -13,6 +14,7 @@
 #include "../Intervideo/onvif/openssl/include/openssl/aes.h"
 #include "Intervideo/webserver/appweb/cJSON.h"
 #include "Configs/ConfigOnvif.h"
+
 
 typedef struct tagAUTH_MAP
 {
@@ -39,13 +41,23 @@ static AUTH_MAP emCgiToWebLanguage[] =
   {"Cannot modify the same user", "112"},
   {"Cannot add the same group", "113"},
   {"Cannot modify the same group", "114"},
+  {"New Password Same As Old", "115"},
+  {"NTP Server Cannot Be Empty", "116"},
+  {"Invalid Email Address", "117"},
+  {"Invalid IP Address", "118"},
+  {"FTP Config Invalid", "119"},
+  {"NTP Server Address ERROR","120"},
+  {"Password Not Empty","121"},
+  {"Subnet Mask Or Gateway Mismatch","122"},
+  {"The list exists conflict of IP","123"},
+  {"Insufficient permissions","124"},
 
   {NULL,  }
 };
 
 #define UNUSED(x) (void)x
 
-#if 0 //CGI
+#if 1 //CGI
     #define CGI_PRINT tracef
 #else
     #define CGI_PRINT
@@ -78,6 +90,17 @@ void SetServer(MprJson *jsonServer,REMOTE_SERVER &Server);
 MprJson* GetEventHandler(EVENT_HANDLER &hEvent,CONFIG_WORKSHEET *Worksheet);
 
 void SetEventHandler(MprJson *mJson,EVENT_HANDLER &hEvent,CONFIG_WORKSHEET *Worksheet);
+
+bool is_space_char(char ch);
+bool is_empty_text(cchar *text);
+bool is_email_placeholder(cchar *text);
+bool is_email_local_char(char ch);
+bool is_email_domain_char(char ch);
+bool is_valid_email_addr(cchar *text);
+bool is_valid_ipv4_hex(cchar *text);
+bool is_valid_netcommon_ipv4_config(uint32_t cfgIp, uint32_t cfgMask, uint32_t cfgGateway);
+bool is_valid_ipv6_addr(cchar *text);
+bool is_valid_ntp_address(cchar *text);
 
 void SetOnvifInfo(OnvifUserInfo *attribute,MprJson *Jsonattribute);
 MprJson * GetOnvifInfo(OnvifUserInfo *attribute);
@@ -145,6 +168,15 @@ int URLEncode(const char* str, const int strSize, char* result, const int result
 int URLDecode(const char* str, const int strSize, char* result, const int resultSize);
 
 int cJson_httpWrite(HttpConn *conn, cJSON *jsonResp);
+
+bool CGI_ParseDateTime(cchar *str, SYSTEM_TIME *time);
+bool CGI_IsValidSystemTime(const SYSTEM_TIME *time);
+bool CGI_IsTimeRangeValid(const SYSTEM_TIME *begin, const SYSTEM_TIME *end);
+
+#ifdef FUNCTION_SUPPORT_RTSP
+void writeJsonRtspMulticast(MprJson *jsonResp, const RTSP_SET &cfg);
+int applyRtspMulticastFromJson(MprJson *mJson, RTSP_SET &cfg);
+#endif
 
 #endif
 

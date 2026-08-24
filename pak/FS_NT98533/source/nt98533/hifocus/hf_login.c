@@ -47,9 +47,9 @@ int authenticate() {
 			input[strcspn(input, "\n")] = '\0';
 			if (strlen(input) == 0)
 			{
-				printf("\n");
-				printf("code: ");
-				fflush(stdout);
+                //printf("\n");
+				//printf("code: ");
+				//fflush(stdout);
 				continue;
 			}
 			

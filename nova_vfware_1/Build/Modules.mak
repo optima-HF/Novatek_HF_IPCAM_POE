@@ -1,5 +1,4 @@
-
-# Channel title length limit (optional)
+# HiFocus NT98533 delivery Modules.mak (ONVIF + Web/WebSocket + RTSP only)
 #CFLAGS += -DLMT_TITLE_LEN
 #CFLAGS += -DFUNC_MUTILINE_TITLE
 CFLAGS += -D_REENTRANT -DLINUX -DUCLINUX -DDVR_HI
@@ -10,40 +9,25 @@ endif
 CFLAGS	+=  -D_NET_USE_DHCPCLIENT -D_HAVE_WEB_FLASH_REGION
 CFLAGS	+=	-DUSING_PROTOCOL_NTP -DUSING_PROTOCOL_NTP_OP
 CFLAGS	+=	-DUSING_DDNS
-#CFLAGS	+=	-DFUNCTION_NET_ALARM_CENTER
 CFLAGS 	+= -DFUNC_GET_HWSN
-#CFLAGS 	+= -DFUNC_WDT
 CFLAGS += -DFUNCTION_SUPPORT_98_UPGRADE
-
-# network status log
 CFLAGS 	+= -DLOG_APPEND_NETABORT
 
-# SMTP module when web is enabled
 ifeq ($(NEWWEB),ON)
 CFLAGS	+=	-D_USE_SMTP_MODULE
 endif
 
-# multi-stream record
 CFLAGS	+=	-D_FUN_RECORD_MULTISTREAM
 CFLAGS	+=	-DSDK_3516
-
-# OSD zoom
 CFLAGS += -D_SUPPORT_OSD_ZOOM_
-
-# UPNP
 CFLAGS += -D_FUNC_UPNP_MOUDLE
-
 CFLAGS += -D_FUN_DDNS_NEW  -D_FUN_DDNS_NEW_QingDaoMeiBu
 
-# RTSP
 CFLAGS += -DFUNCTION_SUPPORT_RTSP
 CFLAGS += -DFUNCTION_SUPPORT_RTSP_MULTICAST
 SUPPORT_RTSP = 1
-
-# auto search IP
 CFLAGS	+=	-D__NET_AUTO_SERCH_DEVICEIP
 
-# FTP when web is enabled
 ifeq ($(NEWWEB),ON)
 ifeq ($(FTP_ENABLED),ON)
 CFLAGS += -DFTP_TRAN_SNAPSHOT=1
@@ -51,9 +35,7 @@ CFLAGS	+=	-DFUNC_FTP_UPLOAD
 endif
 endif
 
-# alarm snap email
 CFLAGS += -DALM_REQUIRE_SNAP_EMAIL=1
-
 CFLAGS += -DUSE_SUPER_PASSWORD=\"vision\"
 
 ifeq ($(SD_RECORD),ON)
@@ -75,12 +57,12 @@ CFLAGS += -DENC_SUPPORT_SNAPSHOT
 
 include $(SRCROOT)/Build/SrcFileList
 
-SRCS_gbl += $(SRCS_InterVideo)
+# Sources packaged in libpak.a / libvfware_hifocus.a — do not compile from source
+# SRCS_gbl += $(SRCS_InterVideo)
 
-# RTSP (optional new protocol stack)
 ifeq ($(RTSPNEW_PROTOCL),RTSPNEW)
 	include ../src_intervideo_rtsp
-	SRCS_gbl += $(SRCS_RTSPNEW)
+	# SRCS_gbl += $(SRCS_RTSPNEW)
 	CFLAGS += -D__INTERVIDEO_
 	CFLAGS  += -DRTSPNEW
 endif
@@ -89,10 +71,9 @@ ifeq ($(RTSP_NO_HTTP),ON)
 	CFLAGS += -DRTSP_NO_HTTP
 endif
 
-# web server
 ifeq ($(NEWWEB),ON)
 	include ../src_intervideo_webserver
-	SRCS_gbl += $(SRCS_WEBSERVER)
+	# SRCS_gbl += $(SRCS_WEBSERVER)
 	CFLAGS += -D__INTERVIDEO_
 	CFLAGS += -DUSE_INTERNAL_HTTPD
 	CFLAGS += -D_NET_USE_DHCPCLIENT -D_HAVE_WEB_FLASH_REGION
@@ -127,14 +108,6 @@ ifeq ($(SUPPLYLIGHT), ON)
 	CFLAGS += -DFUN_SUPPORT_SUPPLY_LIGHT
 endif
 
-ifeq ($(INTERCOM_SERVER), ON)
-	CFLAGS += -D_INTERCOM_SERVER
-endif
-
-ifeq ($(COOLVIEW), ON)
-	CFLAGS += -DSUPPORT_COOLVIEW
-endif
-
 ifeq ($(ONVIFNEW),ON)
 	include ../src_intervideo_onvif
 	CFLAGS += -I$(SRCROOT)/Include/Intervideo/Onvif
@@ -157,45 +130,34 @@ endif
 
 CFLAGS += -DSUPPORTPTZ
 
-# QR / WiFi provisioning (optional hardware)
 ifeq ($(ZBARQRCODE_WIFI),ON)
 	CFLAGS += -DZBAR_QR_CODE_WIFI
 endif
 ifeq ($(BLUETOOTH_WIFI),ON)
 	CFLAGS += -DBLUETOOTH_CONFIG_WIFI
 endif
-ifeq ($(RTS_BLE_WIFI),ON)
-	CFLAGS += -DRTSBLE_CONFIG_WIFI
-endif
 
 ifeq ($(NETWORK_MOBILE_4G),ON)
 	CFLAGS += -DCONNECT_NETWORK_MOBILE
 endif
-
 ifeq ($(NETWORK_WIRED),ON)
 	CFLAGS += -DCONNECT_NETWORK_WIRED
 endif
-
 ifeq ($(WIFI_QUICKCONNECT),ON)
 	CFLAGS += -DWIFI_QUICKCONNECT
 endif
-
 ifeq ($(SIGNALINKS_WIFI),ON)
 	CFLAGS += -DSIGNALINKS_WIFI
 endif
-
 ifeq ($(AIC_WIFI_MODULE),ON)
 	CFLAGS += -DAIC_WIFI_MODULE
 endif
-
 ifeq ($(AIC_LBH_MODULE),ON)
 	CFLAGS += -DAIC_LBH_MODULE
 endif
-
 ifeq ($(LAMPSOURCEMODE),ON)
 	CFLAGS += -DLAMP_SOURCE_MODE
 endif
-
 ifeq ($(DOUBLELIGHTSOURCE),ON)
 	CFLAGS += -DDOUBLE_LIGHT_SOURCE
 endif
@@ -205,7 +167,6 @@ ifeq ($(HIFOCUS),ON)
 	CFLAGS += -DHIFOCUS
 endif
 
-# websocket web UI
 ifeq ($(NEWWEB),ON)
 	include ../src_intervideo_websocket
 	CFLAGS += -I$(SRCROOT)/Include/Websocket
@@ -217,29 +178,26 @@ endif
 ifeq  ($(RTSPSSL_ENABLED),ON)
 	CFLAGS	+= -DRTSPSSL
 endif
-
-ifeq  ($(RTMP_ENABLE),ON)
-	CFLAGS	+= -DLIBACC
-	CFLAGS	+= -DLIBRTMP
-ifeq  ($(RTMPS_ENABLE),ON)
-	CFLAGS	+= -DLIBRTMPS
-endif
-endif
-
 ifeq  ($(USEOPENSSL),ON)
 	CFLAGS	+=-DENABLETLS -DUSEOPENSSL
 endif
-
 ifeq  ($(USEMBDETLS),ON)
 	CFLAGS	+=-DENABLETLS -DUSEMBDETLS
 endif
-
 ifeq ($(STQC_CRYPTO),ON)
 	CFLAGS	+=-DSTQC_CRYPTO
 endif
-
 ifeq  ($(AUTOFOUCS_ENABLE),ON)
 	CFLAGS	+=-DAUTOFOUCS_ENABLE
 endif
+ifeq  ($(LIBCURL),ON)
+	CFLAGS	+=-DLIBCURL
+endif
 
 CFLAGS += -I$(SRCROOT)/Include/safeclib/
+
+ifeq ($(SNMP_ENABLED), ON)
+	CFLAGS += -DSUPPORT_SNMP
+	CFLAGS += -I$(SRCROOT)/Net/snmp
+	CFLAGS += -I$(SRCROOT)/Net/snmp/handlers
+endif

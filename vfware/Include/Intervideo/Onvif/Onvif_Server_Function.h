@@ -197,8 +197,6 @@ enum{
 	 MD_ENABLE_FALSE = 0,		//
 	 MD_ENABLE_TRUE,			//
 };
-#ifndef DEV_ALARM_META_TYPES_DEFINED
-#define DEV_ALARM_META_TYPES_DEFINED
 enum{
 	MD_ALARM_FALSE = 0,			//
 	MD_ALARM_TRUE,				//
@@ -211,7 +209,6 @@ enum
     MD_ALARM,							//
     VIDEO_LOST,      					//
 };
-#endif /* DEV_ALARM_META_TYPES_DEFINED */
 
 enum{
 	GETURL_URL = 0,				//URL

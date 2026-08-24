@@ -157,7 +157,7 @@ int DecoderUnmapChannel(int iChannel);
 /// \return -1
 int DecoderGetMappedChannel(int iChannel);
 
-//
+
 /// \param [in] iChannel  0~DecoderGetChannels()-1
 /// \param [in] iAudioEnable	
 /// \param [in] iVideoEnable	
@@ -166,7 +166,7 @@ int DecoderGetMappedChannel(int iChannel);
 ////create
 int  DecoderSetAVEnable(int iChannel,int iAudioEnable,int iVideoEnable);
 
-//
+
 /// \param [in] iChannel  0~DecoderGetChannels()-1
 /// \param [out] piAEnable	
 /// \param [out] piVEnable	

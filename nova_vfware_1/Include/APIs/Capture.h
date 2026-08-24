@@ -151,6 +151,7 @@ enum capture_size_t {
 	CAPTURE_SIZE_2880_1620, //2880*1620
 	CAPTURE_SIZE_360P,	//640*360	
 	CAPTURE_SIZE_2688_1520,	//2688*1520
+	CAPTURE_SIZE_3200_1800,	//3200*1800 SC635HAI
 	CAPTURE_SIZE_EXT_NR,//CAPTURE_SIZE_WJA_NR
 };
 
@@ -339,7 +340,7 @@ struct VIDEO_COVER_PARAM;
 ///
 int CaptureGetDspInfo(CAPTURE_DSPINFO *pDspInfo);
 
-//! 
+
 int CaptureGetDspInfoV2(CAPTURE_DSPINFO_V2 *pDspInfo);
 
 
@@ -537,6 +538,7 @@ int AI_FaceCaptureSetParams(int alg_type, AI_FACE_CAP_PARAM_S * params);
 
 
 int CaptureSetRoimap(int channel, void *roi_cfg);
+void CaptureReapplyRoimap(int channel);
 
 int CaptureJPEGCreate(int channel);
 
@@ -556,8 +558,8 @@ int CaptureRegionGetParams(int rule_idex, void *invasion);
 int CaptureRegionDetectGetState(int rule_idex, unsigned int* pData);
 
 int CaptureTripwireSetParams(int rule_idex, void *tripwire);
-
 int CaptureTripwireGetParams(int rule_idex, void *tripwire);
+int CaptrueTripwireSetEnable(unsigned char enable);
 
 int CaptureTripwireDetectGetState(int rule_idex, unsigned int* pData);
 

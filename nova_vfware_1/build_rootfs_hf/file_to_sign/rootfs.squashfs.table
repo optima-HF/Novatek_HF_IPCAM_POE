@@ -1,0 +1,1 @@
+veritysetup create dm-verity-newroot --hash sha256 --data-block-size 4096 --hash-block-size 4096 --data-blocks 2244 --hash-offset 9224192 /dev/mtdblock4 /dev/mtdblock4 1af0a83bd6f5a8eed858a4281aafc08ff3d99e43794885bc7c9875b221d84548

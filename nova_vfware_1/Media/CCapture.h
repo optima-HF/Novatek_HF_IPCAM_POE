@@ -42,7 +42,7 @@ public:
 
 	CCaptureObjectManager();
 
-	//!
+
 	~CCaptureObjectManager();
 	
 	int Start(void);

@@ -47,7 +47,9 @@ struct NetCoreContext
 #define MSG_FLAGS_MORE         0x01
 #define PKT_FULL_FRAME          0x01
 
-#define  NET_PRE_MALLOC_CNT 200
+#define  NET_PRE_MALLOC_CNT 512
+/* DVRIP preview (ACK_CHAN_MONIT): cap queued bytes; drop oldest when exceeded (128MB-class devices). */
+#define  NET_MONIT_QUEUE_MAX_BYTES  (256U * 1024U)
 //-----------------------------------------------------------------------------
 // type declare
 //-----------------------------------------------------------------------------

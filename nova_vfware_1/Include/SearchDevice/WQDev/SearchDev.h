@@ -19,15 +19,15 @@ public:
 	long		m_lLoginId;
 	
 	int Clear();
-	//!
+
 	int SendSearch( );
 	//void SetTimeOut(int time_seconds);
 	//void WaitTime();
 
-	//!
+
 	int SendLogin( const char* szUserName , const char* szPsw , int nIndex );
 
-	//!
+
 	void ModifyIp(const char * dwHostIp , const char * dwSubmask ,const char * dwGateWayIP, int nIndex );
 	
         void ModifyIpExt( NET_INFO* pClient, int index);
@@ -55,10 +55,10 @@ protected:
 	// !
 	void DoWithData( unsigned char* pData , int nBuflen  );
 	
-	//!
+
 	//void DecodeCString(CString source,  CStringArray& dest, char division[3]);
 	
-	//!
+
 	void SendModifyIP( CONFIG_NET_AUTOSEARCH configNet , const char* pUUId, int nLength );  //ip
 	
 private:

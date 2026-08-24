@@ -46,7 +46,7 @@ enum capture_size_wja_t {
 };
 
 
-//! 
+
 #ifdef _VENDOR_APHD_CHNAME
 #define RASTER_LENGTH 2048
 #elif FUNC_MUTILINE_TITLE

@@ -28,7 +28,7 @@ enum ENUM_CHANNEL_STREAM_TYPE
 class ICapture
 {
 public:
-	//! 
+
 	typedef TSignal3<int, uint, CPacket *>::SigProc SIG_DEV_CAP_BUFFER;
 public:
 	/// 
@@ -42,49 +42,49 @@ public:
 	/// 
 	static int GetChannels ();	
 	
-	//! 
+
 	static void Synchronize();
 	
-	//! 
+
 	virtual int SetVstd(uint dwStandard) = 0;
 
-	//! 
+
 	virtual int SetCover(VD_RECT *pRect, uint Color, int Enable, int index = 0) = 0;
 
-	//! 
+
 	virtual int SetTime(SYSTEM_TIME * pSysTime) = 0;
 
-	//! 
+
 	virtual int SetFormat( CAPTURE_FORMAT *pFormat, uint dwType = CHL_MAIN_T) = 0;	
 	
-	//! 
+
 	virtual int getImageSize(capture_size_t* pSize, uint dwType = CHL_MAIN_T) = 0;
 	
-	//! 
+
 	virtual const CAPTURE_FORMAT * GetFormat(uint dwType = CHL_MAIN_T)const = 0;
 
 	//! I
 	virtual int SetIFrame(uint dwStreamType = CHL_MAIN_T) = 0;
 
-	//! 
+
 	virtual int SetTitle(CAPTURE_TITLE_PARAM_V2 *pTitle, VD_PCRECT pRect,
 							VD_PCSTR str = NULL, FONTSIZE fontsize = FONTSIZE_NORMAL) = 0;
 
-	//! 
+
 	virtual int Start(CObject * pObj, SIG_DEV_CAP_BUFFER pProc, 
 							uint dwFlags,uint dwStreamType = CHL_MAIN_T) = 0;
 	
-	//! 
+
 	virtual int Start(uint dwStreamType = CHL_MAIN_T) = 0;
 
-	//! 
+
 	virtual int Stop(CObject * pObj, SIG_DEV_CAP_BUFFER pProc,
 							uint dwFlags, uint dwStreamType = CHL_MAIN_T) = 0;
 
-	//! 
+
 	virtual int Stop(uint dwStreamType = CHL_MAIN_T) = 0;
 	
-	//! 
+
 	virtual int GetState(uint dwStreamType = CHL_MAIN_T) = 0;
 
 	virtual uint GetBufferLength() = 0;
@@ -92,28 +92,28 @@ public:
 	//! I
 	virtual void  SetIFrameNum(int number) = 0;
 	
-	//! 
+
 	virtual int adjustPreBuffer() = 0;
 
-	//! 
+
 	virtual uint GetBitRate(int dwType = CHL_MAIN_T) = 0;
 	
-	//! 
+
 	virtual void CalculateBitRate() = 0;
 	
 	//! 1
 	virtual void CalculateExBitRate() = 0;
 	
-	//! 
+
 	/// void ThreadProc();
 
-	//! 
+
 	virtual void OnData(CPacket *pPacket, int chn, uint dwType) = 0;
 
-	//! 
+
 	virtual void OnRecData(CPacket ** pPacket) = 0;
 
-	//! 
+
 	virtual int GetVolume(int *pVolume) = 0;
 
 	//!capture
@@ -149,9 +149,9 @@ public:
 	int GetAnalogChnNum();	//!
 	int GetDigitalChnNum();	//!
 
-	//!
+
 	ANALOG_CHN GetAnalogChnNo( LOGIC_CHN chn );
-	//!
+
 	DIGITAL_CHN GetDigitalChnNo( LOGIC_CHN chn );
 	bool IsSupportAnalog( LOGIC_CHN chn );
 	bool IsSupportDigital( LOGIC_CHN chn );
@@ -168,7 +168,7 @@ protected:
 
 	std::string m_logic_chn_str;
 
-	//!
+
 	MAP_LOGIC_CHN m_logic_chn_map;
 };
 

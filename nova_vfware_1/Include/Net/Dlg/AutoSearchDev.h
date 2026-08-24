@@ -15,27 +15,27 @@ public:
 	
 	/********
 	*SearchNetDev()
-	*
+
 	*time_seconds--sencond
-	* 
+
 	**********/
 	void SearchNetDev(int time_seconds = 5 );
 	
 	/********
 	*GetDevInfo()
-	*
+
 	*void
-	* 
+
 	**********/
 	int GetDevNum();
 	
 	
 	/********
 	*GetDevInfo()
-	*
+
 	*index --,1
 	*				  client --
-	* 
+
 	**********/
 	int GetDevInfo( ASIClient& client, int index );
 	

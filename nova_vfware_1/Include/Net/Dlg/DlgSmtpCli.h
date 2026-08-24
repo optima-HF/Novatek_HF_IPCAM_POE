@@ -41,19 +41,19 @@ typedef CGMsgQueue< SMTP_SNAP_T > CSmtpQueue;
 class CDlgSmtpCli : public CThread
 {
 public:
-//! 	
+
     PATTERN_SINGLETON_DECLARE(CDlgSmtpCli);
 
 
-//! 	
+
     CDlgSmtpCli();
 
-//! 	
+
     virtual ~CDlgSmtpCli();
 
-	//! 	
+
     VD_BOOL Start(void);
-	//! 
+
 	VD_BOOL Stop(void);
 
 	/*!
@@ -73,7 +73,7 @@ public:
 	int ParseString(const char *data, int iSize, CONFIG_NET_EMAIL *cfg);
 	int ToString(char *data, int iSize,CONFIG_NET_EMAIL *cfg);
 	
-//! 	
+
     int  TestSendMail(CONFIG_NET_EMAIL *pConfig);
 
 	/**/
@@ -83,16 +83,16 @@ public:
     void HealthEmailProc();
 private:
 
-//! 	
+
     void ThreadProc(void);							
 
 //! 	, 
 	void Process();				
 
-//! 	
+
     void OnTestSendMail();							
 
-//! 	
+
     void OnHandleAlarm();							
   
     int SendMailAttach(CONFIG_NET_EMAIL *pConfigSmtp,int iChannel, unsigned int iAlarmType,appEventAction action,
@@ -119,7 +119,7 @@ private:
 	unsigned int m_OldSendMask[4];		
 	
 
-    	//
+
 	CConfigNetEmail m_CCfgNetServers;
 	CONFIG_NET_EMAIL m_Config;
 	CONFIG_NET_EMAIL m_TestConfig; 
@@ -129,7 +129,7 @@ private:
 	// int DoSnap(int iChn );
 	// int SendSnap(const char * strName);
 
-	// 
+
 	CMutex m_SnapMutex;
 	int    m_pPictureFlag; //0-,1-
 	int    m_PicWriteLength; //

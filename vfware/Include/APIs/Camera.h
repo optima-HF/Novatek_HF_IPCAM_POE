@@ -110,6 +110,7 @@ int camera_set_aperture(uint mode);
 
 
 int camera_set_blc(uint mode);
+int camera_set_blc_level(uint level);
 
 
 int camera_set_mirror_flip(uint mirror, uint flip);
@@ -172,10 +173,11 @@ typedef enum {
 	CAMERA_LED_MODE_BLINK = 1,      ///< 
 	CAMERA_LED_MODE_ON = 2,         ///< 
 	CAMERA_LED_MODE_FAST_BLINK = 3, ///< 
-	CAMERA_LED_MODE_SLOW_BLINK = 4  ///< (2)
+	CAMERA_LED_MODE_SLOW_BLINK = 4, ///< (2)
+	CAMERA_LED_MODE_ALTERNATE = 5   ///< 
 } CAMERA_LED_MODE_E;
 
-///< LED, 0-, 1-, 2-, 3-, 4-(2)
+///< LED, 0-, 1-, 2-, 3-, 4-(2), 5-
 ///<  CAMERA_LED_MODE_E 
 int camera_set_led_status(uint red, uint blue);
 

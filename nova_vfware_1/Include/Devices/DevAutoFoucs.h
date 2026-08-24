@@ -39,7 +39,7 @@
 
 class DevAutoFoucsThread: public CThread
 {
-	// 
+
 	typedef struct {
 	    char port_name[64];     // 
 	    int baud_rate;          // 

@@ -13,7 +13,7 @@ unsigned int unpackbits(unsigned char *outp, unsigned char *inp, int outlen, int
 ////162
 int X_B(char x_bit[][22], char *a, int k);
 
-//
+
 int Index(int x, int n);
 
 int GetActiveCells(const char *coded_in, char * coded_dst);

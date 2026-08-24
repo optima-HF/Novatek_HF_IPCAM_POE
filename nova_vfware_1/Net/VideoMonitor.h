@@ -1,7 +1,7 @@
 //       VideoMonitor.h
 //        : 
 
-//                               
+
 //
 #ifndef __VIDEO_MONITOR_H__
 #define __VIDEO_MONITOR_H__
@@ -24,7 +24,7 @@
 #endif
 
 /*
-*
+
 */
 typedef enum _manager_enum_
 {

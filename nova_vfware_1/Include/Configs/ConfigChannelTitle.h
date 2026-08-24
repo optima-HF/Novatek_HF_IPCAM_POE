@@ -6,10 +6,10 @@
 
 #define CHANNEL_NAME_MAX_LEN 64
 
-//!
+
 typedef struct tagCONFIG_CHANNELTITLE
 {
-	//!
+
 	char strName[CHANNEL_NAME_MAX_LEN];
 	//!	64
 	int64 iSerialNo;	
@@ -18,10 +18,10 @@ typedef struct tagCONFIG_CHANNELTITLE
 #ifdef FUNC_MUTILINE_TITLE
 #define CHANNEL_MUTLINE_MAX_LEN 320
 
-//
+
 typedef struct tagCONFIG_MUTLINETITLE
 {
-	//!
+
 	char strName[CHANNEL_MUTLINE_MAX_LEN];
 	//!	64
 	int64 iSerialNo;	
@@ -37,11 +37,11 @@ typedef struct tagCONFIG_OSDPARAM
     uint res[2]; //
 }CONFIG_OSDPARAM;
 
-//
+
 #define CHANNEL_CUSTOM_TITLE_MAX_LEN 64
 typedef struct tagCONFIG_CUSTOM_TITLE
 {
-	//!
+
 	char strTitle[CHANNEL_CUSTOM_TITLE_MAX_LEN];
 	//!	64
 	int64 iSerialNo;	

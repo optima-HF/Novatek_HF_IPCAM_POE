@@ -3,18 +3,18 @@
 * All rights reserved.
 *
 * TPTCPClient.h
-* 
+
 * TCP
 *
 * 1.0
-* 
+
 * 2007428
 
 *
 * 1.0
-* 
-* 
-* 
+
+
+
 */
 #ifndef _TPTCPClient_H_
 #define _TPTCPClient_H_

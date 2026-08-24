@@ -23,6 +23,7 @@ class CFile;
 
 #define SYS_MAX_USERNAME_LEN 64
 #define SYS_MAX_PASSWD_LEN 64
+#define SYS_MIN_STRONG_PASSWD_LEN 8
 #define SYS_MAX_GROUPNAME_LEN 6
 
 #define AUTHORITY_STRING_LEN 32	//added by wyf on 091209
@@ -35,7 +36,7 @@ enum EnUGMErrorno
 	eue_ObjectNone=3,			/*, */
 	eue_ObjectNotValid=4, /* */
 	eue_ObjectInUse=5,	/* ,*/
-	/* 
+
 	* () 
 	*/
 	eue_SubsetOverlap = 6,
@@ -124,6 +125,9 @@ public:
 	/// \param [in] flag 
 	bool modPassword(const std::string &name, const std::string &passwd, PasswordEncrypt flag = needEncrypt);
 
+	///  Web  ASCII  SYS_MIN_STRONG_PASSWD_LENSYS_MAX_PASSWD_LEN ASCII
+	bool isPasswordPolicyStrong(const std::string &plainPwd);
+
 	/// 
 	/// \param [in] name 
 	/// \param [out] user , <<AuthorityList.doc>>
@@ -167,7 +171,7 @@ public:
 	/// GetActiveUser
 	void releaseActiveUser(CUser* user);
 
-	// 
+
 	void onAccessFilter(CConfigNetIPFilter& xchg, int& ret);
 
 	/// 

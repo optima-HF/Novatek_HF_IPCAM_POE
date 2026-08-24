@@ -12,10 +12,13 @@
 #define SD_ROOT_PATH	"/mnt/SDdir"
 #define SD_REC_PATH	"/mnt/SDdir/RecMedia"
 #define SD_REC_REAL_TIME_PATH	"/mnt/SDdir/RecMedia/RecRealTime"
+/*  AddRef  Packet (~8MB) CapListDetect/GetPacket  */
+#define SD_REC_QUEUE_MAX		128
+#define SD_REC_QUEUE_HIGH_WATER	64
 
 
 //#############################  ###############################
-//! 
+
 typedef struct _SD_REC_FILEINFO_
 {
     char fileName[2][64];
@@ -151,6 +154,9 @@ public:
 	//status 0-SD,1-SD
 	int SetSdStatus(int status);
 
+	// /
+	void WaitAndProcessSdHotplug();
+
 	int SetReMountStaus(int status);
 
 	//SD,0-,1-SD,2-SD
@@ -180,6 +186,8 @@ private:
 	unsigned int GetTimeStampBySysTime(SYSTEM_TIME* time);
 
 	int closeAllFileHandle();
+	
+	int replaceFileNameEndTime(const char *srcFileName, const char *newEndTime, char *outBuffer);
 	
 private:
 
@@ -225,6 +233,11 @@ private:
 	std::vector<FILE*> 		m_fpReadVector;
 
 	CABuffer				m_videoParsePtk;
+
+	bool 					m_createFileFlag;
+
+	CSemaphore				m_SdHotplugSem;	// 
+	volatile int			m_SdHotplugReq;	// -1, 0, 1
 };
 
 #define g_SdRecord (*CSdRecord::instance())

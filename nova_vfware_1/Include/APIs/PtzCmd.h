@@ -18,7 +18,7 @@ extern "C" {
 #define ALARM_PTZLINK_NUMS 4		//added by wyf on 20100919
 
 
-//! 
+
 enum PTZ_FUNCTION_TYPE
 {
 	PTZ_WITH_VIDEO,
@@ -177,7 +177,7 @@ enum PTZ_TYPE
 	PTZ_MATRIX = 2,			/*!<  */
 };
 
-// 
+
 enum standard
 {
 	standardUp = 0,
@@ -200,7 +200,7 @@ enum PTZ_OPT_PARAM
 	PTZ_ARG_NONE = 0xfffffff,
 };
 
-//! 
+
 typedef struct 
 {
 	int cmd;						/*!  */

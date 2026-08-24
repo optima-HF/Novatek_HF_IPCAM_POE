@@ -17,7 +17,7 @@
 #define	_DDNS_ERROR_TABLE_H__
 
 /*
-*
+
 */
 
 /** , , */

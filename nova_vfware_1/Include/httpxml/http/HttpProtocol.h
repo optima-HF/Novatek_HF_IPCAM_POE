@@ -3,20 +3,20 @@
 * All rights reserved.
 *
 * HttpProtocol.h
-* 
+
 * HTTPHTTPRTSPSIPHTTP
 RTSPSIP
 *
 * 1.0
-* 
+
 * 2007528
 * RTSPSIP
 
 *
 * 0.1
-* 
+
 * 2007519
-* 
+
 */
 
 /*

@@ -1,0 +1,146 @@
+IPCAM-SYSTEM-MIB DEFINITIONS ::= BEGIN
+
+IMPORTS
+    MODULE-IDENTITY,
+    OBJECT-TYPE,
+    NOTIFICATION-TYPE,
+    enterprises,
+    Integer32,
+    Gauge32,
+    Unsigned32
+        FROM SNMPv2-SMI
+    DisplayString
+        FROM SNMPv2-TC;
+
+ipcamSystemMIB MODULE-IDENTITY
+    LAST-UPDATED "202603260000Z"
+    ORGANIZATION "IPCAM"
+    CONTACT-INFO
+        "Project: IPCAM SNMP"
+    DESCRIPTION
+        "System resource monitoring and alarm notification MIB for IPCAM devices.
+
+         This module exposes CPU and memory usage information, and provides
+         a generic alarm notification entry point for system level events."
+    ::= { enterprises 99999 10 }
+
+ipcamSystemObjects       OBJECT IDENTIFIER ::= { ipcamSystemMIB 1 }
+ipcamSystemNotifications OBJECT IDENTIFIER ::= { ipcamSystemMIB 2 }
+
+ipcamCpuUsage OBJECT-TYPE
+    SYNTAX      Gauge32 (0..100)
+    UNITS       "percent"
+    MAX-ACCESS  read-only
+    STATUS      current
+    DESCRIPTION
+        "Current CPU usage of the device, expressed as a percentage."
+    ::= { ipcamSystemObjects 1 }
+
+ipcamMemoryUsage OBJECT-TYPE
+    SYNTAX      Gauge32 (0..100)
+    UNITS       "percent"
+    MAX-ACCESS  read-only
+    STATUS      current
+    DESCRIPTION
+        "Current memory usage of the device, expressed as a percentage."
+    ::= { ipcamSystemObjects 2 }
+
+ipcamMemoryTotalKB OBJECT-TYPE
+    SYNTAX      Unsigned32
+    UNITS       "KB"
+    MAX-ACCESS  read-only
+    STATUS      current
+    DESCRIPTION
+        "Total physical memory of the device in kilobytes."
+    ::= { ipcamSystemObjects 3 }
+
+ipcamMemoryUsedKB OBJECT-TYPE
+    SYNTAX      Unsigned32
+    UNITS       "KB"
+    MAX-ACCESS  read-only
+    STATUS      current
+    DESCRIPTION
+        "Used physical memory of the device in kilobytes."
+    ::= { ipcamSystemObjects 4 }
+
+ipcamAlarmEventCode OBJECT-TYPE
+    SYNTAX      Integer32 (0..2147483647)
+    MAX-ACCESS  read-only
+    STATUS      current
+    DESCRIPTION
+        "Event code of the most recent alarm event. The value maps to
+         appEventCode used inside the IPCAM firmware."
+    ::= { ipcamSystemObjects 5 }
+
+ipcamAlarmEventName OBJECT-TYPE
+    SYNTAX      DisplayString (SIZE (0..63))
+    MAX-ACCESS  read-only
+    STATUS      current
+    DESCRIPTION
+        "Symbolic name of the most recent alarm event."
+    ::= { ipcamSystemObjects 6 }
+
+ipcamAlarmIndex OBJECT-TYPE
+    SYNTAX      Integer32 (0..2147483647)
+    MAX-ACCESS  read-only
+    STATUS      current
+    DESCRIPTION
+        "Alarm event index associated with the most recent alarm event.
+         Depending on event type, this usually represents channel number,
+         input number, or rule index."
+    ::= { ipcamSystemObjects 7 }
+
+ipcamAlarmAction OBJECT-TYPE
+    SYNTAX      INTEGER {
+                    start(1),
+                    stop(2),
+                    pulse(3)
+                }
+    MAX-ACCESS  read-only
+    STATUS      current
+    DESCRIPTION
+        "Action of the most recent alarm event."
+    ::= { ipcamSystemObjects 8 }
+
+ipcamAlarmTimestamp OBJECT-TYPE
+    SYNTAX      DisplayString (SIZE (0..31))
+    MAX-ACCESS  read-only
+    STATUS      current
+    DESCRIPTION
+        "Timestamp of the most recent alarm event, formatted as
+         YYYY-MM-DD HH:MM:SS."
+    ::= { ipcamSystemObjects 9 }
+
+ipcamAlarmMessage OBJECT-TYPE
+    SYNTAX      DisplayString (SIZE (0..255))
+    MAX-ACCESS  read-only
+    STATUS      current
+    DESCRIPTION
+        "Human-readable description of the most recent alarm event."
+    ::= { ipcamSystemObjects 10 }
+
+ipcamFirmwareVersion OBJECT-TYPE
+    SYNTAX      DisplayString (SIZE (0..127))
+    MAX-ACCESS  read-only
+    STATUS      current
+    DESCRIPTION
+        "Firmware version string of the device."
+    ::= { ipcamSystemObjects 11 }
+
+ipcamSystemAlarmNotification NOTIFICATION-TYPE
+    OBJECTS     {
+                    ipcamAlarmEventCode,
+                    ipcamAlarmEventName,
+                    ipcamAlarmIndex,
+                    ipcamAlarmAction,
+                    ipcamAlarmTimestamp,
+                    ipcamAlarmMessage
+                }
+    STATUS      current
+    DESCRIPTION
+        "Notification generated when an alarm event is triggered. The
+         payload includes the alarm event code, event name, index,
+         action, timestamp, and human-readable message."
+    ::= { ipcamSystemNotifications 1 }
+
+END

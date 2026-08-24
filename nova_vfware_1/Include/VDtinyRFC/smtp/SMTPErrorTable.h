@@ -17,7 +17,7 @@
 #define	_SMTP_ERROR_TABLE_H__
 
 /*
-*
+
 */
 
 /** , , */

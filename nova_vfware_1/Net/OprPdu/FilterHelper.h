@@ -63,7 +63,7 @@ private:
 	CVNFactory*		  m_VapFactory;
     IVNSysConfig*     m_VapSysConfig;
 
-    //
+
     typedef std::map<int, std::string> AuthStringList;
     typedef std::map<int, std::string>::iterator Authiter;
     AuthStringList m_AuthStringList;

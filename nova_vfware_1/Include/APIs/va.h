@@ -115,7 +115,7 @@ typedef struct
 	unsigned short	HitStateInfor[4];	//
 	VA_CAMMOVE		CameraMotion;		//
 	unsigned int	NumObj;				//
-//
+
 	int				rsv[32];			// 
 	void* 			pY;					// y
 	int 			nWidth;				// 

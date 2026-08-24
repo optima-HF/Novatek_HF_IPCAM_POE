@@ -3,18 +3,18 @@
 * All rights reserved.
 *
 * TPTypedef.h
-* 
-* 
+
+
 *
 * 1.0
-* 
+
 * 2007428
 
 *
 * 1.0
-* 
-* 
-* 
+
+
+
 */
 #ifndef _TPETYPEDEF_H_
 #define _TPETYPEDEF_H_
@@ -62,7 +62,7 @@ namespace CommonLib
         TP_INVALID_ADDRESS = -10,
         TP_SELF = -11,      //for backward compliance
 
-        //
+
         TP_ERROR_BASE = -1,
 		TP_NODATA_TRANS = -2,
         TP_NORMAL_RET = 0

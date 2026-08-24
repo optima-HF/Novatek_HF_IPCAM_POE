@@ -20,7 +20,7 @@ typedef struct {
     int64_t start_time;        // 
 } sync_context_t;
 
-// 
+
 typedef struct {
 	int64_t pts;           // ()
 	int64_t elapsed_time;  // 
@@ -41,43 +41,47 @@ typedef struct {
 } SyncCheckResult;
 
 typedef struct {
-	// 
+
 	int64_t start_time_ms;
 	int64_t audio_base_pts;
 	int64_t video_base_pts;
 	int64_t last_audio_pts;
 	int64_t last_video_pts;
 
-	// 
+
 	int audio_sample_rate;        // 16kHz
 	int audio_samples_per_frame;  // AAC
 
-	// 
+
 	double video_frame_rate;      // 30fps
 
 	// ()
 	int64_t sync_threshold_ms;
 
-	// 
+
 	int64_t audio_frame_count;
 	int64_t video_frame_count;
 	int64_t video_drop_count;
 
-	// 
+	//  PCM 
+	int64_t audio_total_samples;
+
+
 	pthread_mutex_t mutex;
 
 } RTMPTimestampManager;
 
-// 
+
 RTMPTimestampManager* rtmp_timestamp_manager_create();
 void rtmp_timestamp_manager_destroy(RTMPTimestampManager* manager);
 void rtmp_timestamp_manager_reset(RTMPTimestampManager* manager);
+void rtmp_timestamp_manager_update_config(RTMPTimestampManager* manager, double video_fps,
+	int audio_sample_rate, int audio_samples_per_frame);
 int64_t get_current_time_ms();
-AudioTimestampResult calculate_audio_timestamp(RTMPTimestampManager* manager);
+AudioTimestampResult calculate_audio_timestamp(RTMPTimestampManager* manager, int64_t pcm_samples_this_packet);
 VideoTimestampResult calculate_video_timestamp(RTMPTimestampManager* manager, int is_key_frame);
 SyncCheckResult check_sync_status(RTMPTimestampManager* manager);
 void print_statistics(RTMPTimestampManager* manager);
-int64_t select_best_video_pts(RTMPTimestampManager* manager, int64_t frame_pts, int64_t time_pts, int64_t audio_pts, int is_key_frame);
 void detect_frame_drops(RTMPTimestampManager* manager, int64_t current_pts);
 
 
@@ -120,8 +124,12 @@ private:
 		unsigned char* aac16k_buf, const unsigned int aac16k_buf_len, short* pcm_inbuf, const unsigned int pcm_inbuf_len,
 		short* pcm16k_buf, const unsigned int pcm16k_buf_len);
 #endif
-private:
+
+public:
+	unsigned int m_RtmpIsConnect;
 	RTMPTimestampManager* m_time_manager;
+	
+private:
 	
 	CABuffer 	m_ptkBufAudio;
 	CABuffer	m_ptkBufVideo;
@@ -163,7 +171,6 @@ private:
 	void *m_RtmpHandle;
 	unsigned int m_RtmpTime;
 	unsigned int m_RtmpTimeout;
-	unsigned int m_RtmpIsConnect;
 	unsigned int m_RtmpDelayed;
 	sync_context_t m_time_sync;
 #ifdef LIBACC
@@ -223,8 +230,12 @@ private:
 		unsigned char* aac16k_buf, const unsigned int aac16k_buf_len, short* pcm_inbuf, const unsigned int pcm_inbuf_len,
 		short* pcm16k_buf, const unsigned int pcm16k_buf_len);
 #endif
-private:
+
+public:
+	unsigned int m_RtmpIsConnect;
 	RTMPTimestampManager* m_time_manager;
+
+private:
 
 	CABuffer 	m_ptkBufAudio;
 	CABuffer	m_ptkBufVideo;
@@ -267,7 +278,6 @@ private:
 	void *m_RtmpHandle;
 	unsigned int m_RtmpTime;
 	unsigned int m_RtmpTimeout;
-	unsigned int m_RtmpIsConnect;
 	unsigned int m_RtmpDelayed;
 	sync_context_t m_time_sync; 
 #ifdef LIBACC

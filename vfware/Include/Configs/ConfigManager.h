@@ -109,9 +109,6 @@ public:
 
 private:
 	void CheckCreateDevini();
-#ifdef HSDP2P
-	void CheckCreateHsdCfgini();
-#endif
 	void setupConfig(const char* name, CConfigExchange& xchg);
 	void onConfigChanged(CConfigExchange& xchg, int& ret);
 	//CConfigTable& locate(CConfigTable& table, const char* name);
@@ -306,12 +303,6 @@ private:
 #ifdef DAHUA_PRIVATE
 	CConfigNetDahuaTCP m_Dhtcp;
 #endif
-#ifdef TUYAP2P
-	CConfigTUYACloud m_TUYACloud;
-#endif
-#ifdef QIPCP2P
-	CConfigQIPCCloud m_QIPCCloud;
-#endif
 #if defined(WIFI_QUICKCONNECT) || defined(SIGNALINKS_WIFI)
 	CConfigWifiPair m_WifiPair;
 #endif
@@ -323,33 +314,15 @@ private:
 	CConfigTianYingOTA m_tiantingOTA;
 #endif
 
-#ifdef NEWWAYP2P
-	CConfigNEWWAYCloud m_NEWWAYCloud;
-#endif
 
 #ifdef RTMP_CLIENT
 	CConfigRTMPClient m_RTMPClient;
 #endif
 
-#ifdef ACCUMSMART
-	CConfigAccumSmartPost m_AccumSmartPost;
-#endif
 
-#ifdef PPCSP2P
-	CConfigPPCSPwd m_PPCSPwd;
-#endif
 
-#ifdef TUTK
-	CConfigTUTKPwd m_TUTKPwd;
-#endif
 
-#if defined(JIUANYS) || defined(EDMPCLOUD)
-	CConfigJiuanYsCfg m_JiuanYsCfg;
-#endif
 
-#if defined(HDMPCLOUD)
-	CConfigHdmpCfg m_HdmpCfg;
-#endif
 
 
 	CTimer m_Timer;

@@ -16,13 +16,6 @@
 #include "Configs/ConfigBase.h"
 #include "Functions/Upgrader.h"
 
-#if defined(TUTK)  //||  defined(EDMPCLOUD) 
-#include "mbedtls/rsa.h"
-#include "mbedtls/pk.h"
-#include "mbedtls/error.h"
-#include "mbedtls/ctr_drbg.h"
-#include "mbedtls/entropy.h"
-#endif
 
 
 

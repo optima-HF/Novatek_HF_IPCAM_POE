@@ -86,6 +86,9 @@ ONVIF_RET onvif_Move(Move_REQ * p_req);
 ONVIF_RET onvif_img_Stop(const char * VideoSourceToken);
 ONVIF_RET onvif_img_GetStatus(ONVIF_VideoSource * p_v_src, onvif_ImagingStatus * p_status);
 ONVIF_RET onvif_GetMoveOptions(ONVIF_VideoSource * p_v_src, onvif_MoveOptions20 * p_option);
+void onvif_img_set_defogging_pending(int mode_flag, int mode, int level_flag, float level);
+int onvif_img_get_defogging_mode(void);
+float onvif_img_get_defogging_level(void);
 
 #ifdef __cplusplus
 }

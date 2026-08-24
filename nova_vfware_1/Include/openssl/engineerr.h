@@ -59,11 +59,5 @@
 #  define ENGINE_R_UNIMPLEMENTED_PUBLIC_KEY_METHOD         101
 #  define ENGINE_R_VERSION_INCOMPATIBILITY                 145
 
-#  define ENGINE_R_SENDMSG_FAIL                            1001
-#  define ENGINE_R_RECVMSG_FAIL                            1002
-#  define ENGINE_R_INVALID_IVLEN                           1003
-#  define ENGINE_R_INVALID_TAGSIZE                         1004
-#  define ENGINE_R_UNKNOWN_PADDING_MODE                    1005 
-
 # endif
 #endif

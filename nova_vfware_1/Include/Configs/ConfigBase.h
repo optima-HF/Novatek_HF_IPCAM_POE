@@ -52,7 +52,7 @@ typedef Json::Reader CConfigReader;
 typedef TSignal2<CConfigExchange &, int &> TCONFIG_SIGNAL;
 typedef TCONFIG_SIGNAL::SigProc TCONFIG_PROC;
 
-//
+
 enum CONFIG_APPLY_RET
 {
 	CONFIG_APPLY_OK = 0,					// 
@@ -82,26 +82,26 @@ public:
 public:
 	CConfigExchange(int n, int& used, intptr_t id, TCONFIG_SIGNAL& sig);
 
-	//
+
 	void setValidity(VD_BOOL bValid);
 	VD_BOOL getValidity();
 	CONFIG_STATE getState() const;
 	void setState(CONFIG_STATE state);
 
-	//
+
 	void exchange(CConfigTable& table, CConfigKey key, int& value, int scope, int dflt, ENUM_MAP* map);
 	void exchange(CConfigTable& table, CConfigKey key, int& value, int min, int max, int dflt, ENUM_MAP* map);
 	void exchange(CConfigTable& table, CConfigKey key, short& value, short min, short max, short dflt, ENUM_MAP* map);
 	void exchange(CConfigTable& table, CConfigKey key, int& value, int min, int max, int dflt);
 	void exchange(CConfigTable& table, CConfigKey key, unsigned char& value, unsigned char min, unsigned char max, unsigned char dflt);
 
-	//
+
 	void exchange(CConfigTable& table, CConfigKey key, std::string& value, const std::string& scope, const std::string& dflt);
 	void exchange(CConfigTable& table, CConfigKey key, std::string& value, const std::string& dflt);
 	void exchange(CConfigTable& table, CConfigKey key, char* value, const char* scope, const char* dflt);
 	void exchange(CConfigTable& table, CConfigKey key, char* value, const char* dflt);
 
-	//
+
 	void exchange(CConfigTable& table, CConfigKey key, VD_BOOL& value, VD_BOOL dflt);
 
     //double zmyadd
@@ -118,43 +118,43 @@ public:
 
 
 public:
-	//
+
 	void recall(int index = -1);
 
-	//
+
 	VD_BOOL validate(int index = -1);
 
-	//
+
 	void update(int index = -1);
 
 	//CONFIG_APPLY_RET
 	int commit(const char* user = NULL, int index = -1, int retInitial = CONFIG_APPLY_DELAY_SAVE);
 
-	// 
+
 	void setTable(CConfigTable& table);
 
-	// 
+
 	void getTable(CConfigTable& table);
 
-	// 
+
 	int attach(CObject * pObj, TCONFIG_PROC pProc);
 
-	// 
+
 	int detach(CObject * pObj, TCONFIG_PROC pProc);
 
 	// commit
 	const char* getUser();
 
-	// 
+
 	int getID();
 
-	// 
+
 	void setUsed(int used);
 
-	// 
+
 	int getUsed();
 
-	// 
+
 	int getNumber();
 
 private:// 
@@ -202,31 +202,31 @@ public:
 	{
 	}
 
-	// 
+
 	inline static const T& getLatest(int index = 0)
 	{
 		return m_latest[index];
 	}
 
-	// 
+
 	inline T& getConfig(int index = 0)
 	{
 		return m_config[index];
 	}
 
-	// 
+
 	inline T& operator[](int index)
 	{
 		return m_config[index];
 	}
 
-	// 
+
 	static inline int attach(CObject * pObj, TCONFIG_PROC pProc)
 	{
 		return m_sigConfig.Attach(pObj, pProc);
 	}
 
-	// 
+
 	static inline int detach(CObject * pObj, TCONFIG_PROC pProc)
 	{
 		return m_sigConfig.Detach(pObj, pProc);

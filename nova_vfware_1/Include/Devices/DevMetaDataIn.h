@@ -12,6 +12,9 @@ class CMetaDataInManager;
 
 /*-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-*/
 
+#ifndef DEV_ALARM_META_TYPES_DEFINED
+#define DEV_ALARM_META_TYPES_DEFINED
+
 enum{
 	MD_ALARM_FALSE = 0,			//
 	MD_ALARM_TRUE,				//
@@ -25,6 +28,7 @@ enum
     VIDEO_LOST,      					//
 };
 
+#endif /* DEV_ALARM_META_TYPES_DEFINED */
 
 class CDevMetaDataIn : public CObject
 {

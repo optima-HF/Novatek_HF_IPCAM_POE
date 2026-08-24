@@ -47,21 +47,21 @@ typedef enum IRCUT_SWITCH_MODE
 
 /*****************************************************************/
 
-// 
+
 int camera_set_wb_mode(uint mode);
 
 // rgb
 int  camera_set_wb_rgb(unsigned int r, unsigned int g, unsigned int b);
 
-// 
+
 int camera_set_dnc_mode(uint mode);
 
-// 
+
 // <0>=0speeds
 // speeds16
 int camera_get_exposure_speeds(int vstd, uint *speeds);
 
-// 
+
 // 0     
 // 1~n-1 
 // n     
@@ -71,7 +71,7 @@ int camera_get_exposure_speeds(int vstd, uint *speeds);
 // value2:100us~80000usexposureValue1
 int camera_set_exposure_level(int level, uint value1, uint value2);
 
-// 
+
 // gain:0-100
 // auto_gain:0-1-gain
 int camera_set_gain(int gain, int auto_gain);
@@ -84,20 +84,20 @@ int camera_set_exposure_metering(unsigned int mode);
 
 int camera_set_exposure_time(unsigned int value);// ()
 int camera_set_slow_shutter(unsigned int enable, unsigned int value); // 
-// 
+
 // level:0-100
 int camera_set_refrence_level(int level, int bManual);
 
-// 
+
 int camera_get_refrence_level(void);
 
-// 
+
 int camera_get_luminance(void);
 
 //,>=0,<0
 int camera_get_status(int *status);
 
-//
+
 int camera_debug(char *cmd);
 
 int camera_aew_get_version(char *str);
@@ -105,13 +105,14 @@ int camera_aew_get_version(char *str);
 //WB
 void  camera_get_wb_params(void *param);
 
-//
+
 int camera_set_aperture(uint mode);
 
-//
-int camera_set_blc(uint mode);
 
-//
+int camera_set_blc(uint mode);
+int camera_set_blc_level(uint level);
+
+
 int camera_set_mirror_flip(uint mirror, uint flip);
 
 int camera_set_scene(int scene);
@@ -172,10 +173,11 @@ typedef enum {
 	CAMERA_LED_MODE_BLINK = 1,      ///< 
 	CAMERA_LED_MODE_ON = 2,         ///< 
 	CAMERA_LED_MODE_FAST_BLINK = 3, ///< 
-	CAMERA_LED_MODE_SLOW_BLINK = 4  ///< (2)
+	CAMERA_LED_MODE_SLOW_BLINK = 4, ///< (2)
+	CAMERA_LED_MODE_ALTERNATE = 5   ///< 
 } CAMERA_LED_MODE_E;
 
-///< LED, 0-, 1-, 2-, 3-, 4-(2)
+///< LED, 0-, 1-, 2-, 3-, 4-(2), 5-
 ///<  CAMERA_LED_MODE_E 
 int camera_set_led_status(uint red, uint blue);
 

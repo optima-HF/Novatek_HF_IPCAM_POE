@@ -13,12 +13,12 @@ extern "C" {
 #include <stdbool.h>
 
 
-// 
+
 #define MAIN_LOG_PATH  "/mnt/SDdir/app.log"  // SD
 #define BALUP_LOG_PATH "/var/app.log"    // 
 #define CHECK_MAIN_LOG_FILE  "/mnt/SDdir/export_log"  // SDSD
 
-// 
+
 typedef enum {
     LOG_LEVEL_DEBUG = 0,
     LOG_LEVEL_INFO,
@@ -28,7 +28,7 @@ typedef enum {
     LOG_LEVEL_CAPTURED  // 
 } LogLevel;
 
-// 
+
 typedef struct {
     FILE* log_file;          // 
     char primary_path[256];  // 
@@ -51,37 +51,37 @@ typedef struct {
     bool mutex_initialized;  // 
 } LogConfig;
 
-// 
+
 int SystemLogInit(const char* primary_log_path, const char* backup_log_path, const char* check_file_path, LogLevel min_level);
 
-// 
+
 int SystemLogDestory(void);
 
-// 
+
 void log_write_msg(LogLevel level, const char* format, ...);
 
 // /
 void log_set_console_output(bool enable);
 
-// 
+
 int log_start_capture_stdout(void);
 
-// 
+
 void log_stop_capture_stdout(void);
 
-// 
+
 int log_reopen(void);
 
-// 
+
 int log_check_primary_path(void);
 
-// 
+
 void log_set_check_interval(int seconds);
 
-// 
+
 void log_set_primary_max_size(size_t size);
 
-// 
+
 void log_set_backup_max_size(size_t size);
 
 #ifdef __cplusplus

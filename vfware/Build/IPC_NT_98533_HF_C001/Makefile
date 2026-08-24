@@ -32,7 +32,7 @@ ifndef LIBSDIR
 LIBSDIR = $(SRCROOT)/Build/$(PRODUCT_TYPE)/Libs
 endif
 
-# header search paths
+
 CFLAGS += -I$(SRCROOT)/Include
 CFLAGS += -I$(SRCROOT)/Include/RTS_SDK
 
@@ -58,12 +58,12 @@ ifeq ($(COMTRANSPIC),ON)
 	LDLIBS += $(PLATFORMDIR)/libjpeg.a
 endif
 
-# Zbar QR code library
+#Zbar
 ifeq ($(ZBARQRCODE_WIFI),ON)
 	LDLIBS += $(PLATFORMDIR)/libzbar.a
 endif
 
-# RTL8723CU Bluetooth
+#RTL8723CU
 ifeq ($(RTS_BLE_WIFI),ON)
 	LDLIBS += $(PLATFORMDIR)/libble.a
 endif
