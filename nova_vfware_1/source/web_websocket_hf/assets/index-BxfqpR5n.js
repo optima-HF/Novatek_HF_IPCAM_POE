@@ -1,1 +1,0 @@
-import{_ as e}from"./exception-base.vue_vue_type_script_setup_true_lang-kiwjLr_e.js";import{n as t,bV as n,bP as p}from"./vendor-CgIr6ybP.js";import"./index-BPhRZvco.js";import"./pinia-DYoKt5WP.js";import"./router-D2MzDwDY.js";import"./naive-ui-DONuUxyw.js";const x=t({name:"404",__name:"index",setup(r){return(m,a)=>{const o=e;return p(),n(o,{type:"404"})}}});export{x as default};

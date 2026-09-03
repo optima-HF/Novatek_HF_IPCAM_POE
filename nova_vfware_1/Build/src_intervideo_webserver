@@ -1,7 +1,0 @@
-SRCS_WEBSERVER = 	\
-	$(SRCROOT)/Intervideo/webserver/CGIHandler.cpp	\
-	$(SRCROOT)/Intervideo/webserver/WebServerManager.cpp\
-	$(SRCROOT)/Intervideo/webserver/CGISetConfigHandler.cpp\
-	$(SRCROOT)/Intervideo/webserver/WebUtil.cpp\
-	$(SRCROOT)/Intervideo/webserver/cJSON.cpp
-	

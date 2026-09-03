@@ -1,9 +1,0 @@
-&fastboot {
-	jobm {
-		ctl {
-			dbg_func = <0x00000000>;
-			ts0_num = <0>;
-			ts1_num = <0>;
-		};
-	};
-};

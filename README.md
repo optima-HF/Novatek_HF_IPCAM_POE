@@ -37,3 +37,8 @@ Firmware: `pak/FS_NT98533/pak/release/<VERINFO>/`.
 | `source_release_v1.0/` | Partial source excerpts (RTSPS, SSL, upgrade, CGI docs, etc.) |
 
 Reference: `../nova_vfware_1/` (`build_delivery.sh`, `UPLOAD.md`).
+
+## Secure Boot / OTP FAQ (for review)
+
+See `docs/secure_boot/OTP_SecureBoot_FAQ_EN.md` and `docs/secure_boot/README.md`.
+Code snippets for encapsulated OTP sources are under `docs/secure_boot/snippets/`.

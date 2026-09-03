@@ -1,4 +1,0 @@
-SRCS_websocket = 	\
-	$(SRCROOT)/Intervideo/websocket/H264Fmp4Muxer.cpp \
-	$(SRCROOT)/Intervideo/websocket/H265Fmp4Muxer.cpp \
-	$(SRCROOT)/Intervideo/websocket/WebsocketVideoMonitor.cpp 

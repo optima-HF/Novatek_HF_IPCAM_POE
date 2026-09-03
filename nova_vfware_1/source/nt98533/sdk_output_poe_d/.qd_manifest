@@ -1,8 +1,0 @@
-# synced 2026-05-25T16:07:37+08:00 from /home/share/ljx/98533/ns02501_linux_sdk/output
-u-boot.bin|/home/share/ljx/98533/ns02501_linux_sdk/output/u-boot.bin|04a5c892fbc221218c9305529c24e48a
-uImage.bin|/home/share/ljx/98533/ns02501_linux_sdk/output/uImage.bin|6949ebb9dfb535b7d8f64bc9290b341a
-nvt-evb.bin|/home/share/ljx/98533/ns02501_linux_sdk/output/nvt-evb.encrypted.bin|46c62679a8ac683b660e8b9acb33ffa1
-nvt-evb.plain.bin|/home/share/ljx/98533/ns02501_linux_sdk/output/nvt-evb.bin|4e4ff602f927ec205cb27ef60906b1ed
-loader|/home/share/new_nova/pack_fs/source/nt98533/hifocus/images/loader|c8ed00cf9b08a7e7fcc1772ee9396237
-uenv|/home/share/new_nova/pack_fs/source/nt98533/hifocus/images/uenv|4888d982f77a199748e46994b57a621c
-u-boot.dtb.restore|/home/share/new_nova/pack_fs/source/nt98533/hifocus/images/u-boot.dtb.restore|e499a41b7a85a0be0754fcf32490b23b

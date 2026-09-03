@@ -1,1 +1,0 @@
-import{n as s,o as a,e as o,bO as r,bP as n,bQ as t}from"./vendor-CgIr6ybP.js";const c={class:"h-full"},l=["src"],m=s({name:"iframe-page",__name:"[url]",props:{url:{}},setup(i){return a(()=>{}),o(()=>{}),(e,u)=>(n(),r("div",c,[t("iframe",{id:"iframePage",class:"size-full",src:e.url},null,8,l)]))}});export{m as default};

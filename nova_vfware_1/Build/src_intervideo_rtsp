@@ -1,8 +1,0 @@
-SRCS_RTSPNEW = 	\
-	$(SRCROOT)/Intervideo/Rtsp/rtspAudio.cpp	\
-	$(SRCROOT)/Intervideo/Rtsp/rtspManager.cpp\
-	$(SRCROOT)/Intervideo/Rtsp/rtspVideo.cpp\
-	$(SRCROOT)/Intervideo/Rtsp/rtspMetaData.cpp
-	
-
-	
