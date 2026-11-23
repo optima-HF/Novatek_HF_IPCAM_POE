@@ -1,0 +1,3 @@
+# H264Fmp4Muxer / H265Fmp4Muxer are inside libpak.a
+SRCS_websocket = 	\
+	$(SRCROOT)/Intervideo/websocket/WebsocketVideoMonitor.cpp

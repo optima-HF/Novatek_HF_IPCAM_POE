@@ -1,0 +1,51 @@
+SRCS_tuyap2p = 	\
+		$(SRCROOT)/Intervideo/tuya/tuya_ipc_cloud_storage.cpp \
+		$(SRCROOT)/Intervideo/tuya/tuya_ipc_doorbell.cpp \
+		$(SRCROOT)/Intervideo/tuya/tuya_ipc_dp_handler.cpp \
+		$(SRCROOT)/Intervideo/tuya/tuya_ipc_dp_utils.cpp \
+		$(SRCROOT)/Intervideo/tuya/tuya_ipc_face_detect.cpp \
+		$(SRCROOT)/Intervideo/tuya/tuya_ipc_low_power.cpp \
+		$(SRCROOT)/Intervideo/tuya/tuya_ipc_media.cpp \
+		$(SRCROOT)/Intervideo/tuya/tuya_ipc_motion_detect.cpp \
+		$(SRCROOT)/Intervideo/tuya/tuya_ipc_p2p.cpp \
+		$(SRCROOT)/Intervideo/tuya/tuya_ipc_qrcode.cpp \
+		$(SRCROOT)/Intervideo/tuya/tuya_ipc_sd.cpp \
+		$(SRCROOT)/Intervideo/tuya/tuya_ipc_sdk_upgrade.cpp \
+		$(SRCROOT)/Intervideo/tuya/tuya_ipc_system_control.cpp \
+		$(SRCROOT)/Intervideo/tuya/tuya_ipc_wifi.cpp \
+		$(SRCROOT)/Intervideo/tuya/tuya_ipc_wired.cpp \
+		$(SRCROOT)/Intervideo/tuya/tuya_fac_cmd.cpp \
+		$(SRCROOT)/Intervideo/tuya/tuya_fac_media.cpp \
+		$(SRCROOT)/Intervideo/tuya/TUYAManage.cpp \
+		$(SRCROOT)/Intervideo/tuya/TUYAMonitor.cpp \
+		$(SRCROOT)/Intervideo/tuya/TUYAPlayback.cpp \
+		$(SRCROOT)/Intervideo/tuya/TUYATalk.cpp \
+		$(SRCROOT)/Intervideo/tuya/TUYAMoblieNetworkManage.cpp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

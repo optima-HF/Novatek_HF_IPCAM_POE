@@ -1,0 +1,43 @@
+SRCS_hsdp2p = 	\
+		$(SRCROOT)/Intervideo/hsd/src/NPC_MEM_Manager.cpp   \
+		$(SRCROOT)/Intervideo/hsd/src/NPC_SYS_FuncShare.cpp \
+		$(SRCROOT)/Intervideo/hsd/src/NPC_SYS_Thread.cpp    \
+		$(SRCROOT)/Intervideo/hsd/src/NPC_TOOLS_Md5.cpp     \
+		$(SRCROOT)/Intervideo/hsd/src/NPC_UMSP_McServer.cpp \
+		$(SRCROOT)/Intervideo/hsd/src/NPC_UMSP_Server.cpp  \
+		$(SRCROOT)/Intervideo/hsd/src/NPC_UMSP_PtzDevMessage.cpp  \
+		$(SRCROOT)/Intervideo/hsd/src/NPC_UMSP_CloudStorage.cpp  \
+		$(SRCROOT)/Intervideo/hsd/NpcServer/HsdP2pCamTrans.cpp \
+		$(SRCROOT)/Intervideo/hsd/NpcServer/HsdP2pCamVideo.cpp\
+		$(SRCROOT)/Intervideo/hsd/NpcServer/HsdP2pCamRecord.cpp\
+		$(SRCROOT)/Intervideo/hsd/NpcServer/HsdP2pCamAudio.cpp\
+		$(SRCROOT)/Intervideo/hsd/src/NPC_UMSP_HttpAPI.cpp \
+		$(SRCROOT)/Intervideo/webserver/cJSON.cpp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

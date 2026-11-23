@@ -1,0 +1,12 @@
+SRCS_edmp = \
+	$(SRCROOT)/Intervideo/edmp/edmp_sys.cpp  \
+	$(SRCROOT)/Intervideo/edmp/edmp_manager.cpp  
+	
+	
+	
+	
+      
+
+
+
+

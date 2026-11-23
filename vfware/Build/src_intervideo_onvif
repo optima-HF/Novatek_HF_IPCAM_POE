@@ -1,0 +1,2 @@
+# ONVIF sources are inside libpak.a; keep macros via Modules.mak
+SRCS_onvif =

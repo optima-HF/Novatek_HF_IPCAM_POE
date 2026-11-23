@@ -1,0 +1,24 @@
+# Customer package: only open cpp are listed here.
+# Closed objects are linked from Platform/$(PRODUCT_TYPE)/libpak.a
+
+SRCS_sys =
+
+SRCS_dev =
+
+SRCS_fun =
+
+SRCS_net =
+
+SRCS_config =
+
+SRCS_Rtsp =
+
+SRCS_sdk =
+
+SRCS_goahead =
+
+SRCS_InterVideo = $(SRCROOT)/Intervideo/InterVideo.cpp
+
+SRCS_gbl = \
+		$(SRCROOT)/Main/Main.cpp \
+		$(SRCROOT)/Intervideo/Functions/JiMiMobileNetworkManageThread.cpp

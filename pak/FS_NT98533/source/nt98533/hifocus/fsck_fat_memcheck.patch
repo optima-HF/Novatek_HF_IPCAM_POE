@@ -1,0 +1,70 @@
+--- a/src/fat.c	2017-01-22 11:50:09.000000000 +0800
++++ b/src/fat.c	2026-11-11 00:33:16.008756500 +0800
+@@ -35,6 +35,45 @@
+ #include "check.h"
+ #include "fat.h"
+ 
++/* Exit code when the FAT does not fit in RAM; the FAT and directories have not been touched yet. */
++#define FSCK_EXIT_NOMEM 8
++
++/* On a 52MB board an OOM inside fsck starves the watchdog feeder, so refuse up front instead.
++ * FSCK_FAT_MEM_RESERVE_KB (default 6144) is what must stay free for the rest of the system. */
++static void check_fat_memory(uint32_t alloc_size, uint32_t total_num_clusters)
++{
++    FILE *fp = fopen("/proc/meminfo", "r");
++    char line[128];
++    unsigned long avail_kb = 0;
++    unsigned long long need_kb, reserve_kb = 6144;
++    const char *env = getenv("FSCK_FAT_MEM_RESERVE_KB");
++
++    if (!fp)
++	return;
++    while (fgets(line, sizeof(line), fp))
++	if (sscanf(line, "MemAvailable: %lu kB", &avail_kb) == 1)
++	    break;
++    fclose(fp);
++    if (!avail_kb)
++	return;
++    if (env && *env)
++	reserve_kb = strtoull(env, NULL, 10);
++
++    /* peak: both FAT copies while comparing them, then FAT + cluster_owner; 2MB for directory entries */
++    {
++	unsigned long long owner = (unsigned long long)total_num_clusters * sizeof(DOS_FILE *);
++	unsigned long long peak = (owner > alloc_size) ? alloc_size + owner : 2ULL * alloc_size;
++	need_kb = peak / 1024 + 2048;
++    }
++
++    printf("FAT %lu KB, need ~%llu KB, MemAvailable %lu KB, reserve %llu KB\n",
++	   (unsigned long)(alloc_size / 1024), need_kb, avail_kb, reserve_kb);
++    if (need_kb + reserve_kb > avail_kb) {
++	printf("Not enough memory to check this file system, skipped.\n");
++	exit(FSCK_EXIT_NOMEM);
++    }
++}
++
+ /**
+  * Fetch the FAT entry for a specified cluster.
+  *
+@@ -109,6 +148,7 @@
+ 	     * casing the last entry in get_fat() */
+ 	    alloc_size = (total_num_clusters * 12 + 23) / 24 * 3;
+ 
++    check_fat_memory(alloc_size, total_num_clusters);
+     first = alloc(alloc_size);
+     fs_read(fs->fat_start, eff_size, first);
+     if (fs->nfats > 1) {
+--- a/src/fsck.fat.c	2016-05-10 18:58:39.000000000 +0900
++++ b/src/fsck.fat.c	2026-11-11 00:34:05.150508965 +0800
+@@ -120,9 +120,10 @@
+ 	case 'a':
+ 	case 'p':
+ 	case 'y':
++	    /* no implied salvage (-f): orphan chains on a recorder card are torn video, and reclaim_file()
++	     * needs another 4 bytes per cluster on top of the FAT */
+ 	    rw = 1;
+ 	    interactive = 0;
+-	    salvage_files = 1;
+ 	    break;
+ 	case 'b':
+ 	    rw = 0;

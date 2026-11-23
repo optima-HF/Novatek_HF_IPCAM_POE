@@ -1,0 +1,12 @@
+SRCS_hdmp = \
+	$(SRCROOT)/Intervideo/hdmp/hdmp_sys.cpp  \
+	$(SRCROOT)/Intervideo/hdmp/hdmp_manager.cpp  
+	
+	
+	
+	
+      
+
+
+
+

@@ -1,0 +1,14 @@
+SRCS_tutk = \
+	$(SRCROOT)/Intervideo/tutk/tutk_manager.cpp \
+	$(SRCROOT)/Intervideo/tutk/tutk_video_live.cpp \
+	$(SRCROOT)/Intervideo/tutk/tutk_playback.cpp \
+	$(SRCROOT)/Intervideo/tutk/tutk_push_msg.cpp
+	
+	
+	
+	
+      
+
+
+
+

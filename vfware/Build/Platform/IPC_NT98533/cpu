@@ -1,0 +1,223 @@
+############################################################################
+#
+# Makefile for NVS_HI
+#
+# arm-uclinux-elf-gcc version 3.4.3
+#
+############################################################################
+CROSS = arm-ca32-linux-uclibcgnueabihf-
+#CPP	=	@echo " g++ $@"; $(CROSS)g++
+#CC	=	@echo " gcc $@"; $(CROSS)gcc
+#LD	=	@echo " ld  $@"; $(CROSS)ld
+#AR  = @echo " ar  $@"; $(CROSS)ar
+#STRIP	=	@echo " strip $@"; $(CROSS)strip
+
+CPP	=$(CROSS)g++
+CC	=$(CROSS)gcc
+LD	=$(CROSS)ld
+AR  =$(CROSS)ar
+STRIP = $(CROSS)strip
+
+CFLAGS += -DPLAT_RTS3917N  -z noexecstack -pie
+
+#
+CFLAGS += -DLAMP_SOURCE_MODE
+
+COMPILEOPT=-static
+COMLIBSDIR=$(PLATFORMDIR)
+
+COMLIBS +=	\
+		$(COMLIBSDIR)/libNetIO.a\
+		$(COMLIBSDIR)/libzzip.a	\
+		$(COMLIBSDIR)/libz.a	\
+		$(COMLIBSDIR)/libjson.a		\
+		$(COMLIBSDIR)/libweb.a	      \
+		$(COMLIBSDIR)/libsafec.a \
+		$(COMLIBSDIR)/libfaac.a
+
+
+		
+COMLIBS +=	\
+		$(COMLIBSDIR)/libez_libs.a	\
+		$(COMLIBSDIR)/libWFS.a  \
+		$(COMLIBSDIR)/libhttpxml.a\
+		$(COMLIBSDIR)/libSearchCli.a
+
+ifeq ($(JIUANYSCLOUD),ON)
+	test_nolib=""
+else ifeq ($(EDMPCLOUD),ON)
+	test_nolib=""
+else ifeq ($(TUTK),ON)
+	test_nolib=""
+else
+COMLIBS +=$(COMLIBSDIR)/libVDtinyRFC.a
+endif
+	
+ifeq ($(USEOPENSSL),ON)
+	ifeq ($(HDMPCLOUD),ON)
+		COMLIBS +=	\
+				$(COMLIBSDIR)/libssl.a \
+				$(COMLIBSDIR)/libcrypto.a
+	else
+		COMLIBS +=	\
+				$(COMLIBSDIR)/libssl.a \
+				$(COMLIBSDIR)/libcrypto.a
+	endif
+endif
+
+ifeq ($(STQC_CRYPTO),ON)
+	ifeq ($(HDMPCLOUD),ON)
+		COMLIBS +=	\
+				$(COMLIBSDIR)/libssl.a \
+				$(COMLIBSDIR)/libcrypto.a
+	else
+		COMLIBS +=	\
+				$(COMLIBSDIR)/libssl.a \
+				$(COMLIBSDIR)/libcrypto.a
+	endif
+endif
+
+ifeq ($(JIUANYSCLOUD),ON)
+	test_nolib=""
+else ifeq ($(EDMPCLOUD),ON)
+	test_nolib=""
+else ifeq ($(TUTK),ON)
+	test_nolib=""
+else	
+COMLIBS +=	\
+		$(COMLIBSDIR)/libMatrixSSL.a
+
+ifeq ($(USEMBDETLS),ON)
+COMLIBS +=	\
+		$(COMLIBSDIR)/libCsmtp_hi_mbedtls.a 
+
+else	
+COMLIBS +=	\
+		$(COMLIBSDIR)/libCsmtp_hi.a 
+
+		ifeq ($(HDMPCLOUD),ON)
+			COMLIBS +=	\
+					$(COMLIBSDIR)/libssl.a \
+					$(COMLIBSDIR)/libcrypto.a
+		else
+			COMLIBS +=	\
+					$(COMLIBSDIR)/libssl.a \
+					$(COMLIBSDIR)/libcrypto.a
+		endif
+endif
+endif
+
+ifeq ($(HSDP2P),ON)
+COMLIBS += $(COMLIBSDIR)/HSD_SDK/libdevumspsdk.a
+COMLIBS += $(COMLIBSDIR)/libcurl.a \
+	$(COMLIBSDIR)/libssl.so \
+	$(COMLIBSDIR)/libcrypto.so
+endif
+ifeq ($(HSDP2PCLOUDSTORAGE),ON)
+COMLIBS += $(COMLIBSDIR)/HSD_SDK/libdevhlspsdk.a \
+		$(COMLIBSDIR)/HSD_SDK/libdevcloudsdk.a \
+		$(COMLIBSDIR)/HSD_SDK/libdevencsdk.a
+endif	
+	
+ifeq ($(JIUANYSCLOUD),ON)
+COMLIBS += $(COMLIBSDIR)/JIUAN_YS_SDK/libjiuanys.a
+endif
+	
+#Zbar
+ifeq ($(ZBARQRCODE_WIFI),ON)
+COMLIBS += \
+		$(COMLIBSDIR)/libcharset.a	\
+		$(COMLIBSDIR)/libiconv.a \
+		$(COMLIBSDIR)/libjpeg.a	 \
+		$(COMLIBSDIR)/libzbar.a 
+endif
+
+#RTL8723CU
+ifeq ($(RTS_BLE_WIFI),ON)
+COMLIBS += $(COMLIBSDIR)/libble.a
+endif
+
+ifeq ($(NEWWEB),ON)
+	COMLIBS += \
+		$(COMLIBSDIR)/libmpr.a\
+		$(COMLIBSDIR)/libhttp.a\
+		$(COMLIBSDIR)/libappweb.a\
+		$(COMLIBSDIR)/libpcre.a 
+	
+		
+	ifeq ($(EDMPCLOUD),ON)
+		COMLIBS +=$(COMLIBSDIR)/libmpr-mbedtls_hdmp.a
+	else ifeq ($(TUTK),ON)
+		COMLIBS +=$(COMLIBSDIR)/libmpr-openssl.a
+	else ifeq ($(HDMPCLOUD),ON)
+		COMLIBS +=$(COMLIBSDIR)/libmpr-mbedtls_hdmp.a
+	else
+		COMLIBS += $(COMLIBSDIR)/libssl.a \
+			$(COMLIBSDIR)/libcrypto.a\
+			$(COMLIBSDIR)/libwebsockets.a\
+			$(COMLIBSDIR)/libmpr-openssl.a
+	endif
+endif
+
+ifeq ($(EDMPCLOUD),ON)
+COMLIBS += \
+		$(COMLIBSDIR)/EDMP_SDK/libEDMPSDK.a \
+		$(COMLIBSDIR)/libssl.a \
+		$(COMLIBSDIR)/libcrypto.a
+endif
+
+ifeq ($(TUTK),ON)
+COMLIBS += \
+		$(COMLIBSDIR)/tutk/libAVAPIs.a \
+		$(COMLIBSDIR)/tutk/libcrypto_tutk.a \
+		$(COMLIBSDIR)/tutk/libcurl_tutk.a \
+		$(COMLIBSDIR)/tutk/libIOTCAPIs.a \
+		$(COMLIBSDIR)/tutk/libjson-c_tutk.a \
+		$(COMLIBSDIR)/tutk/libP2PTunnelAPIs.a \
+		$(COMLIBSDIR)/tutk/libRDTAPIs.a \
+		$(COMLIBSDIR)/tutk/libssl_tutk.a \
+		$(COMLIBSDIR)/tutk/libTUTKGlobalAPIs.a \
+		$(COMLIBSDIR)/tutk/mbedtls/libmbedcrypto.a \
+		$(COMLIBSDIR)/libssl.so \
+		$(COMLIBSDIR)/libcrypto.so
+endif
+
+ifeq ($(LIBCURL),ON)
+COMLIBS += \
+		$(COMLIBSDIR)/libcurl.a
+endif
+
+ifeq  ($(RTSPSSL_ENABLED),ON)
+COMLIBS += \
+		$(COMLIBSDIR)/libopenssl_api.a
+endif
+
+ifeq  ($(RTMP_ENABLE),ON)
+	COMLIBS +=$(COMLIBSDIR)/libfaac.a
+ifeq  ($(RTMPS_ENABLE),ON)
+ifeq  ($(USEOPENSSL),ON)
+	COMLIBS +=$(COMLIBSDIR)/librtmp_openssl.a
+else ifeq ($(USEMBDETLS),ON)
+	COMLIBS +=$(COMLIBSDIR)/librtmp_mbedtls.a
+else
+	COMLIBS += $(COMLIBSDIR)/librtmp.a
+endif	#USEOPENSSL	
+else
+	COMLIBS += $(COMLIBSDIR)/librtmp.a
+endif #RTMPS_ENABLE
+endif  #RTMP_ENABLE
+
+ifeq ($(HDMPCLOUD),ON)
+COMLIBS += \
+		$(COMLIBSDIR)/HDMP_SDK/libEDMPSDK.a 
+endif
+
+#SNMP
+ifeq ($(SNMP_ENABLED),ON)
+COMLIBS += \
+	$(COMLIBSDIR)/net-snmp/libnetsnmpmibs.a \
+	$(COMLIBSDIR)/net-snmp/libnetsnmpagent.a \
+	$(COMLIBSDIR)/net-snmp/libnetsnmphelpers.a \
+	$(COMLIBSDIR)/net-snmp/libnetsnmptrapd.a \
+	$(COMLIBSDIR)/net-snmp/libnetsnmp.a
+endif
