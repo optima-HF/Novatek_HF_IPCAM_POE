@@ -671,6 +671,10 @@ void CChallenger::Initialize(int argc, char * argv[])
 			SystemShell("cp /var/web.crt /var/web.key /mnt/mtd/");
 		}
 	#endif
+	if (access("/bin/enc_key.key", F_OK) == 0)
+	{
+		aes_decrypt_file("/bin/enc_key.key", "/var/key.key", NULL,NULL);
+	}
 
 #endif /*EDMPCLOUD*/
 #endif /*WEBSOCKET_SERVER*/

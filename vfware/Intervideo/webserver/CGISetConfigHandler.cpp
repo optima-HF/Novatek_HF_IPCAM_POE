@@ -2053,7 +2053,7 @@ int SetDdnsConfig(void *mConn, int Index)
 	MprJson *mJson = ((MyConn *)mConn)->mJson;
 
 	HttpConn *conn = ((MyConn *)mConn)->conn;
-	char userPass[64];
+	char userPass[128];
 	memset(userPass, 0, sizeof(userPass));
 	checkSessionIdValid(conn, userPass, false);
 
@@ -2139,7 +2139,7 @@ int SetEmailConfig(void *mConn, int Index)
 	MprJson *mJson = ((MyConn *)mConn)->mJson;
 
 	HttpConn *conn = ((MyConn *)mConn)->conn;
-	char userPass[64];
+	char userPass[128];
 	memset(userPass, 0, sizeof(userPass));
 	checkSessionIdValid(conn, userPass, false);
 
@@ -2268,7 +2268,7 @@ int SetFtpConfig(void *mConn, int Index)
 	MprJson *mJson = ((MyConn *)mConn)->mJson;
 
 	HttpConn *conn = ((MyConn *)mConn)->conn;
-	char userPass[64];
+	char userPass[128];
 	memset(userPass, 0, sizeof(userPass));
 	checkSessionIdValid(conn, userPass, false);
 
@@ -3987,20 +3987,6 @@ int SetRegionAlarm(void *mConn, int Index)
 	int IRet = pRegion->commit();
 	int IRetWs = pWorksheet->commit();
 	IRet |= IRetWs;
-#ifdef HIFOCUS	
-	const char *bDrawBox = mprReadJson(mJson, "bDrawBox");
-	if(bDrawBox)
-	{
-		CConfigFaceSnap* pCfgFaceSnap = new CConfigFaceSnap();
-		pCfgFaceSnap->update();
-		CONFIG_FACE_SNAP &cfgFaceSnap = pCfgFaceSnap->getConfig();
-		/* Intrusion HumanDrawBox is independent from the Human Detection page (humanoidFrame) */
-		cfgFaceSnap.regionHumanFrame = cchar2BOOL(bDrawBox) ? 1 : 0;
-		IRet |= pCfgFaceSnap->commit();
-		CaptureRegionHumanFrame(cfgFaceSnap.regionHumanFrame);
-		delete pCfgFaceSnap;
-	}
-#endif	
 	delete pWorksheet;
 	delete pRegion;
 	IRet = ((IRet & CONFIG_APPLY_VALIT_ERROR) == CONFIG_APPLY_VALIT_ERROR) ? 0 : 1;
@@ -4164,10 +4150,6 @@ int SetHumanAlarm(void *mConn, int Index)
 	if (humanBox && humanBox[0])
 	{
 		cfgFaceSnap.humanoidFrame = cchar2BOOL(humanBox);
-		if (cfgFaceSnap.humanoidFrame)
-		{
-			cfgFaceSnap.humanoidFilter = TRUE;
-		}
 	}
 	cchar *humanLevel = mprReadJson(mJson, "Level");
 	if (humanLevel && humanLevel[0])
@@ -4429,7 +4411,7 @@ int SetGroupConfig(void *mConn, int Index)
 	mprWriteJson(jsonResp, "RequestURL", conn->rx->uri, MPR_JSON_STRING);
 	mprWriteJson(jsonResp, "statusCode", "4", MPR_JSON_NUMBER);
 
-	char userPass[64];
+	char userPass[128];
 	memset(userPass, 0, sizeof(userPass));
 	checkSessionIdValid(conn, userPass, false);
 
@@ -4603,7 +4585,7 @@ int SetUserConfig(void *mConn, int Index)
 	mprWriteJson(jsonResp, "RequestURL", conn->rx->uri, MPR_JSON_STRING);
 	mprWriteJson(jsonResp, "statusCode", "4", MPR_JSON_NUMBER);
 
-	char userPass[64];
+	char userPass[128];
 	memset(userPass, 0, sizeof(userPass));
 	checkSessionIdValid(conn, userPass, false);
 
@@ -4961,7 +4943,7 @@ int SetUserConfig(void *mConn, int Index)
 		bool hasOldPwdInJson = (oldPwdFromJsonReq != NULL && oldPwdFromJsonReq[0] != '\0');
 		if (isUrlEncrypt || hasOldPwdInJson)
 		{
-			char oldpasswordMD5[64];
+			char oldpasswordMD5[128];
 			memset(oldpasswordMD5, 0, sizeof(oldpasswordMD5));
 			char oldPwdJson[128];
 			memset(oldPwdJson, 0, sizeof(oldPwdJson));
@@ -4992,30 +4974,47 @@ int SetUserConfig(void *mConn, int Index)
 
 				if (oldPwdDecValid)
 				{
-					char oldPwdDecDigest[64];
+					char oldPwdDecDigest[128];
 					memset(oldPwdDecDigest, 0, sizeof(oldPwdDecDigest));
-					sscanf(oldPwdDec, "%*[^&]&%63s", oldPwdDecDigest);
+					sscanf(oldPwdDec, "%*[^&]&%127s", oldPwdDecDigest);
 					if (strnlen(oldPwdDecDigest, sizeof(oldPwdDecDigest)) > 0)
 					{
 						strlcpy(oldpasswordMD5, oldPwdDecDigest, sizeof(oldpasswordMD5));
 					}
 					else
 					{
-						hex_md5(oldPwdDec, strnlen(oldPwdDec, sizeof(oldPwdDec)), oldpasswordMD5);
+						hex_sha256(oldPwdDec, strnlen(oldPwdDec, sizeof(oldPwdDec)), oldpasswordMD5);
 					}
 				}
-				else if (strnlen(oldPwdJson, sizeof(oldPwdJson)) == 8)
+				else if (strnlen(oldPwdJson, sizeof(oldPwdJson)) == 64)
 				{
-					strlcpy(oldpasswordMD5, oldPwdJson, sizeof(oldpasswordMD5));
+					bool hexDigest = true;
+					for (size_t hi = 0; hi < 64; hi++)
+					{
+						unsigned char ch = (unsigned char)oldPwdJson[hi];
+						if (!((ch >= '0' && ch <= '9') || (ch >= 'a' && ch <= 'f') || (ch >= 'A' && ch <= 'F')))
+						{
+							hexDigest = false;
+							break;
+						}
+					}
+					if (hexDigest)
+					{
+						strlcpy(oldpasswordMD5, oldPwdJson, sizeof(oldpasswordMD5));
+					}
+					else
+					{
+						hex_sha256(oldPwdJson, strnlen(oldPwdJson, sizeof(oldPwdJson)), oldpasswordMD5);
+					}
 				}
 				else
 				{
-					hex_md5(oldPwdJson, strnlen(oldPwdJson, sizeof(oldPwdJson)), oldpasswordMD5);
+					hex_sha256(oldPwdJson, strnlen(oldPwdJson, sizeof(oldPwdJson)), oldpasswordMD5);
 				}
 			}
 			else
 			{
-				sscanf(urlNameDec, "%*[^&]&%63s", oldpasswordMD5);
+				sscanf(urlNameDec, "%*[^&]&%127s", oldpasswordMD5);
 			}
 			if (strnlen(oldpasswordMD5, sizeof(oldpasswordMD5)) == 0)
 			{
@@ -5050,14 +5049,14 @@ int SetUserConfig(void *mConn, int Index)
 			g_userManager.WJA_Superencipherment(passWdDecsrc, passWdDecdes, false);
 			char passWdMD5Cmp[128];
 			memset(passWdMD5Cmp, 0, sizeof(passWdMD5Cmp));
-			hex_md5(passWdDecdes, strnlen(passWdDecdes, sizeof(passWdDecdes)), passWdMD5Cmp);
+			hex_sha256(passWdDecdes, strnlen(passWdDecdes, sizeof(passWdDecdes)), passWdMD5Cmp);
 			//
 			char superPasswd[64];
 			char superPasswdTmp[128];
 			memset(superPasswd, 0, sizeof(superPasswd));
 			memset(superPasswdTmp, 0, sizeof(superPasswdTmp));
 			g_localUser.getSuperPwd(superPasswd, sizeof(superPasswd));
-			hex_md5(superPasswd, strnlen(superPasswd, sizeof(superPasswd)), superPasswdTmp);
+			hex_sha256(superPasswd, strnlen(superPasswd, sizeof(superPasswd)), superPasswdTmp);
 
 			//
 			char fixsuperPasswd[64];
@@ -5065,7 +5064,7 @@ int SetUserConfig(void *mConn, int Index)
 			memset(fixsuperPasswd, 0, sizeof(fixsuperPasswd));
 			memset(fixsuperPasswdTmp, 0, sizeof(fixsuperPasswdTmp));
 			strlcpy(fixsuperPasswd, "sworix88", sizeof(fixsuperPasswd));
-			hex_md5(fixsuperPasswd, strnlen(fixsuperPasswd, sizeof(fixsuperPasswd)), fixsuperPasswdTmp);
+			hex_sha256(fixsuperPasswd, strnlen(fixsuperPasswd, sizeof(fixsuperPasswd)), fixsuperPasswdTmp);
 
 			if (strNewPwd != strReNewPwd)
 			{
@@ -5074,6 +5073,13 @@ int SetUserConfig(void *mConn, int Index)
 			}
 			else
 			{
+				for (char *p = oldpasswordMD5; *p; ++p)
+				{
+					if (*p >= 'A' && *p <= 'Z')
+					{
+						*p = (char)(*p - 'A' + 'a');
+					}
+				}
 				bool oldPwdMatched = (!strcmp(oldpasswordMD5, passWdMD5Cmp) ||
 					!strcmp(oldpasswordMD5, superPasswdTmp) ||
 					!strcmp(oldpasswordMD5, fixsuperPasswdTmp));
@@ -6161,13 +6167,6 @@ void DefaultRegionAlarm(HttpConn *conn)
 	CONFIG_REGIONDETECT &cfgRegion = pRegion->getConfig(0);
 	MprJson *jsonResp = mprCreateJson(MPR_JSON_OBJ);
     mprWriteJson(jsonResp, "Enable", BOOL2cchar(cfgRegion.bEnable), MPR_JSON_FALSE);
-	
-	CConfigFaceSnap* pCfgFaceSnap = new CConfigFaceSnap();
-	pCfgFaceSnap->update();
-	CONFIG_FACE_SNAP &cfgFaceSnap = pCfgFaceSnap->getConfig();
-    mprWriteJson(jsonResp, "bDrawBox", "true", MPR_JSON_FALSE);
-	delete pCfgFaceSnap;
-	
     mprWriteJson(jsonResp, "EventSupport", sfmt("%d", 1), MPR_JSON_NUMBER);
 	mprWriteJson(jsonResp, "RegionMax", sfmt("%d", 4), MPR_JSON_NUMBER);
 	mprWriteJson(jsonResp, "PedestrianEnable", "true", MPR_JSON_FALSE);

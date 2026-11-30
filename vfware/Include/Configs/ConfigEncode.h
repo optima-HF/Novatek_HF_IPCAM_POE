@@ -7,13 +7,13 @@
 //#define ENCODE_MAX_BITRATE 7200 //720030
 //LE0 20150205 8k 32M
 // Main stream: all resolutions allow up to 7168kbps (H.264/H.265).
-// 6MP(3200x1800) factory default remains 5120kbps; other resolutions keep their own defaults.
+// 6MP(3200x1800) factory default: H.264 7168kbps, H.265 5120kbps; other resolutions keep their own defaults.
 #define ENCODE_MAX_BITRATE 7168
 #define ENCODE_MAX_BITRATE_DFT 7168
 #define ENCODE_MAX_BITRATE_6M 7168
 
 #define ENCODE_DFT_BITRATE_6M 5120
-#define ENCODE_DFT_BITRATE_6M_H264 6144
+#define ENCODE_DFT_BITRATE_6M_H264 7168
 
 #define ENCODE_DFT_BITRATE 512
 

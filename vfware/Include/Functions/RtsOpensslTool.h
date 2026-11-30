@@ -145,6 +145,7 @@ private:
 #include "mbedtls/mbedtls_config.h"
 #include "mbedtls/x509.h"
 #include "mbedtls/x509_crt.h"
+#include "mbedtls/x509_csr.h"
 #include "mbedtls/pk.h"
 #include "mbedtls/entropy.h"
 #include "mbedtls/ctr_drbg.h"
@@ -232,6 +233,17 @@ public:
     int aes_encrypt_decrypt_file(char* filepath, int mode);
     int encrypt_video_frame(bool loop, unsigned char* buf, unsigned int size);
     int decrypt_video_frame(bool loop, unsigned char* buf, unsigned int size);
+
+    /*! Account password field: AES-256-GCM + Base64, with "GCM:" prefix.
+     *  Blob is 12-byte IV + ciphertext + 16-byte tag. If GCM fails, falls back to AES-256-CBC with "AES:".
+     *  Video/file stay on encrypt()/decrypt() CBC.
+     *  \return length of out (excluding NUL) on success, <0 on failure
+     */
+    int encrypt_password_to_aes_b64(const char* plain, char* out, int outCap);
+    /*! Decrypt password stored as "GCM:" + Base64, or legacy "AES:" + Base64 (AES-256-CBC).
+     *  \return length of plaintext on success, <0 on failure
+     */
+    int decrypt_password_from_aes_b64(const char* in, char* out, int outCap);
 };
 
 #define g_RtsCryptoTool (*CRtsCryptoTool::instance())

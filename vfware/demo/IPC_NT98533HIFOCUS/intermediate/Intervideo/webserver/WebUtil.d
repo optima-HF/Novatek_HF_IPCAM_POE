@@ -1,4 +1,18 @@
  ../../demo/IPC_NT98533HIFOCUS/intermediate/Intervideo/webserver/WebUtil.o: ../../Intervideo/webserver/WebUtil.cpp \
+ ../../Include/openssl/evp.h ../../Include/openssl/macros.h \
+ ../../Include/openssl/opensslconf.h \
+ ../../Include/openssl/configuration.h ../../Include/openssl/opensslv.h \
+ ../../Include/openssl/types.h ../../Include/openssl/e_os2.h \
+ ../../Include/openssl/safestack.h ../../Include/openssl/stack.h \
+ ../../Include/openssl/core.h ../../Include/openssl/core_dispatch.h \
+ ../../Include/openssl/indicator.h ../../Include/openssl/params.h \
+ ../../Include/openssl/bn.h ../../Include/openssl/crypto.h \
+ ../../Include/openssl/cryptoerr.h ../../Include/openssl/symhacks.h \
+ ../../Include/openssl/cryptoerr_legacy.h ../../Include/openssl/bnerr.h \
+ ../../Include/openssl/bio.h ../../Include/openssl/bioerr.h \
+ ../../Include/openssl/evperr.h ../../Include/openssl/objects.h \
+ ../../Include/openssl/obj_mac.h ../../Include/openssl/asn1.h \
+ ../../Include/openssl/asn1err.h ../../Include/openssl/objectserr.h \
  ../../Include/Intervideo/webserver/WebUtil.h \
  ../../Include/Configs/ConfigVideoWidget.h \
  ../../Include/Configs/ConfigBase.h ../../Include/MultiTask/Guard.h \

@@ -55,6 +55,7 @@ typedef struct tagEVENT_HANDLER
 	VD_BOOL	bPtzEn;					/*!<  */
 	VD_BOOL	bTip;					/*!<  */	
 	VD_BOOL	bMail;					/*!<  */	
+	VD_BOOL	bAttachPicEn;			/*!<  */
 	VD_BOOL	bMessage;				/*!<  */	
 	VD_BOOL	bBeep;					/*!<  */	
 	VD_BOOL	bVoice;					/*!<  */		

@@ -562,7 +562,6 @@ int CaptureHumanDetectCreate(int channel);
 int CaptureHumanTrack(int enable);
 
 int CaptureHumanFrame(int enable);
-int CaptureRegionHumanFrame(int enable);
 
 int CaptureHumanFilter(int enable);
 int CaptureHumanDetectSetRule(int level, const unsigned int *region, int rows);

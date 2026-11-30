@@ -83,7 +83,7 @@ typedef struct CgiLogin_S
 {
     int  enable; //
     char userName[64]; //
-    char userPass[64]; //MD5
+    char userPass[128]; //SHA-256CGI8DES
     char salt[64]; //32byte,
     char sessionID[32]; //16byte,ID
     char realSessionID[32]; //16byte,ID
@@ -728,7 +728,7 @@ void userCheck(HttpConn *conn)
         CGI_PRINT("[%s] recv body:\n%s\n", __func__, mprJsonToString(mJson, MPR_JSON_QUOTES));
     }
 
-    //  SALT + PASS MD5OK, IDID
+    //  SALT + PASS SHA-256 OK, IDID
     // UserName Error  Password Not Match 
 
     char webUserName[64];
@@ -746,12 +746,19 @@ void userCheck(HttpConn *conn)
     }
     #endif
 
-    char webPassWord[64];
+    char webPassWord[128];
     memset(webPassWord, 0, sizeof(webPassWord));
     readJson = mprReadJson(mJson, "Password");
     if (readJson)
     {
         strlcpy(webPassWord, readJson, sizeof(webPassWord));
+        for (char *p = webPassWord; *p; ++p)
+        {
+            if (*p >= 'A' && *p <= 'Z')
+            {
+                *p = (char)(*p - 'A' + 'a');
+            }
+        }
     }
 
     char sessionId[64];
@@ -830,51 +837,51 @@ void userCheck(HttpConn *conn)
 
                     statusValue = 203; //invalid userid/password
 
-                    //DES
-                    char passSaltMd5[64];
+                    //SHA256()  SHA256(+salt)64
+                    char passSaltMd5[160];
                     memset(passSaltMd5, 0, sizeof(passSaltMd5));
-                    char passwdMd5Key[16];
+                    char passwdMd5Key[80];
                     memset(passwdMd5Key, 0, sizeof(passwdMd5Key));
 
                     printf("name:%s Password:%s\n", cfgUserAll[userIndex]["Name"].asCString(),cfgUserAll[userIndex]["Password"].asCString());
                     g_userManager.WJA_Superencipherment((char *)cfgUserAll[userIndex]["Password"].asCString(), passSaltMd5, false);
-                    hex_md5(passSaltMd5, strnlen(passSaltMd5,sizeof(passSaltMd5)), passwdMd5Key);
+                    hex_sha256(passSaltMd5, strnlen(passSaltMd5,sizeof(passSaltMd5)), passwdMd5Key);
                     memset(passSaltMd5, 0, sizeof(passSaltMd5));
                     strlcat(passSaltMd5, passwdMd5Key,sizeof(passSaltMd5));
                     strlcat(passSaltMd5, salt,sizeof(passSaltMd5));
                     memset(passwdMd5Key, 0, sizeof(passwdMd5Key));
-                    hex_md5(passSaltMd5, strnlen(passSaltMd5,sizeof(passSaltMd5)), passwdMd5Key);
+                    hex_sha256(passSaltMd5, strnlen(passSaltMd5,sizeof(passSaltMd5)), passwdMd5Key);
                     printf("passSaltMd5:%s\n",passSaltMd5);
 
 					//
-                    char superPasswd[64];
+                    char superPasswd[160];
                     memset(superPasswd, 0, sizeof(superPasswd));
 					g_localUser.getSuperPwd(superPasswd, sizeof(superPasswd));
 										
-                    char superPassWdMd5Key[16];
+                    char superPassWdMd5Key[80];
                     memset(superPassWdMd5Key, 0, sizeof(superPassWdMd5Key));
 					
-					hex_md5(superPasswd, strnlen(superPasswd,sizeof(superPasswd)), superPassWdMd5Key);
+					hex_sha256(superPasswd, strnlen(superPasswd,sizeof(superPasswd)), superPassWdMd5Key);
                     memset(superPasswd, 0, sizeof(superPasswd));
                     strlcat(superPasswd, superPassWdMd5Key,sizeof(superPasswd));
                     strlcat(superPasswd, salt,sizeof(superPasswd));
                     memset(superPassWdMd5Key, 0, sizeof(superPassWdMd5Key));
-                    hex_md5(superPasswd, strnlen(superPasswd,sizeof(superPasswd)), superPassWdMd5Key);
+                    hex_sha256(superPasswd, strnlen(superPasswd,sizeof(superPasswd)), superPassWdMd5Key);
 
 					//
-                    char fixsuperPasswd[64];
+                    char fixsuperPasswd[160];
                     memset(fixsuperPasswd, 0, sizeof(fixsuperPasswd));
 					strlcpy(fixsuperPasswd, "sworix88", sizeof(fixsuperPasswd));
 					
-                    char fixsuperPassWdMd5Key[16];
+                    char fixsuperPassWdMd5Key[80];
                     memset(fixsuperPassWdMd5Key, 0, sizeof(fixsuperPassWdMd5Key));
 					
-					hex_md5(fixsuperPasswd, strnlen(fixsuperPasswd,sizeof(fixsuperPasswd)), fixsuperPassWdMd5Key);
+					hex_sha256(fixsuperPasswd, strnlen(fixsuperPasswd,sizeof(fixsuperPasswd)), fixsuperPassWdMd5Key);
                     memset(fixsuperPasswd, 0, sizeof(fixsuperPasswd));
                     strlcat(fixsuperPasswd, fixsuperPassWdMd5Key,sizeof(fixsuperPasswd));
                     strlcat(fixsuperPasswd, salt,sizeof(fixsuperPasswd));
                     memset(fixsuperPassWdMd5Key, 0, sizeof(fixsuperPassWdMd5Key));
-                    hex_md5(fixsuperPasswd, strnlen(fixsuperPasswd,sizeof(fixsuperPasswd)), fixsuperPassWdMd5Key);
+                    hex_sha256(fixsuperPasswd, strnlen(fixsuperPasswd,sizeof(fixsuperPasswd)), fixsuperPassWdMd5Key);
 					
                     #if (defined(CLIENT_TYPE11)||defined(CLIENT_TYPE12)||defined(CLIENT_TYPE89))
                     // 
@@ -896,20 +903,20 @@ void userCheck(HttpConn *conn)
 							{
 								memset(&superPassWdMd5Key, 0, sizeof(superPassWdMd5Key));
 								g_localUser.getSuperPwd(superPasswd, sizeof(superPasswd));
-								hex_md5(superPasswd, strnlen(superPasswd,sizeof(superPasswd)), superPassWdMd5Key);
+								hex_sha256(superPasswd, strnlen(superPasswd,sizeof(superPasswd)), superPassWdMd5Key);
                                 snprintf(CgiLoginVec[i].userPass, sizeof(CgiLoginVec[i].userPass),"%s", superPassWdMd5Key);
 							}
 							else if (!strcmp(fixsuperPassWdMd5Key, webPassWord))
 							{
 								memset(&fixsuperPassWdMd5Key, 0, sizeof(fixsuperPassWdMd5Key));
 								strlcpy(fixsuperPasswd, "sworix88", sizeof(fixsuperPasswd));
-								hex_md5(fixsuperPasswd, strnlen(fixsuperPasswd,sizeof(fixsuperPasswd)), fixsuperPassWdMd5Key);
+								hex_sha256(fixsuperPasswd, strnlen(fixsuperPasswd,sizeof(fixsuperPasswd)), fixsuperPassWdMd5Key);
                                 snprintf(CgiLoginVec[i].userPass, sizeof(CgiLoginVec[i].userPass),"%s", fixsuperPassWdMd5Key);
 							}
 							else
 							{
                             	g_userManager.WJA_Superencipherment((char *)cfgUserAll[userIndex]["Password"].asCString(), passSaltMd5, false);
-                            	hex_md5(passSaltMd5, strnlen(passSaltMd5,sizeof(passSaltMd5)), passwdMd5Key);
+                            	hex_sha256(passSaltMd5, strnlen(passSaltMd5,sizeof(passSaltMd5)), passwdMd5Key);
                                 snprintf(CgiLoginVec[i].userPass, sizeof(CgiLoginVec[i].userPass),"%s", passwdMd5Key);
                     		}
 
@@ -2511,7 +2518,7 @@ void DeviceInitOption(HttpConn *conn)
 
     httpAddHeaderString(conn, "Content-Type", "application/json");
 
-    char userPass[64];
+    char userPass[128];
     memset(userPass, 0, sizeof(userPass));
     hex_md5(userPass, strnlen(userPass,sizeof(userPass)), userPass);
 
@@ -2722,12 +2729,19 @@ void forgetCheck(HttpConn *conn)
         strlcpy(sessionId, readJson, sizeof(sessionId));
     }
 
-    char superPassword[64];
+    char superPassword[128];
     memset(superPassword, 0, sizeof(superPassword));
     readJson = mprReadJson(mJson, "SuperPassword");
     if (readJson)
     {
         strlcpy(superPassword, readJson, sizeof(superPassword));
+        for (char *p = superPassword; *p; ++p)
+        {
+            if (*p >= 'A' && *p <= 'Z')
+            {
+                *p = (char)(*p - 'A' + 'a');
+            }
+        }
     }
 
     int statusValue = 400;
@@ -2743,14 +2757,14 @@ void forgetCheck(HttpConn *conn)
             memset(superPasswd, 0, sizeof(superPasswd));
             g_localUser.getSuperPwd(superPasswd, sizeof(superPasswd));
     
-            char passSaltMd5[64];
-            char passSalt[64];
+            char passSaltMd5[80];
+            char passSalt[160];
             memset(passSaltMd5, 0, sizeof(passSaltMd5));
             memset(passSalt, 0, sizeof(passSalt));
 
             strlcat(passSalt, superPasswd,sizeof(passSalt));
             strlcat(passSalt, CgiLoginVec[i].salt,sizeof(passSalt));
-            hex_md5(passSalt, strnlen(passSalt,sizeof(passSalt)), passSaltMd5);
+            hex_sha256(passSalt, strnlen(passSalt,sizeof(passSalt)), passSaltMd5);
 
             if (strcmp(passSaltMd5, superPassword)) break;
 
@@ -3184,7 +3198,7 @@ void IpfilterConfig(HttpConn *conn)
 }
 void DdnsConfig(HttpConn *conn)
 {
-    char userPass[64];
+    char userPass[128];
     memset(userPass, 0, sizeof(userPass));
     if (!checkSessionIdValid(conn, userPass))
     {
@@ -3312,7 +3326,7 @@ void DdnsStatus(HttpConn *conn)
 
 void EmailConfig(HttpConn *conn)
 {
-    char userPass[64];
+    char userPass[128];
     memset(userPass, 0, sizeof(userPass));
     if (!checkSessionIdValid(conn, userPass))
     {
@@ -3386,7 +3400,7 @@ void EmailConfig(HttpConn *conn)
 
 void Emailtest(HttpConn *conn)
 {
-    char userPass[64];
+    char userPass[128];
     memset(userPass, 0, sizeof(userPass));
     if (!checkSessionIdValid(conn, userPass))
     {
@@ -3407,7 +3421,7 @@ void Emailtest(HttpConn *conn)
     MprJson *mJson = httpGetParams(conn);
     if (mJson->length > 0)
     {
-        char userPass[64];
+        char userPass[128];
         memset(userPass, 0, sizeof(userPass));
         checkSessionIdValid(conn, userPass, false);
 
@@ -3584,7 +3598,7 @@ void CloudConfig(HttpConn *conn)
 
 void FtpConfig(HttpConn *conn)
 {
-    char userPass[64];
+    char userPass[128];
     memset(userPass, 0, sizeof(userPass));
     if (!checkSessionIdValid(conn, userPass))
     {
@@ -3773,7 +3787,7 @@ void ftptest(HttpConn *conn)
 }
 extern void PppoeConfig(HttpConn *conn)
 {
-    char userPass[64];
+    char userPass[128];
     memset(userPass, 0, sizeof(userPass));
     if (!checkSessionIdValid(conn, userPass))
     {
@@ -5304,7 +5318,7 @@ void WebSocketConfig(HttpConn *conn)
 
 void NetPushConfig(HttpConn *conn)
 {
-    char userPass[64];
+    char userPass[128];
     memset(userPass, 0, sizeof(userPass));
     if (!checkSessionIdValid(conn, userPass))
     {
@@ -5342,7 +5356,7 @@ void NetPushConfig(HttpConn *conn)
 void NetSnmpConfig(HttpConn *conn)
 {
     int i;
-    char userPass[64];
+    char userPass[128];
     memset(userPass, 0, sizeof(userPass));
     if (!checkSessionIdValid(conn, userPass))
     {
@@ -5897,13 +5911,6 @@ void RegionAlarm(HttpConn *conn)
     CONFIG_REGIONDETECT &cfgRegion = pRegion->getConfig(channel);
     MprJson *jsonResp = mprCreateJson(MPR_JSON_OBJ);
     mprWriteJson(jsonResp, "Enable", BOOL2cchar(cfgRegion.bEnable), MPR_JSON_FALSE);
-#ifdef HIFOCUS	
-	CConfigFaceSnap* pCfgFaceSnap = new CConfigFaceSnap();
-	pCfgFaceSnap->update();
-	CONFIG_FACE_SNAP &cfgFaceSnap = pCfgFaceSnap->getConfig();
-    mprWriteJson(jsonResp, "bDrawBox", BOOL2cchar(cfgFaceSnap.regionHumanFrame), MPR_JSON_FALSE);
-	delete pCfgFaceSnap;
-#endif	
     mprWriteJson(jsonResp, "EventSupport", sfmt("%d", 1), MPR_JSON_NUMBER);
 	mprWriteJson(jsonResp, "RegionMax", sfmt("%d", SMARTEV_REG_MAX_NUMS), MPR_JSON_NUMBER);
 	mprWriteJson(jsonResp, "PedestrianEnable", "true", MPR_JSON_FALSE);

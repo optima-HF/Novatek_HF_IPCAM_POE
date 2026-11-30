@@ -593,16 +593,6 @@ make_rootfs_fs
 m_ReleasePath="${PakPath}/release/${VERINFO}"
 mkdir -p "${m_ReleasePath}"
 
-IPCAM_DEBUG_DIR="${PakPath}/release/ipcam_debug"
-IPCAM_DEBUG_SRC="${IPCAM_DIR}/ipcam_dbug"
-mkdir -p "${IPCAM_DEBUG_DIR}"
-if [ -f "${IPCAM_DEBUG_SRC}" ]; then
-	cp -f "${IPCAM_DEBUG_SRC}" "${IPCAM_DEBUG_DIR}/ipcam_debug_${VERINFO}"
-	echo -e "\e[32m[PACK] ipcam_debug <- ${IPCAM_DEBUG_SRC} -> ${IPCAM_DEBUG_DIR}/ipcam_debug_${VERINFO}\e[0m"
-else
-	echo -e "\e[33m[PACK] ipcam_debug skip: ${IPCAM_DEBUG_SRC} not found (rebuild vfware with -g first)\e[0m"
-fi
-
 echo "start pak"
 cd "${PakPath}/"
 

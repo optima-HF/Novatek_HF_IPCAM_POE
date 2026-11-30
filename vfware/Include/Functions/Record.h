@@ -42,8 +42,8 @@ typedef struct {
 enum record_control
 {
 	CLOSED_REC,						/*!<  */
-	MANUAL_REC,						/*!< [H] */
-	AUTOMATIC_REC,					/*!< [R]  */
+	MANUAL_REC,						/*!<  ¡ú  [H] */
+	AUTOMATIC_REC,					/*!< /(+) ¡ú  [R]  */
 	EVENT_REC,						/*!< /CMOS 2bit  */
 	CONTROL_REC,					/*!<  CMOS 2bit */
 };

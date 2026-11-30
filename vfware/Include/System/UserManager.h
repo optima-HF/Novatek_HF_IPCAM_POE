@@ -227,11 +227,9 @@ public:
 	/// tableauthority
 	static bool eraseAuthority(CConfigTable &table, const std::string &authority);
     
-    /*! , DES + base64 /
-      * \param  type    true:   DES base64
-                        false: base64DES
-      * \param  inStr /, 4096
-      * \param  outStr /,outStrinStr
+    /*! 
+      *  type true:  DES + Base64 
+      *  type false:  inStr  "GCM:"  "AES:"  DES + Base64 
       * \return : <=0, /
     */
     int WJA_Superencipherment(char *inStr, char *outStr, bool type = true); 

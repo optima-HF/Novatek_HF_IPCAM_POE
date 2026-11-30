@@ -295,7 +295,6 @@ typedef struct tagCONFIG_FACE_SNAP
 	int humanTrack;//
 	int humanoidFilter;//
 	int humanoidFrame;//
-	int regionHumanFrame;//intrusion: draw person boxes
 	int cryDetect;//
 	int soundDetect;//
 	int soundDetectSensitivity;//,0-3-

@@ -11,27 +11,13 @@
 
 # -lmcheck -fsanitize=address  -fsanitize=undefined  -O1 
 CFLAGS_RELEASE= -Os -O1 -g
-# -D_GLIBCXX_DEBUG 
-CFLAGS_DEBUG= -g -O0 -fno-omit-frame-pointer
-LFLAGS_DEBUG = $(LDLIBS)
 #
 ifndef DIST
 DIST := $(TARGETDIR)/vfware
 endif
 
-ifeq ($(debug),1)
-CFLAGS += -DVFWARE_DEBUG
-CFLAGS += -DDEBUG
-#.d.d-g
-CFLAGS_RELEASE := $(CFLAGS)
-CFLAGS += $(CFLAGS_DEBUG)
-INTERMEDIATEDIR := $(INTERMEDIATEDIR)_debug
-DIST := $(TARGETDIR)/debug/vfware
-#LFLAGS := $(LFLAGS_DEBUG)
-else
 CFLAGS_RELEASE += $(CFLAGS)
 CFLAGS := $(CFLAGS_RELEASE)
-endif
 
 TMPOBJS_gbl = $(patsubst $(SRCROOT)/%.cpp, $(INTERMEDIATEDIR)/%.o, $(SRCS_gbl))
 OBJS_gbl = $(patsubst $(SRCROOT)/%.c, $(INTERMEDIATEDIR)/%.o, $(TMPOBJS_gbl))
@@ -146,12 +132,8 @@ else
 endif
 
 
-ifneq ($(debug),1)
-	cp ../../demo/$(OEM_VENDOR)/vfware ../../demo/$(OEM_VENDOR)/ipcam_dbug
 	$(STRIP) $(DIST)
-endif
 #Le0
-ifneq ($(debug),1)
 ifeq ($(PRODUCT_TYPE),IPC_S2L)
 	cp ../../demo/$(OEM_VENDOR)/vfware ipcam
 	zip ipcam.zip ipcam
@@ -161,10 +143,6 @@ else
 	echo finish
 	cp ../../demo/$(OEM_VENDOR)/vfware ../../demo/$(OEM_VENDOR)/ipcam
 	#cp ../../demo/$(OEM_VENDOR)/vfware ../../../../../../../nfs/realtek/ipcam -f
-endif
-else
-	echo finish
-	#cp ../../demo/$(OEM_VENDOR)/debug/vfware ../../../../../nfs/vfware_debug -f
 endif
 
 $(INTERMEDIATEDIR)/%.o:$(SRCROOT)/%.c

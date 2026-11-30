@@ -117,6 +117,9 @@ MprJson * GetOnvifInfo(OnvifUserInfo *attribute);
 */
 void hex_md5(const char *inStr, int len, char *outStr);
 
+/*! SHA-256 64 outStr  65  */
+void hex_sha256(const char *inStr, int len, char *outStr);
+
 /*! DES + base64 /
   * \param  type    true:   DES base64
                     false: base64DES

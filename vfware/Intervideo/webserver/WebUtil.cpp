@@ -1,3 +1,5 @@
+#include <openssl/evp.h>
+#include <stdio.h>
 #include "Intervideo/webserver/WebUtil.h"
 #include "System/AppConfig.h"
 #include "Configs/ConfigOnvif.h"
@@ -507,6 +509,7 @@ MprJson* GetEventHandler(EVENT_HANDLER &hEvent,CONFIG_WORKSHEET *Worksheet)
 	mprWriteJson(jsonEventHandler, "FTPEnable", BOOL2cchar(hEvent.bFTP), MPR_JSON_FALSE);
 	mprWriteJson(jsonEventHandler, "LogEnable",  BOOL2cchar(hEvent.bLog), MPR_JSON_FALSE);
 	mprWriteJson(jsonEventHandler, "MailEnable", BOOL2cchar(hEvent.bMail), MPR_JSON_FALSE);
+	mprWriteJson(jsonEventHandler, "AttachPicEnable", BOOL2cchar(hEvent.bAttachPicEn), MPR_JSON_FALSE);
 	mprWriteJson(jsonEventHandler, "MatrixEnable", BOOL2cchar(hEvent.bMatrixEn), MPR_JSON_FALSE);
 	mprWriteJson(jsonEventHandler, "MatrixMask",  sfmt("0x%.8X",hEvent.dwMatrix), MPR_JSON_STRING);
 	mprWriteJson(jsonEventHandler, "MessageEnable", BOOL2cchar(hEvent.bMessage), MPR_JSON_FALSE);
@@ -583,6 +586,8 @@ void SetEventHandler(MprJson *mJson,EVENT_HANDLER &hEvent,CONFIG_WORKSHEET *Work
 	if (val) hEvent.bLog=cchar2BOOL(val);
 	val = mprReadJson(mJson,"MailEnable");
 	if (val) hEvent.bMail=cchar2BOOL(val);
+	val = mprReadJson(mJson,"AttachPicEnable");
+	if (val) hEvent.bAttachPicEn=cchar2BOOL(val);
 	val = mprReadJson(mJson,"MatrixEnable");
 	if (val) hEvent.bMatrixEn=cchar2BOOL(val);
 	val = mprReadJson(mJson,"MatrixMask");
@@ -689,6 +694,43 @@ void hex_md5(const char *inStr, int len, char *outStr)
 		}
 	}  
     return;
+}
+
+void hex_sha256(const char *inStr, int len, char *outStr)
+{
+    unsigned char hash[32];
+    unsigned int hashLen = 0;
+    EVP_MD_CTX *mdctx;
+
+    if (!outStr)
+    {
+        return;
+    }
+    outStr[0] = '\0';
+    if (!inStr || len < 0)
+    {
+        return;
+    }
+
+    mdctx = EVP_MD_CTX_new();
+    if (!mdctx)
+    {
+        return;
+    }
+    if (EVP_DigestInit_ex(mdctx, EVP_sha256(), NULL) != 1
+        || EVP_DigestUpdate(mdctx, inStr, (size_t)len) != 1
+        || EVP_DigestFinal_ex(mdctx, hash, &hashLen) != 1
+        || hashLen != 32)
+    {
+        EVP_MD_CTX_free(mdctx);
+        return;
+    }
+    EVP_MD_CTX_free(mdctx);
+
+    for (unsigned int i = 0; i < hashLen; i++)
+    {
+        snprintf(outStr + (i * 2), 3, "%02x", hash[i]);
+    }
 }
 
 
