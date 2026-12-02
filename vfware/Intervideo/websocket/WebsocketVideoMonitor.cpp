@@ -6899,7 +6899,11 @@ void WebSocketRecordPlaybackCli::OnPlayback(int iCMD, CPacket *pPacket, int iCh)
 			{
 				nFPS = m_iMaxFPS;
 			}
-			int ExSleep = S_PLAY_SPEED[m_playSpeed] * m_iMaxFPS / nFPS;
+			int ExSleep = 0;
+			if (nFPS > 0)
+			{
+				ExSleep = S_PLAY_SPEED[m_playSpeed] * m_iMaxFPS / nFPS;
+			}
 			
 			m_cbStage = 5;
 			PlaybackSleep(ExSleep);

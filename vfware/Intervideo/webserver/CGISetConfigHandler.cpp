@@ -2918,19 +2918,23 @@ int SetRTMPConfig(void *mConn,int Index)
 		delete pCfgEncode;
 	}
 
+	int newEnable = cfgpRTMP.enable;
+	char newUrl[sizeof(cfgpRTMP.rtmpServerUrl)] = {0};
+	snprintf(newUrl, sizeof(newUrl), "%s", cfgpRTMP.rtmpServerUrl);
+
 	IRet = pRTMPConfig->commit();
 	IRet = ((IRet & CONFIG_APPLY_VALIT_ERROR) == CONFIG_APPLY_VALIT_ERROR) ? 0 : 1;	
 	delete pRTMPConfig;
 
-	if(oldEnable == 1 && cfgpRTMP.enable == 1 && strcmp(oldUrl, cfgpRTMP.rtmpServerUrl) != 0)
+	if(oldEnable == 1 && newEnable == 1 && strcmp(oldUrl, newUrl) != 0)
 	{
 		//g_CRtmpClientThread.SetConnectAgain(); 
 		sleep(1);
 		g_Challenger.Reboot(); //
-	}else if(cfgpRTMP.enable == 0)
+	}else if(newEnable == 0)
 	{
 		g_CRtmpClientThread.Stop();
-	}else if(oldEnable == 0 && cfgpRTMP.enable == 1)
+	}else if(oldEnable == 0 && newEnable == 1)
 	{
 		//g_CRtmpClientThread.Start(); // 
 		sleep(1);
