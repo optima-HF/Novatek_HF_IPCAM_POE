@@ -26,7 +26,6 @@ FirmwareType="1"  # 1: release  2: Testing  3: Debug
 SSH_ENABLE=1	# 1: dropbear/dropbearkey；0:no SSH
 ONLINE_SIGN=1
 
-# Vault IPL_CUST: https://hfbaoserver.com:8200/v1/Novatek_Nt98533/sign/IPL_CUST/sha2-256
 VAULT_TOKEN="${VAULT_TOKEN:-s.k5GrHi44CGkzYbMlPvgnh1VD}"
 SIGNED_FILE_SH="${BASE_DIR}/build_rootfs_hf/signed_file.sh"
 VERIFY_PUBKEY="${HF_SRC}/verity_key0.pem"
@@ -369,11 +368,15 @@ cp "${HF_SRC}/Certificate/enc_web.key" "${PakPath}/rootfs/mnt/custom/web.key"
 cp "${HF_SRC}/Certificate/web.crt" "${PakPath}/rootfs/mnt/custom/"
 cp "${HF_SRC}/verity_key0.pem" "${PakPath}/rootfs/mnt/custom/"
 
-# web
+WEB_TGZ="${BASE_DIR}/source/web.tar.gz"
 WEB_SRC="${BASE_DIR}/source/web"
-[ -d "${WEB_SRC}" ] || die "web source not found: ${WEB_SRC}"
+[ -f "${WEB_TGZ}" ] || die "web archive not found: ${WEB_TGZ}"
+safe_rm "${WEB_SRC}"
+tar -xzf "${WEB_TGZ}" -C "${BASE_DIR}/source" || die "unpack web failed: ${WEB_TGZ}"
+[ -d "${WEB_SRC}" ] || die "web source not found after unpack: ${WEB_SRC}"
 mkdir -p "${PakPath}/rootfs/mnt/web"
 cp -a "${WEB_SRC}/." "${PakPath}/rootfs/mnt/web/"
+safe_rm "${WEB_SRC}"
 cp "${HF_SRC}/appweb.conf" "${PakPath}/rootfs/mnt/custom" -rf
 cp "${HF_SRC}/isp_demon" "${PakPath}/rootfs/bin"
 
