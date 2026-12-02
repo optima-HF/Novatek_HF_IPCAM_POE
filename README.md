@@ -1,6 +1,6 @@
 # NT98533 HiFocus
 
-**Scope:** `IPC_NT98533HIFOCUS` only — ONVIF + Web/WebSocket + RTSP.
+**Scope:** `IPC_NT98533HIFOCUS` only
 
 ## Build, then pack
 
@@ -11,7 +11,7 @@ cd vfware/Build/IPC_NT_98533_HF_C001
 make clean && make
 ```
 
-The build writes `vfware/demo/IPC_NT98533HIFOCUS/ipcam` (linked against `vfware/Build/Platform/IPC_NT98533/libpak.a`).
+The build writes `vfware/demo/IPC_NT98533HIFOCUS/ipcam`.
 
 Then pack:
 
@@ -37,9 +37,6 @@ Firmware is written to `pak/FS_NT98533/pak/release/<VERINFO>/`.
 | `vfware/Build/Platform/IPC_NT98533/` | `libpak.a`, platform libs |
 | `pak/FS_NT98533/` | Pack script, BSP `source/`, tools |
 | `3lib/` | Optional mbedtls/openssl/safeclib archives |
-| `source_release_v1.0/` | Partial source excerpts (RTSPS, SSL, upgrade, CGI docs, etc.) |
-
-Reference: `../nova_vfware_1/` (`build_delivery.sh`, `UPLOAD.md`).
 
 ## Secure Boot / OTP FAQ (for review)
 
