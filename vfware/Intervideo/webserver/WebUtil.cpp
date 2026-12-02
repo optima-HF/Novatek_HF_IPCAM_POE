@@ -311,7 +311,7 @@ bool is_valid_email_addr(cchar *text)
 		return false;
 	}
 
-	int len = strlen(text);
+	int len = strnlen(text, EMAIL_ADDR_LEN);
 	if (len <= 0 || len >= EMAIL_ADDR_LEN)
 	{
 		return false;
@@ -366,7 +366,7 @@ bool is_valid_ipv4_hex(cchar *text)
 		return false;
 	}
 
-	int len = strlen(text);
+	int len = strnlen(text, 11);
 	if (len != 10)
 	{
 		return false;
@@ -393,7 +393,7 @@ bool is_valid_ntp_address(const char *text)
 	if (!text)
         return false;
 
-    int len = strlen(text);
+    int len = strnlen(text, 256);
     if (len < 1 || len > 255)
         return false;
 

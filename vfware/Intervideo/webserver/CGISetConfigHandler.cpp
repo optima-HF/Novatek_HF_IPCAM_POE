@@ -2123,7 +2123,7 @@ int SetDdnsConfig(void *mConn, int Index)
 		if (hostName)
 		{
 			memset(cfgDdns.Server.ServerName, 0, sizeof(cfgDdns.Server.ServerName));
-			strncpy(cfgDdns.Server.ServerName, hostName, sizeof(cfgDdns.Server.ServerName) - 1);
+			strlcpy(cfgDdns.Server.ServerName, hostName, sizeof(cfgDdns.Server.ServerName));
 		}
 	}
 
@@ -3441,7 +3441,7 @@ static int ValidateSnmpV3TextFields(const CONFIG_NET_SNMP *cfgNetSnmp, const cha
         return -1;
     }
 
-    len = strlen(cfgNetSnmp->UserName);
+    len = strnlen(cfgNetSnmp->UserName, sizeof(cfgNetSnmp->UserName));
     if (len < SNMP_V3_USERNAME_MIN_LEN || len > SNMP_V3_USERNAME_MAX_LEN)
     {
         CGI_PRINT("[%s] invalid UserName length=%u range=%d..%d\n",
@@ -3878,9 +3878,9 @@ int SetIPv6Config(void *mConn, int Index)
 	const char *LinkAddr = mprReadJson(mJson, "LinkAddr");
 	const char *GateWay = mprReadJson(mJson, "GateWay");
 
-	if ((LinkAddr && strlen(LinkAddr) > 0 && !is_valid_ipv6_addr(LinkAddr))
-		|| (GateWay && strlen(GateWay) > 0 && !is_valid_ipv6_addr(GateWay))
-		|| (!cfgIpv6.NetDHCP && (!LinkAddr || strlen(LinkAddr) <= 0))
+	if ((LinkAddr && strnlen(LinkAddr, IP6_STR_LEN) > 0 && !is_valid_ipv6_addr(LinkAddr))
+		|| (GateWay && strnlen(GateWay, IP6_STR_LEN) > 0 && !is_valid_ipv6_addr(GateWay))
+		|| (!cfgIpv6.NetDHCP && (!LinkAddr || strnlen(LinkAddr, IP6_STR_LEN) <= 0))
 		|| cfgIpv6.IPNum < 1 || cfgIpv6.IPNum > 128)
 	{
 		MprJson *jsonResp = mprCreateJson(MPR_JSON_OBJ);

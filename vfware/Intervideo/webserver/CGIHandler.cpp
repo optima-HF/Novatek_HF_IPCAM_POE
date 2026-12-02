@@ -374,8 +374,8 @@ static bool hasAnyAuthority(const char *userName, const char *authList)
     while (*p)
     {
         const char *sep = strchr(p, '|');
-        size_t len = sep ? (size_t)(sep - p) : strlen(p);
         char auth[32];
+        size_t len = sep ? (size_t)(sep - p) : strnlen(p, sizeof(auth));
         if (len > 0 && len < sizeof(auth))
         {
             memcpy(auth, p, len);
@@ -4044,7 +4044,7 @@ void HttpsConfig(HttpConn *conn)
                 readJson = mprReadJson(certJson, "Emailaddress");
                 if (readJson)
                 {
-                    if (strlen(readJson) > 0 && !is_valid_email_addr(readJson))
+                    if (strnlen(readJson, EMAIL_ADDR_LEN) > 0 && !is_valid_email_addr(readJson))
                     {
                         MprJson *jsonResp = mprCreateJson(MPR_JSON_OBJ);
                         mprWriteJson(jsonResp, "RequestURL", conn->rx->uri, MPR_JSON_STRING);

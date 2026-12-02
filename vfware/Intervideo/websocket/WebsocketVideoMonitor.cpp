@@ -1100,8 +1100,8 @@ bool CWebSocketServerManage::OnMessageProcess(struct lws *wsi, string &reqData)
 			while (*p && !hasAuthority)
 			{
 				const char *sep = strchr(p, '|');
-				size_t len = sep ? (size_t)(sep - p) : strlen(p);
 				char auth[32] = {0};
+				size_t len = sep ? (size_t)(sep - p) : strnlen(p, sizeof(auth));
 				if (len > 0 && len < sizeof(auth))
 				{
 					memcpy(auth, p, len);

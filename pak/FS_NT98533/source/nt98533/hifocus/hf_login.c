@@ -45,7 +45,7 @@ int authenticate() {
 			}
 			
 			input[strcspn(input, "\n")] = '\0';
-			if (strlen(input) == 0)
+			if (input[0] == '\0')
 			{
                 //printf("\n");
 				//printf("code: ");

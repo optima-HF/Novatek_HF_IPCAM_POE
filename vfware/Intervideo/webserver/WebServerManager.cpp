@@ -537,7 +537,7 @@ static const char *WebActionMap(const char *path)
     };
     if (!path) return path;
     for (unsigned i = 0; i < sizeof(tbl) / sizeof(tbl[0]); i++) {
-        if (!strncmp(path, tbl[i].prefix, strlen(tbl[i].prefix))) return tbl[i].key;
+        if (!strncmp(path, tbl[i].prefix, strnlen(tbl[i].prefix, 128))) return tbl[i].key;
     }
     if (!strncmp(path, "/CGI/", 5) && strstr(path, "/channels/")) return "/CGI/*/channels/*";
     if (!strncmp(path, "/CGI/UserManager/users/", 23))          return "/CGI/UserManager/users/*";
