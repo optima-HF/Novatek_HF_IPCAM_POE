@@ -1,6 +1,8 @@
 #!/bin/bash
-#   SC635HAI_6MP   — 6MP -- default
-#   SC835HAI_8MP   — 8MP
+# NT98533 HiFocus
+# :
+#   SC635HAI_6MP   — 6MP, default
+#   SC835HAI_8MP   — 8MP;
 #   SC485SL_4MP    — 4MP
 # eg: HF_PRODUCT=SC835HAI_8MP ./packagingPack-hf.sh
 
@@ -21,13 +23,15 @@ Sub_V="36"
 SoCDetail="0"
 Vendor="03"
 
-# define ctl
 FirmwareType="1"  # 1: release  2: Testing  3: Debug
-SSH_ENABLE=1	# 1: dropbear/dropbearkey；0:no SSH
-ONLINE_SIGN=1
+SSH_ENABLE=1	# 1= dropbear/dropbearkey；0= no SSH
+ONLINE_SIGN=1 
+IMG_TYPE=1
 
+# Vault IPL_CUST: https://hfbaoserver.com:8200/v1/Novatek_Nt98533/sign/IPL_CUST/sha2-256
 VAULT_TOKEN="${VAULT_TOKEN:-s.k5GrHi44CGkzYbMlPvgnh1VD}"
 SIGNED_FILE_SH="${BASE_DIR}/build_rootfs_hf/signed_file.sh"
+
 VERIFY_PUBKEY="${HF_SRC}/verity_key0.pem"
 VERSION_COUNTER_FILE="${BASE_DIR}/.pack_sub_version"
 
@@ -49,6 +53,7 @@ safe_rm() {
 	[ -e "$1" ] && rm -rf "$1" || true
 }
 
+# usage: safe_cp <src> <dst> [cp args...]
 safe_cp() {
 	local src="$1"
 	local dst="$2"
@@ -219,7 +224,13 @@ vault_sign_and_verify() {
 }
 
 install_boot() {
-	local boot_dir="${HF_IMG}/secure"
+	local boot_dir
+	case "${IMG_TYPE}" in
+		1) boot_dir="${HF_IMG}/secure" ;;
+		2) boot_dir="${HF_IMG}/normal" ;;
+		*) die "unknown IMG_TYPE=${IMG_TYPE} (1=secure 2=normal)" ;;
+	esac
+	[ -d "${boot_dir}" ] || die "boot image dir not found: ${boot_dir} (IMG_TYPE=${IMG_TYPE})"
 
 	safe_cp "${HF_IMG}/uenv"               "${PakPath}" -rf
 	safe_cp "${HF_IMG}/Config.txt"         "${PakPath}" -rf
@@ -421,6 +432,7 @@ if [ "${SEN_RUNTIME_LOAD}" = "1" ] && [ -f "${HF_SRC}/load_sensor.sh" ]; then
 	echo -e "\e[32m[PACK] load_sensor.sh -> /mnt/custom/load_sensor.sh\e[0m"
 fi
 
+cp "${HF_SRC}/ksysinfo.ko" "${PakPath}/rootfs/mnt/custom/ksysinfo.ko" -f
 cp "${HF_SRC}/macpwd" "${PakPath}/rootfs/mnt/custom" -rf
 cp "${HF_SRC}/customFacInfo" "${PakPath}/rootfs/mnt/custom/customFacInfo" -rf
 cp "${HF_SRC}/version_etc" "${PakPath}/rootfs/etc/version" -rf

@@ -22,8 +22,10 @@ public:
     ~SecureBootManager();
 
     bool openDevice();
-    //  /dev/hwrng  OTP  id 3
-    // OTP_KEY_S  16  key  16 
+    //  /dev/hwrng  32  AES-256 16  OTP
+    // id  3 4  id+1 5 
+    //  0 
+    // VPPC_GPIO(22) ksysinfo OTP_SET 
     bool writeRandomOtpKey(int id = 3);
     //  OTP  id  key16 
     bool readOtpKey(int id, OTP_KEY_S *out);

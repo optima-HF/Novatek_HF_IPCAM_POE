@@ -693,10 +693,12 @@ void CWebServerManager::InitAction()
     httpDefineAction("/CGI/Custom/version", Version);
     // Upgrade
     httpDefineAction("/CGI/Upgrade/init", UpgradeInit);
+    #if WEB_UPGRADE_HISTORY
     httpDefineAction("/CGI/Upgrade/Download", UpgradeDownload);
     httpDefineAction("/CGI/Upgrade/finalize", UpgradeFinalize);
     httpDefineAction("/CGI/Upgrade/cancel", UpgradeCancel);
-    
+    #endif
+
 	//Video Manager
 	httpDefineAction("/CGI/Record/record/channels/*", RecordConfig);
 	httpDefineAction("/CGI/Record/filelist", Recordfilelist);

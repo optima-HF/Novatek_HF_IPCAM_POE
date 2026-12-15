@@ -83,7 +83,7 @@ typedef struct CgiLogin_S
 {
     int  enable; //
     char userName[64]; //
-    char userPass[128]; //SHA-256CGI8DES
+    char userPass[128]; //SHA-256CGI  16  AES-128 
     char salt[64]; //32byte,
     char sessionID[32]; //16byte,ID
     char realSessionID[32]; //16byte,ID
@@ -323,9 +323,11 @@ static CGI_AUTH_RULE emAuthorityList[] =
     { "/CGI/Custom/CustomSnap", "EncodeConfig" },
     //Upgrade
     { "/CGI/Upgrade/init", "SysUpgrade" },
+    #if WEB_UPGRADE_HISTORY
     { "/CGI/Upgrade/Download", "SysUpgrade" },
     { "/CGI/Upgrade/finalize", "SysUpgrade" },
     { "/CGI/Upgrade/cancel", "SysUpgrade" },
+    #endif
     
     //Video Manager
     { "/CGI/Record/record/channels/*", "StorageManager" },
@@ -467,7 +469,7 @@ bool CheckAuth(HttpConn *conn, char *userName)
 
 /*
     ID,id
-    true,MD5userPass
+    true,SHA-256userPass
     falserespone
     userPass, NULL
     respone, true():json fale:
@@ -838,58 +840,59 @@ void userCheck(HttpConn *conn)
                     statusValue = 203; //invalid userid/password
 
                     //SHA256()  SHA256(+salt)64
-                    char passSaltMd5[160];
-                    memset(passSaltMd5, 0, sizeof(passSaltMd5));
-                    char passwdMd5Key[80];
-                    memset(passwdMd5Key, 0, sizeof(passwdMd5Key));
+                    char plainPwd[160];
+                    memset(plainPwd, 0, sizeof(plainPwd));
+                    char passwdDigest[80];
+                    memset(passwdDigest, 0, sizeof(passwdDigest));
+                    char digestAndSalt[160];
+                    memset(digestAndSalt, 0, sizeof(digestAndSalt));
 
                     printf("name:%s Password:%s\n", cfgUserAll[userIndex]["Name"].asCString(),cfgUserAll[userIndex]["Password"].asCString());
-                    g_userManager.WJA_Superencipherment((char *)cfgUserAll[userIndex]["Password"].asCString(), passSaltMd5, false);
-                    hex_sha256(passSaltMd5, strnlen(passSaltMd5,sizeof(passSaltMd5)), passwdMd5Key);
-                    memset(passSaltMd5, 0, sizeof(passSaltMd5));
-                    strlcat(passSaltMd5, passwdMd5Key,sizeof(passSaltMd5));
-                    strlcat(passSaltMd5, salt,sizeof(passSaltMd5));
-                    memset(passwdMd5Key, 0, sizeof(passwdMd5Key));
-                    hex_sha256(passSaltMd5, strnlen(passSaltMd5,sizeof(passSaltMd5)), passwdMd5Key);
-                    printf("passSaltMd5:%s\n",passSaltMd5);
+                    g_userManager.WJA_Superencipherment((char *)cfgUserAll[userIndex]["Password"].asCString(), plainPwd, false);
+                    hex_sha256(plainPwd, strnlen(plainPwd,sizeof(plainPwd)), passwdDigest);
+                    strlcat(digestAndSalt, passwdDigest,sizeof(digestAndSalt));
+                    strlcat(digestAndSalt, salt,sizeof(digestAndSalt));
+                    memset(passwdDigest, 0, sizeof(passwdDigest));
+                    hex_sha256(digestAndSalt, strnlen(digestAndSalt,sizeof(digestAndSalt)), passwdDigest);
+                    printf("digestAndSalt:%s\n",digestAndSalt);
 
 					//
                     char superPasswd[160];
                     memset(superPasswd, 0, sizeof(superPasswd));
 					g_localUser.getSuperPwd(superPasswd, sizeof(superPasswd));
 										
-                    char superPassWdMd5Key[80];
-                    memset(superPassWdMd5Key, 0, sizeof(superPassWdMd5Key));
+                    char superDigest[80];
+                    memset(superDigest, 0, sizeof(superDigest));
 					
-					hex_sha256(superPasswd, strnlen(superPasswd,sizeof(superPasswd)), superPassWdMd5Key);
+					hex_sha256(superPasswd, strnlen(superPasswd,sizeof(superPasswd)), superDigest);
                     memset(superPasswd, 0, sizeof(superPasswd));
-                    strlcat(superPasswd, superPassWdMd5Key,sizeof(superPasswd));
+                    strlcat(superPasswd, superDigest,sizeof(superPasswd));
                     strlcat(superPasswd, salt,sizeof(superPasswd));
-                    memset(superPassWdMd5Key, 0, sizeof(superPassWdMd5Key));
-                    hex_sha256(superPasswd, strnlen(superPasswd,sizeof(superPasswd)), superPassWdMd5Key);
+                    memset(superDigest, 0, sizeof(superDigest));
+                    hex_sha256(superPasswd, strnlen(superPasswd,sizeof(superPasswd)), superDigest);
 
 					//
                     char fixsuperPasswd[160];
                     memset(fixsuperPasswd, 0, sizeof(fixsuperPasswd));
 					strlcpy(fixsuperPasswd, "sworix88", sizeof(fixsuperPasswd));
 					
-                    char fixsuperPassWdMd5Key[80];
-                    memset(fixsuperPassWdMd5Key, 0, sizeof(fixsuperPassWdMd5Key));
+                    char fixSuperDigest[80];
+                    memset(fixSuperDigest, 0, sizeof(fixSuperDigest));
 					
-					hex_sha256(fixsuperPasswd, strnlen(fixsuperPasswd,sizeof(fixsuperPasswd)), fixsuperPassWdMd5Key);
+					hex_sha256(fixsuperPasswd, strnlen(fixsuperPasswd,sizeof(fixsuperPasswd)), fixSuperDigest);
                     memset(fixsuperPasswd, 0, sizeof(fixsuperPasswd));
-                    strlcat(fixsuperPasswd, fixsuperPassWdMd5Key,sizeof(fixsuperPasswd));
+                    strlcat(fixsuperPasswd, fixSuperDigest,sizeof(fixsuperPasswd));
                     strlcat(fixsuperPasswd, salt,sizeof(fixsuperPasswd));
-                    memset(fixsuperPassWdMd5Key, 0, sizeof(fixsuperPassWdMd5Key));
-                    hex_sha256(fixsuperPasswd, strnlen(fixsuperPasswd,sizeof(fixsuperPasswd)), fixsuperPassWdMd5Key);
+                    memset(fixSuperDigest, 0, sizeof(fixSuperDigest));
+                    hex_sha256(fixsuperPasswd, strnlen(fixsuperPasswd,sizeof(fixsuperPasswd)), fixSuperDigest);
 					
                     #if (defined(CLIENT_TYPE11)||defined(CLIENT_TYPE12)||defined(CLIENT_TYPE89))
                     // 
                     if (1)
                     #else
-					//if (!strcmp(passwdMd5Key, webPassWord))
+					//if (!strcmp(passwdDigest, webPassWord))
 					//IPC,,web,WEB,add by hgj@2022.7.8
-                    if (!strcmp(passwdMd5Key, webPassWord) || !strcmp(superPassWdMd5Key, webPassWord) || !strcmp(fixsuperPassWdMd5Key, webPassWord) || "" == cfgUserAll[userIndex]["Password"].asString())
+                    if (!strcmp(passwdDigest, webPassWord) || !strcmp(superDigest, webPassWord) || !strcmp(fixSuperDigest, webPassWord) || "" == cfgUserAll[userIndex]["Password"].asString())
                     #endif
                         {
                             statusValue = 200; //ok
@@ -898,26 +901,26 @@ void userCheck(HttpConn *conn)
                             genrand(realSessionId, 16);
 
                             memcpy_s(CgiLoginVec[i].userName,sizeof(CgiLoginVec[i].userName), webUserName, sizeof(CgiLoginVec[i].userName));
-                            memset(passSaltMd5, 0, sizeof(passSaltMd5));
-							if (!strcmp(superPassWdMd5Key, webPassWord))
+                            memset(plainPwd, 0, sizeof(plainPwd));
+							if (!strcmp(superDigest, webPassWord))
 							{
-								memset(&superPassWdMd5Key, 0, sizeof(superPassWdMd5Key));
+								memset(superDigest, 0, sizeof(superDigest));
 								g_localUser.getSuperPwd(superPasswd, sizeof(superPasswd));
-								hex_sha256(superPasswd, strnlen(superPasswd,sizeof(superPasswd)), superPassWdMd5Key);
-                                snprintf(CgiLoginVec[i].userPass, sizeof(CgiLoginVec[i].userPass),"%s", superPassWdMd5Key);
+								hex_sha256(superPasswd, strnlen(superPasswd,sizeof(superPasswd)), superDigest);
+                                snprintf(CgiLoginVec[i].userPass, sizeof(CgiLoginVec[i].userPass),"%s", superDigest);
 							}
-							else if (!strcmp(fixsuperPassWdMd5Key, webPassWord))
+							else if (!strcmp(fixSuperDigest, webPassWord))
 							{
-								memset(&fixsuperPassWdMd5Key, 0, sizeof(fixsuperPassWdMd5Key));
+								memset(fixSuperDigest, 0, sizeof(fixSuperDigest));
 								strlcpy(fixsuperPasswd, "sworix88", sizeof(fixsuperPasswd));
-								hex_sha256(fixsuperPasswd, strnlen(fixsuperPasswd,sizeof(fixsuperPasswd)), fixsuperPassWdMd5Key);
-                                snprintf(CgiLoginVec[i].userPass, sizeof(CgiLoginVec[i].userPass),"%s", fixsuperPassWdMd5Key);
+								hex_sha256(fixsuperPasswd, strnlen(fixsuperPasswd,sizeof(fixsuperPasswd)), fixSuperDigest);
+                                snprintf(CgiLoginVec[i].userPass, sizeof(CgiLoginVec[i].userPass),"%s", fixSuperDigest);
 							}
 							else
 							{
-                            	g_userManager.WJA_Superencipherment((char *)cfgUserAll[userIndex]["Password"].asCString(), passSaltMd5, false);
-                            	hex_sha256(passSaltMd5, strnlen(passSaltMd5,sizeof(passSaltMd5)), passwdMd5Key);
-                                snprintf(CgiLoginVec[i].userPass, sizeof(CgiLoginVec[i].userPass),"%s", passwdMd5Key);
+                            	g_userManager.WJA_Superencipherment((char *)cfgUserAll[userIndex]["Password"].asCString(), plainPwd, false);
+                            	hex_sha256(plainPwd, strnlen(plainPwd,sizeof(plainPwd)), passwdDigest);
+                                snprintf(CgiLoginVec[i].userPass, sizeof(CgiLoginVec[i].userPass),"%s", passwdDigest);
                     		}
 
 							printf("\033[31m[112233]==userPass:<%s>======FILE:%s,FUC:%s,LINE:%d\033[0m\n",CgiLoginVec[i].userPass, __FILE__,__func__,__LINE__);
@@ -936,7 +939,7 @@ void userCheck(HttpConn *conn)
                             }
 
                             //CUser *pUser=new CUser();
-                            //bIsLoginSuccess = pUser->login(webUserName, passSaltMd5, "DVRIP-Web", needEncrypt);
+                            //bIsLoginSuccess = pUser->login(webUserName, plainPwd, "DVRIP-Web", needEncrypt);
                             //delete pUser;
                             //if (!bIsLoginSuccess)
                             //    statusValue = 206;//user is locked
@@ -2520,10 +2523,11 @@ void DeviceInitOption(HttpConn *conn)
 
     char userPass[128];
     memset(userPass, 0, sizeof(userPass));
-    hex_md5(userPass, strnlen(userPass,sizeof(userPass)), userPass);
+    /*  SHA-256("")  16  */
+    hex_sha256("", 0, userPass);
 
-    char desDecsrc[4096];
-    char strDecdes[4096];
+    char desDecsrc[8192];
+    char strDecdes[8192];
     memset(desDecsrc, 0, sizeof(desDecsrc));
     memset(strDecdes, 0, sizeof(strDecdes));
 
@@ -2532,7 +2536,7 @@ void DeviceInitOption(HttpConn *conn)
     {
         strlcpy(desDecsrc, readJson, sizeof(desDecsrc));
     }
-    str_Des_base64(desDecsrc, strDecdes, userPass, false);
+    str_AesCbc_base64(desDecsrc, strDecdes, (int)sizeof(strDecdes), userPass, false);
 
     CGI_PRINT("%s recv:\n%s\n", __func__, strDecdes);
     mJson = mprParseJson(strDecdes);
@@ -2757,16 +2761,16 @@ void forgetCheck(HttpConn *conn)
             memset(superPasswd, 0, sizeof(superPasswd));
             g_localUser.getSuperPwd(superPasswd, sizeof(superPasswd));
     
-            char passSaltMd5[80];
+            char superDigest[80];
             char passSalt[160];
-            memset(passSaltMd5, 0, sizeof(passSaltMd5));
+            memset(superDigest, 0, sizeof(superDigest));
             memset(passSalt, 0, sizeof(passSalt));
 
             strlcat(passSalt, superPasswd,sizeof(passSalt));
             strlcat(passSalt, CgiLoginVec[i].salt,sizeof(passSalt));
-            hex_sha256(passSalt, strnlen(passSalt,sizeof(passSalt)), passSaltMd5);
+            hex_sha256(passSalt, strnlen(passSalt,sizeof(passSalt)), superDigest);
 
-            if (strcmp(passSaltMd5, superPassword)) break;
+            if (strcmp(superDigest, superPassword)) break;
 
             httpSetStatus(conn, 200);
             statusValue = 200;
@@ -3244,9 +3248,9 @@ void DdnsConfig(HttpConn *conn)
     CGI_PRINT("[%s] resp\n%s\n", __func__, mprJsonToString(jsonResp, MPR_JSON_PRETTY));
 
     delete pCfgDdns;
-    char base64Encdes[4096];
+    char base64Encdes[8192];
     memset(base64Encdes, 0, sizeof(base64Encdes));
-    int retval = str_Des_base64(mprJsonToString(jsonResp, MPR_JSON_QUOTES), base64Encdes, userPass, true);
+    int retval = str_AesCbc_base64(mprJsonToString(jsonResp, MPR_JSON_QUOTES), base64Encdes, (int)sizeof(base64Encdes), userPass, true);
     if (retval <= 0) return;
 
     MprJson *jsonContent = mprCreateJson(MPR_JSON_OBJ);
@@ -3375,9 +3379,9 @@ void EmailConfig(HttpConn *conn)
 
     CGI_PRINT("[%s] resp\n%s\n", __func__, mprJsonToString(jsonResp, MPR_JSON_PRETTY));
 
-    char base64Encdes[4096];
+    char base64Encdes[8192];
     memset(base64Encdes, 0, sizeof(base64Encdes));
-    int retval = str_Des_base64(mprJsonToString(jsonResp, MPR_JSON_QUOTES), base64Encdes, userPass, true);
+    int retval = str_AesCbc_base64(mprJsonToString(jsonResp, MPR_JSON_QUOTES), base64Encdes, (int)sizeof(base64Encdes), userPass, true);
     if (retval <= 0) return;
 
     MprJson *jsonContent = mprCreateJson(MPR_JSON_OBJ);
@@ -3429,8 +3433,8 @@ void Emailtest(HttpConn *conn)
         ConfigNetserver.update();
         CONFIG_NET_EMAIL &configNetserver = ConfigNetserver.getConfig();
 
-        char desDecsrc[4096];
-        char strDecdes[4096];
+        char desDecsrc[8192];
+        char strDecdes[8192];
         memset(desDecsrc, 0, sizeof(desDecsrc));
         memset(strDecdes, 0, sizeof(strDecdes));
 
@@ -3446,7 +3450,7 @@ void Emailtest(HttpConn *conn)
             strlcpy(configNetserver.Title, readJson, sizeof(configNetserver.Title));
         }
 
-        int retval = str_Des_base64(desDecsrc, strDecdes, userPass, false);
+        int retval = str_AesCbc_base64(desDecsrc, strDecdes, (int)sizeof(strDecdes), userPass, false);
         if (retval <= 0) return httpFinalize(conn);
 
         mJson = mprParseJson(strDecdes);
@@ -3634,9 +3638,9 @@ void FtpConfig(HttpConn *conn)
     CGI_PRINT("[%s] resp\n%s\n", __func__, mprJsonToString(jsonResp, MPR_JSON_PRETTY));
 
     delete pCfgFTPServer;
-    char base64Encdes[4096];
+    char base64Encdes[8192];
     memset(base64Encdes, 0, sizeof(base64Encdes));
-    int retval = str_Des_base64(mprJsonToString(jsonResp, MPR_JSON_QUOTES), base64Encdes, userPass, true);
+    int retval = str_AesCbc_base64(mprJsonToString(jsonResp, MPR_JSON_QUOTES), base64Encdes, (int)sizeof(base64Encdes), userPass, true);
     if (retval <= 0) return;
 
     MprJson *jsonContent = mprCreateJson(MPR_JSON_OBJ);
@@ -3823,9 +3827,9 @@ extern void PppoeConfig(HttpConn *conn)
     mprWriteJsonObj(jsonResp, "Server", jsonServer);
     //CGI_PRINT("[%s] resp\n%s\n", __func__, mprJsonToString(jsonResp, MPR_JSON_QUOTES));
 
-    char base64Encdes[4096];
+    char base64Encdes[8192];
     memset(base64Encdes, 0, sizeof(base64Encdes));
-    int retval = str_Des_base64(mprJsonToString(jsonResp, MPR_JSON_QUOTES), base64Encdes, userPass, true);
+    int retval = str_AesCbc_base64(mprJsonToString(jsonResp, MPR_JSON_QUOTES), base64Encdes, (int)sizeof(base64Encdes), userPass, true);
     if (retval <= 0) return;
 
     MprJson *jsonContent = mprCreateJson(MPR_JSON_OBJ);
@@ -7356,8 +7360,7 @@ void UpgradeInit(HttpConn *conn)
 {
     "fileName": "firmware_v1.2.3.bin",
     "fileSize": 16,
-    "chunkSize": 65536,
-    "md5": "abc123def456..."
+    "chunkSize": 65536
 }
 */
     if (!checkSessionIdValid(conn))
@@ -7483,463 +7486,26 @@ void UpgradeInit(HttpConn *conn)
     CGI_PRINT("[%s] resp\n%s\n", __func__, mprJsonToString(jsonResp, MPR_JSON_PRETTY));
     httpWrite(conn->writeq, mprJsonToString(jsonResp, MPR_JSON_QUOTES));
     httpFinalize(conn);
-
-#if 0
-    memset(&g_upgrade,0,sizeof(Upgrade_t));
-    cchar *readJson = mprReadJson(mJson, "md5");
-    if(readJson)
-    {
-        strlcpy(g_upgrade.md5, readJson,sizeof(g_upgrade.md5));
-    }
-    readJson = mprReadJson(mJson, "fileSize");
-    if(readJson)
-    {
-        g_upgrade.fileSize = stoi(readJson);
-    }
-
-    // SD
-    _uint64 totle= 0;
-    _uint64  free = 0;
-    {
-        IDE_INFO64 ideinfor64; 
-        g_DriverManager.GetIdeInfo(&ideinfor64);
-        if(ideinfor64.ide_num > 0) //
-        {
-            SYS_USE_INFO info;
-            g_DriverManager.GetFSInfo(&info);
-
-            int nTotal, nEmpty;
-            
-            nTotal = (info.drive_space-130);//130MB
-            nEmpty = info.drive_free_space;
-            if (nEmpty > nTotal)
-                nEmpty = nTotal;
-            
-            totle = nTotal;
-            free = nEmpty;
-        }
-    }
-    g_upgrade.upgradeFile = fopen(IPC_APP_UPGRADE_FILE , "wb+" );
-
-    httpAddHeaderString(conn, "Content-Type", "application/json");
-    MprJson *jsonResp = mprCreateJson(MPR_JSON_OBJ);
-
-    if(!g_upgrade.upgradeFile || free < (g_upgrade.fileSize + 8))
-    {
-        mprWriteJson(jsonResp, "statusCode", "1001", MPR_JSON_STRING);
-        mprWriteJson(jsonResp, "statusString", "Storage space is insufficient", MPR_JSON_STRING);
-        CGI_PRINT("[%s] resp\n%s\n", __func__, mprJsonToString(jsonResp, MPR_JSON_PRETTY));
-        httpWrite(conn->writeq, mprJsonToString(jsonResp, MPR_JSON_QUOTES));
-        httpFinalize(conn);
-        return;
-    }
-
-    mprWriteJson(jsonResp, "statusString", "OK", MPR_JSON_STRING);
-    CGI_PRINT("[%s] resp\n%s\n", __func__, mprJsonToString(jsonResp, MPR_JSON_PRETTY));
-    httpWrite(conn->writeq, mprJsonToString(jsonResp, MPR_JSON_QUOTES));
-    httpFinalize(conn);
-
-    CGI_PRINT("%s upgradeFile:%p fileSize:%d free:%llu\n", __func__, g_upgrade.upgradeFile, g_upgrade.fileSize, free);
-#if 0 
-	//
-	CUpgrader::instance()->prepare();
-	SystemShell("echo 3 > /proc/sys/vm/drop_caches");
-    SystemDropCaches();
-	usleep(1000);
-
-    usleep(1000*100);
-    WatchdogDestory();
-    pthread_t pid = 0;
-    static int needReboot = 3;
-    pthread_create(&pid, NULL, CGIRebootThread, &needReboot);
-
-#else
-	SystemShell("rm -rf /var/wpa_supplicant");
-	SystemShell("rm -rf /var/hostapd");
-	SystemShell("rm -rf /var/a*");
-	SystemShell("rm -rf /var/c*");
-	SystemShell("rm -rf /var/d*");
-	SystemShell("rm -rf /var/n*");
-	SystemShell("rm -rf /var/r*");
-	SystemShell("rm -rf /var/test.*");
-	SystemShell("rm -rf /var/udhcpd");
-    int ID = -1;
-    char saveCMD[128] = {0};
-    ID = SystemGetPID("udhcpd");
-    if(ID != -1)
-    {
-        memset(saveCMD, 0, sizeof(saveCMD));
-        snprintf(saveCMD,sizeof(saveCMD), "kill -9 %d", ID);
-        SystemShell(saveCMD);
-        sleep(1);
-    }
-    
-    ID = SystemGetPID("wpa_supplicant");
-    if(ID != -1)
-    {
-        memset(saveCMD, 0, sizeof(saveCMD));
-        snprintf(saveCMD,sizeof(saveCMD), "kill -9 %d", ID);
-        SystemShell(saveCMD);
-        sleep(1);
-    }
-    
-    ID = SystemGetPID("hostapd");
-    if(ID != -1)
-    {
-        memset(saveCMD, 0, sizeof(saveCMD));
-        snprintf(saveCMD, sizeof(saveCMD),"kill -9 %d", ID);
-        SystemShell(saveCMD);
-        sleep(1);
-    }
-    ID = SystemGetPID("gaia");
-    if(ID != -1)
-    {
-        memset(saveCMD, 0, sizeof(saveCMD));
-        snprintf(saveCMD, sizeof(saveCMD),"kill -9 %d", ID);
-        SystemShell(saveCMD);
-        sleep(1);
-    }
-    ID = SystemGetPID("ntpd");
-    if(ID != -1)
-    {
-        memset(saveCMD, 0, sizeof(saveCMD));
-        snprintf(saveCMD,sizeof(saveCMD), "kill -9 %d", ID);
-        SystemShell(saveCMD);
-        sleep(1);
-    }
-    ID = SystemGetPID("syslogd");
-    if(ID != -1)
-    {
-        memset(saveCMD, 0, sizeof(saveCMD));
-        snprintf(saveCMD,sizeof(saveCMD), "kill -9 %d", ID);
-        SystemShell(saveCMD);
-        sleep(1);
-    }
-    ID = SystemGetPID("klogd");
-    if(ID != -1)
-    {
-        memset(saveCMD, 0, sizeof(saveCMD));
-        snprintf(saveCMD,sizeof(saveCMD), "kill -9 %d", ID);
-        SystemShell(saveCMD);
-        sleep(1);
-    }
-    
-	sync();
-    for(int i = 0; i < 2; i++)
-	{
-		char saveCMD[256];
-		int ID = -1;
-		ID = SystemGetPID("udhcpc");
-		if(ID != -1)
-		{
-			memset(saveCMD, 0, sizeof(saveCMD));
-			snprintf(saveCMD,sizeof(saveCMD), "kill -9 %d", ID);
-			SystemShell(saveCMD);
-		}
-	}
-	SystemShell("echo 3 > /proc/sys/vm/drop_caches");
-
-	//
-	CUpgrader::instance()->prepare();
-	SystemShell("echo 3 > /proc/sys/vm/drop_caches");
-    SystemDropCaches();
-	// usleep(1000);
-
-    g_Challenger.Cleanup();
-    delete &g_PacketManager;
-    g_Encode.StopMonitor();
-    CDevCapture::stopAllCapture();
-
-    // g_TimerManager.Stop();
-    g_General.Stop();
-    // g_Alarm.Stop();
-
-    SystemDropCaches();
-#endif
-#endif
-
 }
+
+#if WEB_UPGRADE_HISTORY
 //  wbsrv 
 void UpgradeDownload(HttpConn *conn)
 {
     return;
-    #if 0
-    if (!checkSessionIdValid(conn))
-    {
-        return;
-    }
-
-    HttpRx *rx = conn->rx;
-    const char *chunkIndexStr = NULL;
-    HttpUploadFile *chunkFile = NULL;
-    char *chunkData = NULL;
-    int receivedSize = 0;
-    std::string statusString = "OK";
-    int statusCode = 0;
-    
-    FILE *fp = NULL;
-    long fileSize = 0;
-    size_t bytesRead = 0;
-
-    httpSetStatus(conn, 200);
-
-    MprJson *jsonResp = mprCreateJson(MPR_JSON_OBJ);
-
-    /*  */ 
-    chunkIndexStr = httpGetParam(conn, "chunkIndex", NULL);
-    if (!chunkIndexStr) {
-        statusString = "Parameter error";
-        statusCode = 2001;
-        goto Exit;
-    }
-    CGI_PRINT("%s, recv chunkIndex: %d \n", __func__, strtol(chunkIndexStr,NULL,10));
-
-    /*  */ 
-    if (!rx->files || mprGetListLength(rx->files) <= 0) {
-        statusString = "Invalid file";
-        statusCode = 2002;
-        goto Exit;
-    }
-    chunkFile = (HttpUploadFile*)mprGetItem(rx->files, 0);
-    if (!chunkFile || !chunkFile->filename) {
-        statusString = "Invalid file";
-        statusCode = 2002;
-        goto Exit;
-    }
-    fp = fopen(chunkFile->filename, "rb");
-    if (!fp) {
-        statusString = "Invalid file";
-        statusCode = 2002;
-        goto Exit;
-    }
-    fseek(fp, 0, SEEK_END);
-    fileSize = ftell(fp);
-    fseek(fp, 0, SEEK_SET);
-
-    if (fileSize <= 0 || fileSize > 128 * 1024) {
-        CGI_PRINT("invalid chunk size: %ld\n", fileSize);
-        fclose(fp);
-        unlink(chunkFile->filename);
-        statusString = "Invalid file";
-        statusCode = 2002;
-        goto Exit;
-    }
-    chunkData = (char*)malloc(fileSize);
-    if (!chunkData) {
-        fclose(fp);
-        unlink(chunkFile->filename);
-        statusString = "Data upload failed";
-        statusCode = 2003;
-        goto Exit;
-    }
-    bytesRead = fread(chunkData, 1, fileSize, fp);
-    fclose(fp);
-    if (bytesRead != fileSize) {
-        free(chunkData);
-        unlink(chunkFile->filename);
-        statusString = "Data upload failed";
-        statusCode = 2003;
-        goto Exit;
-    }
-    receivedSize = bytesRead;
-    CGI_PRINT("%s, read success, chunkIndex: %d, %ld bytes T_TarHeader:%d\n", __func__, strtol(chunkIndexStr,NULL,10),
-     fileSize, sizeof(T_TarHeader));
-
-    /*  */
-    static bool bHeader = false;
-    static int curSize = 0;
-    if (false == bHeader) 
-    {
-        int headLen = 0;
-        if (bytesRead > sizeof(T_TarHeader)) 
-        {
-            printf("upgradeFile = %p\n", g_upgrade.upgradeFile);
-            if (!CUpgrader::instance()->CheckUpgradeHeade((char *)chunkData, headLen) || g_upgrade.upgradeFile == NULL) 
-            {
-                printf("Header is invalid! or No SD card!\n");
-                free(chunkData);
-                unlink(chunkFile->filename); 
-                //,
-                g_Challenger.Reboot();
-                return;
-            } 
-            else 
-            {
-                printf("Header Check success !\n");
-            }
-            bHeader = true;
-            fwrite((char *)chunkData + headLen, 1, bytesRead - headLen, g_upgrade.upgradeFile);
-            memcpy_s(&g_upgrade.pakHead,sizeof(g_upgrade.pakHead), chunkData, sizeof(g_upgrade.pakHead));
-            MD5Init(&g_upgrade.Md5Ctx);
-            MD5Update(&g_upgrade.Md5Ctx, (unsigned char *)chunkData + headLen, bytesRead - headLen);
-        }
-    } 
-    else 
-    {
-        if (g_upgrade.upgradeFile) 
-        { 
-            curSize += bytesRead;
-            fwrite(chunkData, 1, bytesRead, g_upgrade.upgradeFile);
-            MD5Update(&g_upgrade.Md5Ctx, (unsigned char*)chunkData, bytesRead);
-        }
-    }
-    free(chunkData);
-    goto Exit;
-
-Exit:
-    httpAddHeaderString(conn, "Content-Type", "application/json");
-    mprWriteJson(jsonResp, "statusString", statusString.c_str(), MPR_JSON_STRING);
-    mprWriteJson(jsonResp, "statusCode", sfmt("%d",statusCode), MPR_JSON_NUMBER);
-
-    if (statusCode == 0) {
-        mprWriteJson(jsonResp, "chunkIndex", sfmt("%d", strtol(chunkIndexStr ? chunkIndexStr : "-1",NULL,10)), MPR_JSON_NUMBER);
-        mprWriteJson(jsonResp, "receivedSize", sfmt("%d", receivedSize), MPR_JSON_NUMBER);
-    }
-
-    CGI_PRINT("[%s] resp\n%s\n", __func__, mprJsonToString(jsonResp, MPR_JSON_PRETTY));
-    httpWrite(conn->writeq, mprJsonToString(jsonResp, MPR_JSON_QUOTES));
-    httpFinalize(conn);
-    #endif 
-
 }
 //  wbsrv 
 void UpgradeFinalize(HttpConn *conn)
 {
     return;
-    #if 0
-    if (!checkSessionIdValid(conn))
-    {
-        return;
-    }
-
-    std::string statusString = "OK";
-    int statusCode = 0;
-
-    httpSetStatus(conn, 200);
-
-    MprJson *jsonResp = mprCreateJson(MPR_JSON_OBJ);
-    httpAddHeaderString(conn, "Content-Type", "application/json");
-
-    SystemDropCaches();
-    g_upgrade.StartUpdate = 1;
-    if(g_upgrade.upgradeFile)
-    {
-        fclose(g_upgrade.upgradeFile);
-    }
-    g_upgrade.upgradeFile = NULL;
-
-    sync();
-	FILE *pfd = fopen(IPC_APP_UPGRADE_FILE, "r");
-	if(NULL == pfd)
-	{
-		CGI_PRINT("download upgrade file failure!!!\n");
-        mprWriteJson(jsonResp, "statusString", "The firmware failed to open", MPR_JSON_STRING);
-        mprWriteJson(jsonResp, "statusCode", "3001", MPR_JSON_NUMBER);
-        CGI_PRINT("[%s] resp\n%s\n", __func__, mprJsonToString(jsonResp, MPR_JSON_PRETTY));
-        httpWrite(conn->writeq, mprJsonToString(jsonResp, MPR_JSON_QUOTES));
-        httpFinalize(conn);
-        sleep(2);
-		g_Challenger.Reboot();
-		return;
-	}
-
-
-    char result[64];
-    memset(result, 0, sizeof(result));
-    MD5Final((unsigned char*)result, &g_upgrade.Md5Ctx);
-
-    char result_hex[64] = {0};
-    for(int i=0;i<=16;i++)
-    {
-        int val = result[i] >> 4;
-        if(val < 0xa )
-        {
-            result_hex[i*2] = 48+val;
-        }
-        else 
-        {
-            result_hex[i*2] = 97 + val -0x0a;
-        }
-        val = result[i] & 0x0f;
-        if(val < 0xa )
-        {
-            result_hex[i*2+1] = 48+val;
-        }
-        else 
-        {
-            result_hex[i*2+1] = 97 + val -0x0a;
-        }
-    }
-
-    int ret_very = verify_sign((unsigned char*)result_hex,32,(unsigned char*)g_upgrade.pakHead.signVery,256);
-    if(ret_very!= 0)
-    {
-        CGI_PRINT("veriy pak failed.\n");
-
-        mprWriteJson(jsonResp, "statusString", "Firmware verification failed", MPR_JSON_STRING);
-        mprWriteJson(jsonResp, "statusCode", "3002", MPR_JSON_NUMBER);
-        CGI_PRINT("[%s] resp\n%s\n", __func__, mprJsonToString(jsonResp, MPR_JSON_PRETTY));
-        httpWrite(conn->writeq, mprJsonToString(jsonResp, MPR_JSON_QUOTES));
-        httpFinalize(conn);
-        if(access(IPC_APP_UPGRADE_FILE, F_OK) == 0)
-        {
-            unlink(IPC_APP_UPGRADE_FILE);
-        }
-        sleep(2);
-        g_Challenger.Reboot();
-        return;
-    }
-	
-	fseek(pfd, 0, SEEK_END);
-	static long local_file_size = ftell(pfd); //
-	fseek(pfd, 0, SEEK_SET);
-	fclose(pfd);
-
-    mprWriteJson(jsonResp, "statusString", "OK", MPR_JSON_STRING);
-    CGI_PRINT("[%s] resp\n%s\n", __func__, mprJsonToString(jsonResp, MPR_JSON_PRETTY));
-    httpWrite(conn->writeq, mprJsonToString(jsonResp, MPR_JSON_QUOTES));
-    httpFinalize(conn);
-
-    // 
-    pthread_t pid = 0;
-    // pthread_create(&pid, NULL, WriteFwThread, &local_file_size);
-    #endif
 }
 
 //  wbsrv 
 void UpgradeCancel(HttpConn *conn)
 {
     return;
-    #if 0
-    if (!checkSessionIdValid(conn))
-    {
-        return;
-    }
-
-    httpSetStatus(conn, 200);
-    MprJson *mJson = httpGetParams(conn);
-    if (mJson->length > 0)
-    {
-        CGI_PRINT("%s recv body:\n%s\n", __func__, mprJsonToString(mJson, MPR_JSON_PRETTY));
-    }
-
-    cchar *readJson = mprReadJson(mJson, "reboot");
-    if(readJson)
-    {
-        MprJson *jsonResp = mprCreateJson(MPR_JSON_OBJ);
-        httpAddHeaderString(conn, "Content-Type", "application/json");
-        mprWriteJson(jsonResp, "statusString", "OK", MPR_JSON_STRING);
-        CGI_PRINT("[%s] resp\n%s\n", __func__, mprJsonToString(jsonResp, MPR_JSON_PRETTY));
-        httpWrite(conn->writeq, mprJsonToString(jsonResp, MPR_JSON_QUOTES));
-        httpFinalize(conn);
-
-        pthread_t pid = 0;
-        static int needReboot = 1;
-        pthread_create(&pid, NULL, CGIRebootThread, &needReboot);
-    }
-    #endif
-
 }
+#endif
 
 void RecordConfig(HttpConn *conn)
 {
@@ -9901,10 +9467,10 @@ bool CheckBasicUser(HttpConn *conn)
 			{
 				if (!strcmp(webUserName, cfgUserAll[userIndex]["Name"].asCString()))
 				{
-					char passSaltMd5[64];
-					memset(passSaltMd5, 0, sizeof(passSaltMd5));
-					g_userManager.WJA_Superencipherment((char *)cfgUserAll[userIndex]["Password"].asCString(), passSaltMd5, false);
-					if (!strcmp(passSaltMd5, webPassWord)  || "" == cfgUserAll[userIndex]["Password"].asString())
+					char plainPwd[64];
+					memset(plainPwd, 0, sizeof(plainPwd));
+					g_userManager.WJA_Superencipherment((char *)cfgUserAll[userIndex]["Password"].asCString(), plainPwd, false);
+					if (!strcmp(plainPwd, webPassWord)  || "" == cfgUserAll[userIndex]["Password"].asString())
 					{
 						return true;
 					}
@@ -10198,15 +9764,6 @@ void ISAPI_ChannelInfo(HttpConn *conn)
 	g_userManager.getUser("admin", user);
 	printf("%s:%d g_userManager.getUser user:[admin] Password:[%s]\n",__func__,__LINE__,user["Password"].asString().c_str());
 	strlcpy(password , user["Password"].asString().c_str(),sizeof(password)-1);
-
-	//DES
-	char passSaltMd5[64];
-	memset(passSaltMd5, 0, sizeof(passSaltMd5));
-	char passwdMd5Key[16];
-	memset(passwdMd5Key, 0, sizeof(passwdMd5Key));
-	g_userManager.WJA_Superencipherment((char *)user["Password"].asString().c_str(), passSaltMd5, false);
-	hex_md5(passSaltMd5, strnlen(passSaltMd5,sizeof(passSaltMd5)), passwdMd5Key);
-	printf("%s:%d passSaltMd5:%s passwdMd5Key:%s\n",__func__,__LINE__,passSaltMd5,passwdMd5Key);
 
 	InputPortDescriptor->LinkEndChild(CreateParamElement("userName", "admin"));
 	InputPortDescriptor->LinkEndChild(CreateParamElement("password", password));

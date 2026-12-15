@@ -947,72 +947,66 @@ CPacketManager::MemoryDelay(false);
 void CChallenger::WriteAesKeyToOTP()
 {
     /// XXX holy 2026-03-18
-	//  SecureBootManager OTP
+	// AES-256  32 id=3  4  16 id=4  5  16 
+	//  eFuse 
+	//  insmod ksysinfo.koVPP=C_GPIO(22) ipcam
     const char *kOtpMarkFile = "/mnt/mtd/CheckOTP";
     const int kOtpSlotId = 3;
+
+    if (access(kOtpMarkFile, F_OK) == 0) {
+        printf("[OTP] mark %s exists, skip otp write\n", kOtpMarkFile);
+        return;
+    }
+
     SecureBootManager sbm;
     if (!sbm.openDevice()) {
         printf("[OTP] open device failed, skip otp init\n");
         return;
     }
 
-    OTP_KEY_S otp_key;
-    memset(&otp_key, 0, sizeof(otp_key));
-    if (!sbm.readOtpKey(kOtpSlotId, &otp_key)) {
-        printf("[OTP] read key(id=%d) failed, skip otp write\n", kOtpSlotId);
-        return;
-    }
-
-    printf("Read OTP key(before write) id=%d value:", otp_key.id);
-    bool all_zero = true;
-    for (int j = 0; j < 16; ++j) {
-        if (((unsigned char)otp_key.key[j]) != 0x00) {
-            all_zero = false;
-        }
-    }
-    for (int j = 0; j < 16; ++j) {
-        printf("%02x ", (unsigned char)otp_key.key[j]);
-    }
-    printf("\n");
-
-    //  key  0
-    if (!all_zero && access(kOtpMarkFile, F_OK) == 0) {
-        printf("[OTP] mark exists and key is not zero, skip writing\n");
-        return;
-    }
-
-    // key  0
-    if (!all_zero) {
-        FILE *mark = fopen(kOtpMarkFile, "w");
-        if (mark != NULL) {
-            fclose(mark);
-            printf("[OTP] key already programmed, created mark file\n");
-        } else {
-            printf("[OTP] key already programmed, create mark file failed\n");
-        }
-        return;
-    }
-
     if (!sbm.writeRandomOtpKey(kOtpSlotId)) {
-        printf("[OTP] write random key failed, keep running without mark\n");
+        printf("[OTP] write aes256 failed, keep running without mark\n");
         return;
     }
 
-    memset(&otp_key, 0, sizeof(otp_key));
-    if (sbm.readOtpKey(kOtpSlotId, &otp_key)) {
-        printf("Read OTP key(after write) id=%d value:", otp_key.id);
+    bool bothReady = true;
+    for (int id = kOtpSlotId; id <= kOtpSlotId + 1; ++id) {
+        OTP_KEY_S otp_key;
+        memset(&otp_key, 0, sizeof(otp_key));
+        if (!sbm.readOtpKey(id, &otp_key)) {
+            printf("[OTP] read key(id=%d) after write failed\n", id);
+            bothReady = false;
+            continue;
+        }
+        printf("[OTP] final id=%d:", id);
         for (int j = 0; j < 16; ++j) {
-            printf("%02x ", (unsigned char)otp_key.key[j]);
+            printf(" %02x", (unsigned char)otp_key.key[j]);
         }
         printf("\n");
+        bool allZero = true;
+        for (int j = 0; j < 16; ++j) {
+            if ((unsigned char)otp_key.key[j] != 0x00) {
+                allZero = false;
+                break;
+            }
+        }
+        if (allZero) {
+            printf("[OTP] id=%d still empty after write path\n", id);
+            bothReady = false;
+        }
+    }
+
+    if (!bothReady) {
+        printf("[OTP] slots not ready, do not create mark\n");
+        return;
     }
 
     FILE *mark = fopen(kOtpMarkFile, "w");
     if (mark != NULL) {
         fclose(mark);
-        printf("[OTP] write success, created mark file\n");
+        printf("[OTP] aes256 slots ready, created mark file\n");
     } else {
-        printf("[OTP] write success, create mark file failed\n");
+        printf("[OTP] aes256 slots ready, create mark file failed\n");
     }
 }
 

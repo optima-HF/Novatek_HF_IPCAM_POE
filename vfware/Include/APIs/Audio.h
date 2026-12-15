@@ -146,7 +146,8 @@ enum audio_encode_type
 	G711_ULAW,
 	IMA_ADPCM_8K16BIT,
 	PCM_8K16BIT,
-	PCM_16K16BIT
+	PCM_16K16BIT,
+	AAC_ADTS
 };
 
 typedef struct tagAUDIOIN_FORMAT

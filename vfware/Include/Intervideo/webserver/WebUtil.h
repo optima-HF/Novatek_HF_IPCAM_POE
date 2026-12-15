@@ -145,7 +145,15 @@ bool genrand(char *str, int len);
   * \param  AESKey AES/
   * \return : <=0, /
 */
-int str_AES_base64(char *inStr, char *outStr, unsigned char *AESKey, bool type = true); 
+int str_AES_base64(char *inStr, char *outStr, unsigned char *AESKey, bool type = true);
+
+/*! CGI  AES-128-CBC + PKCS7 + Base64 OTP 
+  * Base64( IV[16] || AES-128-CBC(PKCS7()) )
+  * sessionDigest  SHA-256  64  16 
+  * type true false  4096 outStr  8192
+  *  <=0 outStr  inStr 
+*/
+int str_AesCbc_base64(char *inStr, char *outStr, int outCap, char *sessionDigest, bool type);
 
 int getChannel(char* url);
 

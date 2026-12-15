@@ -382,9 +382,9 @@ private:
 	volatile bool	m_smartAlarm;
 };
 
-#if defined(HIFOCUS) && defined(_FUN_SD_RECORD)
-#define HF_EVT_SD_REC
-#endif
+/* One file at a time, same as RTK: an event packs the current file and the next
+ * file takes the event type. A second file written beside the 5-minute file
+ * overlaps on the timeline, so HF_EVT_SD_REC stays off. */
 
 #ifdef HF_EVT_SD_REC
 #include <deque>

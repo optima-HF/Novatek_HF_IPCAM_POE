@@ -59,6 +59,15 @@ fi
 
 killall -9 daemon
 
+### aes 密钥写入依赖 /dev/sysinfo，由 ksysinfo.ko 创建
+if [ -f /mnt/custom/ksysinfo.ko ]; then
+	echo "insmod /mnt/custom/ksysinfo.ko"
+	insmod /mnt/custom/ksysinfo.ko
+	echo "insmod ksysinfo.ko ret=$?"
+else
+	echo "ksysinfo.ko not found, /dev/sysinfo will be missing"
+fi
+
 if [ -x /mnt/mtd/start.sh ]; then
 	/mnt/mtd/start.sh
 	exit

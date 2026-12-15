@@ -21,7 +21,6 @@
 #include "Configs/ConfigCamera.h"
 #include "System/DevSearchGlobal.h"
 #include "Functions/DriverManager.h"
-#include "ez_libs/ezutil/md5.h"
 #include "Functions/Upgrader.h"
 
 #ifdef ONVIFNEW
@@ -31,7 +30,11 @@
 
 #endif
 
-
+/**
+ * Web
+ * web
+ */
+#define WEB_UPGRADE_HISTORY 0
 
 
 void sessionIdThreadBody(void *pdat);
@@ -184,9 +187,11 @@ extern void CustomSnap(HttpConn *conn);
 extern void Version(HttpConn *conn);
 //Upgrade
 extern void UpgradeInit(HttpConn *conn);
+#if WEB_UPGRADE_HISTORY
 extern void UpgradeDownload(HttpConn *conn);
 extern void UpgradeFinalize(HttpConn *conn);
 extern void UpgradeCancel(HttpConn *conn);
+#endif
 
 //Video Manager
 extern void RecordConfig(HttpConn *conn);
@@ -269,8 +274,6 @@ static ENUM_MAP em_StreamType[] =
 typedef struct Upgrade{
     int totalChunks;			// 
 	int chunkSize;				// 
-    char md5[64];				// md5
-    MD5_CTX Md5Ctx;             // md5
     FILE *upgradeFile;          // 
     size_t fileSize; 			// 
 	int StartUpdate; 			// 

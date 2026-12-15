@@ -611,6 +611,12 @@ int CaptureFlameDetectGetState(unsigned int* pData);
 
 int CaptureGetVpuFrame(const char* outputName);
 
+/* On-demand JPEG. Caller owns one ref and must JpegSnapRelease. max_age_ms 0 forces a new shot. */
+typedef struct JpegSnapImage JpegSnapImage;
+JpegSnapImage *JpegSnapAcquire(int channel, int max_age_ms, int timeout_ms);
+const unsigned char *JpegSnapImageBytes(const JpegSnapImage *img, unsigned int *len);
+void JpegSnapRelease(JpegSnapImage *img);
+
 #ifdef __cplusplus
 }
 #endif

@@ -1,6 +1,14 @@
-#include <openssl/evp.h>
-#include <stdio.h>
 #include "Intervideo/webserver/WebUtil.h"
+#include <stdio.h>
+#include <fcntl.h>
+#include <unistd.h>
+#if defined(USEOPENSSL)
+#include <openssl/evp.h>
+#elif defined(USEMBDETLS)
+#include "mbedtls/version.h"
+#include "mbedtls/sha256.h"
+#include "mbedtls/aes.h"
+#endif
 #include "System/AppConfig.h"
 #include "Configs/ConfigOnvif.h"
 #include "ez_libs/ezutil/str_opr.h"
@@ -699,8 +707,6 @@ void hex_md5(const char *inStr, int len, char *outStr)
 void hex_sha256(const char *inStr, int len, char *outStr)
 {
     unsigned char hash[32];
-    unsigned int hashLen = 0;
-    EVP_MD_CTX *mdctx;
 
     if (!outStr)
     {
@@ -711,8 +717,11 @@ void hex_sha256(const char *inStr, int len, char *outStr)
     {
         return;
     }
+    memset(hash, 0, sizeof(hash));
 
-    mdctx = EVP_MD_CTX_new();
+#if defined(USEOPENSSL)
+    unsigned int hashLen = 0;
+    EVP_MD_CTX *mdctx = EVP_MD_CTX_new();
     if (!mdctx)
     {
         return;
@@ -726,11 +735,230 @@ void hex_sha256(const char *inStr, int len, char *outStr)
         return;
     }
     EVP_MD_CTX_free(mdctx);
+#elif defined(USEMBDETLS)
+#if MBEDTLS_VERSION_NUMBER >= 0x03000000
+    if (mbedtls_sha256((const unsigned char *)inStr, (size_t)len, hash, 0) != 0)
+    {
+        return;
+    }
+#else
+    if (mbedtls_sha256_ret((const unsigned char *)inStr, (size_t)len, hash, 0) != 0)
+    {
+        return;
+    }
+#endif
+#else
+    return;
+#endif
 
-    for (unsigned int i = 0; i < hashLen; i++)
+    for (unsigned int i = 0; i < 32; i++)
     {
         snprintf(outStr + (i * 2), 3, "%02x", hash[i]);
     }
+}
+
+static int web_aes_hex_nibble(char c)
+{
+    if (c >= '0' && c <= '9') return c - '0';
+    if (c >= 'a' && c <= 'f') return c - 'a' + 10;
+    if (c >= 'A' && c <= 'F') return c - 'A' + 10;
+    return -1;
+}
+
+/* sessionDigest  SHA-256  64 AES-128  16  */
+static int web_aes_key_from_digest(const char *digest, unsigned char key[16])
+{
+    if (!digest)
+    {
+        return -1;
+    }
+    for (int i = 0; i < 16; i++)
+    {
+        int hi = web_aes_hex_nibble(digest[i * 2]);
+        int lo = web_aes_hex_nibble(digest[i * 2 + 1]);
+        if (hi < 0 || lo < 0)
+        {
+            return -1;
+        }
+        key[i] = (unsigned char)((hi << 4) | lo);
+    }
+    return 0;
+}
+
+static int web_aes_random(unsigned char *buf, int len)
+{
+    int fd;
+    int got = 0;
+
+    if (!buf || len <= 0)
+    {
+        return -1;
+    }
+    fd = open("/dev/hwrng", O_RDONLY);
+    if (fd < 0)
+    {
+        return -1;
+    }
+    while (got < len)
+    {
+        ssize_t n = read(fd, buf + got, (size_t)(len - got));
+        if (n < 0)
+        {
+            close(fd);
+            return -1;
+        }
+        if (n == 0)
+        {
+            break;
+        }
+        got += (int)n;
+    }
+    close(fd);
+    return got == len ? 0 : -1;
+}
+
+static int web_aes128_cbc(const unsigned char *key, unsigned char iv[16],
+    const unsigned char *in, unsigned char *out, int len, int enc)
+{
+#if defined(USEOPENSSL)
+    AES_KEY aes;
+    int rc = enc ? AES_set_encrypt_key(key, 128, &aes)
+                 : AES_set_decrypt_key(key, 128, &aes);
+    if (rc != 0)
+    {
+        return -1;
+    }
+    AES_cbc_encrypt(in, out, (size_t)len, &aes, iv, enc ? AES_ENCRYPT : AES_DECRYPT);
+    return 0;
+#elif defined(USEMBDETLS)
+    mbedtls_aes_context ctx;
+    int rc;
+    mbedtls_aes_init(&ctx);
+    rc = enc ? mbedtls_aes_setkey_enc(&ctx, key, 128)
+             : mbedtls_aes_setkey_dec(&ctx, key, 128);
+    if (rc != 0)
+    {
+        mbedtls_aes_free(&ctx);
+        return -1;
+    }
+    rc = mbedtls_aes_crypt_cbc(&ctx, enc ? MBEDTLS_AES_ENCRYPT : MBEDTLS_AES_DECRYPT,
+        (size_t)len, iv, in, out);
+    mbedtls_aes_free(&ctx);
+    return rc == 0 ? 0 : -1;
+#else
+    (void)key;
+    (void)iv;
+    (void)in;
+    (void)out;
+    (void)len;
+    (void)enc;
+    return -1;
+#endif
+}
+
+int str_AesCbc_base64(char *inStr, char *outStr, int outCap, char *sessionDigest, bool type)
+{
+    unsigned char key[16];
+    unsigned char iv[16];
+    /*  4096PKCS7  16 16  IV */
+    unsigned char plainBuf[4096 + 16];
+    /*  1 ez_base64decode  '\0' */
+    unsigned char cryptBuf[16 + 4096 + 16 + 1];
+    int plainLen;
+    int cryptLen;
+    int off;
+
+    if (!inStr || !outStr || outCap <= 1 || !sessionDigest)
+    {
+        return -1;
+    }
+    if (web_aes_key_from_digest(sessionDigest, key) != 0)
+    {
+        return -1;
+    }
+
+    if (type)
+    {
+        plainLen = (int)strnlen(inStr, 4096);
+        if (plainLen >= 4096)
+        {
+            return -1;
+        }
+        memcpy_s(plainBuf, sizeof(plainBuf), inStr, (size_t)plainLen);
+        {
+            int pad = 16 - (plainLen % 16);
+            if (plainLen + pad > (int)sizeof(plainBuf))
+            {
+                return -1;
+            }
+            memset(plainBuf + plainLen, pad, (size_t)pad);
+            plainLen += pad;
+        }
+        if (web_aes_random(iv, 16) != 0)
+        {
+            return -1;
+        }
+        memcpy_s(cryptBuf, sizeof(cryptBuf), iv, 16);
+        if (web_aes128_cbc(key, iv, plainBuf, cryptBuf + 16, plainLen, 1) != 0)
+        {
+            return -1;
+        }
+        cryptLen = 16 + plainLen;
+        if (((cryptLen + 2) / 3) * 4 + 1 > outCap)
+        {
+            return -1;
+        }
+        off = ez_base64encode(outStr, (const char *)cryptBuf, cryptLen);
+        if (off <= 1)
+        {
+            return -1;
+        }
+        off -= 1;
+        outStr[off] = '\0';
+        return off;
+    }
+
+    /* 4128  Base64  5504 ez_base64decode  cryptBuf */
+    if (strnlen(inStr, 5505) >= 5505)
+    {
+        return -1;
+    }
+    cryptLen = ez_base64decode((char *)cryptBuf, inStr);
+    if (cryptLen <= 16 || cryptLen > (int)sizeof(cryptBuf) || ((cryptLen - 16) % 16) != 0)
+    {
+        return -1;
+    }
+    memcpy_s(iv, sizeof(iv), cryptBuf, 16);
+    if (web_aes128_cbc(key, iv, cryptBuf + 16, plainBuf, cryptLen - 16, 0) != 0)
+    {
+        return -1;
+    }
+    {
+        int pad = plainBuf[cryptLen - 16 - 1];
+        int i;
+        if (pad < 1 || pad > 16)
+        {
+            return -1;
+        }
+        for (i = 0; i < pad; i++)
+        {
+            if (plainBuf[cryptLen - 16 - 1 - i] != (unsigned char)pad)
+            {
+                return -1;
+            }
+        }
+        plainLen = cryptLen - 16 - pad;
+    }
+    if (plainLen < 0 || plainLen >= outCap)
+    {
+        return -1;
+    }
+    if (plainLen > 0)
+    {
+        memcpy_s(outStr, (size_t)outCap, plainBuf, (size_t)plainLen);
+    }
+    outStr[plainLen] = '\0';
+    return plainLen;
 }
 
 

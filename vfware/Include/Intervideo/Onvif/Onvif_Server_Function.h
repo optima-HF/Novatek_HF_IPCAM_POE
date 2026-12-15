@@ -407,6 +407,8 @@ typedef struct
 	/*add by dingcan*/
 	int (*SreverGETNet)(int cmd,void * arg);
 	int (*SreverSetNet)(int cmd,void * arg);
+	/*  IP 0  3  */
+	int (*pDiscoveryApplyNetwork)(const char *ip, int prefix, const char *gateway);
 	int (*SreverUpdateUser)(int cmd,void* arg);
 	int (*SreverUpdateDeviceIo)(int cmd,void* arg);
 	int (*ServerUpdateIPfilte)(int cmd,void* arg);
@@ -419,6 +421,7 @@ extern "C"{
 #endif
 	OnvifServerFuc *OnvifGetCommands();
 	int Onvif_Send_VideoDate(unsigned char *Date,int Date_len,int Sockfd);
+	int onvif_discovery_apply_network(const char *ip, int prefix, const char *gateway);
 #ifdef  __cplusplus
 }
 #endif

@@ -2057,14 +2057,14 @@ int SetDdnsConfig(void *mConn, int Index)
 	memset(userPass, 0, sizeof(userPass));
 	checkSessionIdValid(conn, userPass, false);
 
-	char desDecsrc[4096];
-	char strDecdes[4096];
+	char desDecsrc[8192];
+	char strDecdes[8192];
 	memset(desDecsrc, 0, sizeof(desDecsrc));
 	memset(strDecdes, 0, sizeof(strDecdes));
 
 	copy_json_str(desDecsrc, sizeof(desDecsrc), mprReadJson(mJson, "Content"));
 
-	int retval = str_Des_base64(desDecsrc, strDecdes, userPass, false);
+	int retval = str_AesCbc_base64(desDecsrc, strDecdes, (int)sizeof(strDecdes), userPass, false);
 	if (retval <= 0) return 0;
 
 	mJson = mprParseJson(strDecdes);
@@ -2147,8 +2147,8 @@ int SetEmailConfig(void *mConn, int Index)
 	ConfigNetserver.update();
 	CONFIG_NET_EMAIL &configNetserver = ConfigNetserver.getConfig();
 
-	char desDecsrc[4096];
-	char strDecdes[4096];
+	char desDecsrc[8192];
+	char strDecdes[8192];
 	memset(desDecsrc, 0, sizeof(desDecsrc));
 	memset(strDecdes, 0, sizeof(strDecdes));
 
@@ -2161,7 +2161,7 @@ int SetEmailConfig(void *mConn, int Index)
 		strlcpy(configNetserver.Title, mprReadJson(mJson, "Title"), sizeof(configNetserver.Title)); //
 	}
 
-	int retval = str_Des_base64(desDecsrc, strDecdes, userPass, false);
+	int retval = str_AesCbc_base64(desDecsrc, strDecdes, (int)sizeof(strDecdes), userPass, false);
 	if (retval <= 0) return 0;
 
 	mJson = mprParseJson(strDecdes);
@@ -2272,14 +2272,14 @@ int SetFtpConfig(void *mConn, int Index)
 	memset(userPass, 0, sizeof(userPass));
 	checkSessionIdValid(conn, userPass, false);
 
-	char desDecsrc[4096];
-	char strDecdes[4096];
+	char desDecsrc[8192];
+	char strDecdes[8192];
 	memset(desDecsrc, 0, sizeof(desDecsrc));
 	memset(strDecdes, 0, sizeof(strDecdes));
 
 	copy_json_str(desDecsrc, sizeof(desDecsrc), mprReadJson(mJson, "Content"));
 
-	int retval = str_Des_base64(desDecsrc, strDecdes, userPass, false);
+	int retval = str_AesCbc_base64(desDecsrc, strDecdes, (int)sizeof(strDecdes), userPass, false);
 	if (retval <= 0) return 0;
 
 	mJson = mprParseJson(strDecdes);
@@ -3463,7 +3463,7 @@ static int ValidateSnmpV3TextFields(const CONFIG_NET_SNMP *cfgNetSnmp, const cha
             CGI_PRINT("[%s] invalid AuthenMode=%u\n", funcName, cfgNetSnmp->AuthenMode);
             return -1;
         }
-        len = strlen(cfgNetSnmp->AuthenPwd);
+        len = strnlen(cfgNetSnmp->AuthenPwd, sizeof(cfgNetSnmp->AuthenPwd));
         if (len < SNMP_V3_PASSPHRASE_MIN_LEN)
         {
             CGI_PRINT("[%s] AuthenPwd too short len=%u min=%d\n",
@@ -3481,7 +3481,7 @@ static int ValidateSnmpV3TextFields(const CONFIG_NET_SNMP *cfgNetSnmp, const cha
             CGI_PRINT("[%s] invalid EncryptMode=%u\n", funcName, cfgNetSnmp->EncryptMode);
             return -1;
         }
-        len = strlen(cfgNetSnmp->EncryptPwd);
+        len = strnlen(cfgNetSnmp->EncryptPwd, sizeof(cfgNetSnmp->EncryptPwd));
         if (len < SNMP_V3_PASSPHRASE_MIN_LEN)
         {
             CGI_PRINT("[%s] EncryptPwd too short len=%u min=%d\n",
@@ -3896,11 +3896,11 @@ int SetIPv6Config(void *mConn, int Index)
 		goto FAILED;
 	}
 
-	if (LinkAddr != NULL && strlen(LinkAddr) < IP6_STR_LEN)
+	if (LinkAddr != NULL && strnlen(LinkAddr, IP6_STR_LEN) < IP6_STR_LEN)
 	{
 		strlcpy(cfgIpv6.LinkAddr, LinkAddr, sizeof(cfgIpv6.LinkAddr));
 	}
-	if (GateWay != NULL && strlen(GateWay) < IP6_STR_LEN)
+	if (GateWay != NULL && strnlen(GateWay, IP6_STR_LEN) < IP6_STR_LEN)
 	{
 		strlcpy(cfgIpv6.GateWay, GateWay, sizeof(cfgIpv6.GateWay));
 	}
@@ -4593,7 +4593,7 @@ int SetUserConfig(void *mConn, int Index)
 	memset(userPass, 0, sizeof(userPass));
 	checkSessionIdValid(conn, userPass, false);
 
-	char urlName[128];
+	char urlName[512];
 	memset(urlName, 0, sizeof(urlName));
 	strlcpy(urlName, strstr(conn->rx->uri, "/users/") + strnlen("/users/",16), sizeof(urlName));
 
@@ -4673,11 +4673,11 @@ int SetUserConfig(void *mConn, int Index)
 	memset(newName, 0, sizeof(newName));
 	copy_json_str(newName, sizeof(newName), mprReadJson(mJson, "Name"));
 
-	char urlNameDec[128];
+	char urlNameDec[512];
 	memset(urlNameDec, 0, sizeof(urlNameDec));
 	URLDecode(urlName, strnlen(urlName,sizeof(urlName)), urlNameDec, sizeof(urlNameDec));
-	sscanf(urlNameDec, "%127[^&]", urlNameDec);
-	str_Des_base64(urlNameDec, urlNameDec, userPass, false);
+	sscanf(urlNameDec, "%511[^&]", urlNameDec);
+	str_AesCbc_base64(urlNameDec, urlNameDec, (int)sizeof(urlNameDec), userPass, false);
 	printf("urlNameDec:%s\n",urlNameDec);
 	sscanf(urlNameDec, "%127[^&]", oldName);
 	printf("oldName:%s\n",oldName);
@@ -4704,15 +4704,15 @@ int SetUserConfig(void *mConn, int Index)
 		strlcpy(oldName, urlName, sizeof(oldName));
 	}
 
-	char passWdDecsrc[128];
+	char passWdDecsrc[512];
 	memset(passWdDecsrc, 0, sizeof(passWdDecsrc));
 
 	char newpassword[128];
 	memset(newpassword, 0, sizeof(newpassword));
 	copy_json_str(passWdDecsrc, sizeof(passWdDecsrc), mprReadJson(mJson, "Password"));
-	sscanf(passWdDecsrc, "%127[^&]", passWdDecsrc);
+	sscanf(passWdDecsrc, "%511[^&]", passWdDecsrc);
 	// printf("passWdDecsrc:%s\n",passWdDecsrc);
-	str_Des_base64(passWdDecsrc, newpassword, userPass, false);
+	str_AesCbc_base64(passWdDecsrc, newpassword, (int)sizeof(newpassword), userPass, false);
 	// printf("newpassword:%s\n",newpassword);
 
 	CConfigTable cfgUser;
@@ -4947,20 +4947,20 @@ int SetUserConfig(void *mConn, int Index)
 		bool hasOldPwdInJson = (oldPwdFromJsonReq != NULL && oldPwdFromJsonReq[0] != '\0');
 		if (isUrlEncrypt || hasOldPwdInJson)
 		{
-			char oldpasswordMD5[128];
-			memset(oldpasswordMD5, 0, sizeof(oldpasswordMD5));
-			char oldPwdJson[128];
+			char oldPwdDigest[128];
+			memset(oldPwdDigest, 0, sizeof(oldPwdDigest));
+			char oldPwdJson[512];
 			memset(oldPwdJson, 0, sizeof(oldPwdJson));
 			if (oldPwdFromJsonReq != NULL)
 			{
 				strlcpy(oldPwdJson, oldPwdFromJsonReq, sizeof(oldPwdJson));
 			}
-			sscanf(oldPwdJson, "%127[^&]", oldPwdJson);
+			sscanf(oldPwdJson, "%511[^&]", oldPwdJson);
 			if (strnlen(oldPwdJson, sizeof(oldPwdJson)) > 0)
 			{
 				char oldPwdDec[128];
 				memset(oldPwdDec, 0, sizeof(oldPwdDec));
-				int oldPwdDecRet = str_Des_base64(oldPwdJson, oldPwdDec, userPass, false);
+				int oldPwdDecRet = str_AesCbc_base64(oldPwdJson, oldPwdDec, (int)sizeof(oldPwdDec), userPass, false);
 				bool oldPwdDecValid = false;
 				if (oldPwdDecRet > 0 && strnlen(oldPwdDec, sizeof(oldPwdDec)) > 0)
 				{
@@ -4983,11 +4983,11 @@ int SetUserConfig(void *mConn, int Index)
 					sscanf(oldPwdDec, "%*[^&]&%127s", oldPwdDecDigest);
 					if (strnlen(oldPwdDecDigest, sizeof(oldPwdDecDigest)) > 0)
 					{
-						strlcpy(oldpasswordMD5, oldPwdDecDigest, sizeof(oldpasswordMD5));
+						strlcpy(oldPwdDigest, oldPwdDecDigest, sizeof(oldPwdDigest));
 					}
 					else
 					{
-						hex_sha256(oldPwdDec, strnlen(oldPwdDec, sizeof(oldPwdDec)), oldpasswordMD5);
+						hex_sha256(oldPwdDec, strnlen(oldPwdDec, sizeof(oldPwdDec)), oldPwdDigest);
 					}
 				}
 				else if (strnlen(oldPwdJson, sizeof(oldPwdJson)) == 64)
@@ -5004,35 +5004,35 @@ int SetUserConfig(void *mConn, int Index)
 					}
 					if (hexDigest)
 					{
-						strlcpy(oldpasswordMD5, oldPwdJson, sizeof(oldpasswordMD5));
+						strlcpy(oldPwdDigest, oldPwdJson, sizeof(oldPwdDigest));
 					}
 					else
 					{
-						hex_sha256(oldPwdJson, strnlen(oldPwdJson, sizeof(oldPwdJson)), oldpasswordMD5);
+						hex_sha256(oldPwdJson, strnlen(oldPwdJson, sizeof(oldPwdJson)), oldPwdDigest);
 					}
 				}
 				else
 				{
-					hex_sha256(oldPwdJson, strnlen(oldPwdJson, sizeof(oldPwdJson)), oldpasswordMD5);
+					hex_sha256(oldPwdJson, strnlen(oldPwdJson, sizeof(oldPwdJson)), oldPwdDigest);
 				}
 			}
 			else
 			{
-				sscanf(urlNameDec, "%*[^&]&%127s", oldpasswordMD5);
+				sscanf(urlNameDec, "%*[^&]&%127s", oldPwdDigest);
 			}
-			if (strnlen(oldpasswordMD5, sizeof(oldpasswordMD5)) == 0)
+			if (strnlen(oldPwdDigest, sizeof(oldPwdDigest)) == 0)
 			{
 				mprWriteJson(jsonResp, "statusString", LoadWEBMap("Password Not Match"), MPR_JSON_STRING);
 				httpWrite(conn->writeq, mprJsonToString(jsonResp, MPR_JSON_QUOTES));
 				return STATUS_OK;
 			}
 
-			char newpasswordConfirm[64];
+			char newpasswordConfirm[128];
 			memset(newpasswordConfirm, 0, sizeof(newpasswordConfirm));
 			memset(passWdDecsrc, 0, sizeof(passWdDecsrc));
 			copy_json_str(passWdDecsrc, sizeof(passWdDecsrc), mprReadJson(mJson, "Plain"));
-			sscanf(passWdDecsrc, "%127[^&]", passWdDecsrc);
-			str_Des_base64(passWdDecsrc, newpasswordConfirm, userPass, false);
+			sscanf(passWdDecsrc, "%511[^&]", passWdDecsrc);
+			str_AesCbc_base64(passWdDecsrc, newpasswordConfirm, (int)sizeof(newpasswordConfirm), userPass, false);
 
 			std::string strName = newName;
 			std::string strNewPwd = newpassword;
@@ -5051,9 +5051,9 @@ int SetUserConfig(void *mConn, int Index)
 			}
 
 			g_userManager.WJA_Superencipherment(passWdDecsrc, passWdDecdes, false);
-			char passWdMD5Cmp[128];
-			memset(passWdMD5Cmp, 0, sizeof(passWdMD5Cmp));
-			hex_sha256(passWdDecdes, strnlen(passWdDecdes, sizeof(passWdDecdes)), passWdMD5Cmp);
+			char storedPwdDigest[128];
+			memset(storedPwdDigest, 0, sizeof(storedPwdDigest));
+			hex_sha256(passWdDecdes, strnlen(passWdDecdes, sizeof(passWdDecdes)), storedPwdDigest);
 			//
 			char superPasswd[64];
 			char superPasswdTmp[128];
@@ -5077,16 +5077,16 @@ int SetUserConfig(void *mConn, int Index)
 			}
 			else
 			{
-				for (char *p = oldpasswordMD5; *p; ++p)
+				for (char *p = oldPwdDigest; *p; ++p)
 				{
 					if (*p >= 'A' && *p <= 'Z')
 					{
 						*p = (char)(*p - 'A' + 'a');
 					}
 				}
-				bool oldPwdMatched = (!strcmp(oldpasswordMD5, passWdMD5Cmp) ||
-					!strcmp(oldpasswordMD5, superPasswdTmp) ||
-					!strcmp(oldpasswordMD5, fixsuperPasswdTmp));
+				bool oldPwdMatched = (!strcmp(oldPwdDigest, storedPwdDigest) ||
+					!strcmp(oldPwdDigest, superPasswdTmp) ||
+					!strcmp(oldPwdDigest, fixsuperPasswdTmp));
 
 				if (!oldPwdMatched)
 				{
@@ -5141,10 +5141,10 @@ int SetUserConfig(void *mConn, int Index)
 		const char *newPwd = mprReadJson(mJson, "Password");
 		if (targetUser && targetUser[0] && newPwd && newPwd[0])
 		{
-			char pwdPlain[128] = {0};
+			char pwdPlain[512] = {0};
 			strlcpy(pwdPlain, newPwd, sizeof(pwdPlain));
-			sscanf(pwdPlain, "%127[^&]", pwdPlain);
-			str_Des_base64(pwdPlain, pwdPlain, userPass, false);
+			sscanf(pwdPlain, "%511[^&]", pwdPlain);
+			str_AesCbc_base64(pwdPlain, pwdPlain, (int)sizeof(pwdPlain), userPass, false);
 			for (int i = 0; i < onvif.UserList.UserNum && i < ONVIF_USER_MAX_NUM; i++)
 			{
 				if (strcmp(onvif.UserList.UserInfo[i].Username, targetUser) == 0)

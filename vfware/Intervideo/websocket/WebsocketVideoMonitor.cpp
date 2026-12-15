@@ -91,6 +91,7 @@ static int interrupted_wss, options_wss;
 struct msg {
 	void *payload; /* is malloc'd */
 	size_t len;
+	size_t sent;   /* bytes already accepted by lws_write (partial send) */
 	char binary;
 	char first;
 	char final;
@@ -557,13 +558,34 @@ int CWebSocketServerManage::callback_minimal_server_echo(struct lws *wsi, enum l
 				struct msg *pmsg = (struct msg *)lws_ring_get_element(pss->ring, &pss->tail);
 				if (!pmsg)
 					break;
-				unsigned int msg_len = (unsigned int)pmsg->len;
-				int m = lws_write(wsi, ((unsigned char *)pmsg->payload) + LWS_PRE, pmsg->len, pmsg->binary ? LWS_WRITE_BINARY : LWS_WRITE_TEXT);
-				if (m < (int)pmsg->len) {
+				if (pmsg->sent > pmsg->len)
+					pmsg->sent = pmsg->len;
+				size_t remaining = pmsg->len - pmsg->sent;
+				if (remaining == 0) {
+					sent_bytes += (unsigned int)pmsg->len;
+					lws_ring_consume_single_tail(pss->ring, &pss->tail, 1);
+					continue;
+				}
+				/* Large FaceMeta binary/JSON may exceed one lws_write; continue from offset. */
+				int flags = (pmsg->sent == 0)
+					? (pmsg->binary ? LWS_WRITE_BINARY : LWS_WRITE_TEXT)
+					: LWS_WRITE_CONTINUATION;
+				int m = lws_write(wsi,
+					((unsigned char *)pmsg->payload) + LWS_PRE + pmsg->sent,
+					remaining, (enum lws_write_protocol)flags);
+				if (m < 0) {
+					break;
+				}
+				if (m == 0) {
 					lws_callback_on_writable(wsi);
 					break;
 				}
-				sent_bytes += msg_len;
+				pmsg->sent += (size_t)m;
+				if (pmsg->sent < pmsg->len) {
+					lws_callback_on_writable(wsi);
+					break;
+				}
+				sent_bytes += (unsigned int)pmsg->len;
 				lws_ring_consume_single_tail(pss->ring, &pss->tail, 1);
 			}
 			ring_empty = !lws_ring_get_count_waiting_elements(pss->ring, &pss->tail);
@@ -874,7 +896,7 @@ void CWebSocketServerManageWSS::ThreadProc()
 	wss_info.pvo = &pvo_wss;
 	wss_info.mounts = &mount_wss;
 	wss_info.vhost_name = "0.0.0.0";
-	wss_info.pt_serv_buf_size = 32*1024; 
+	wss_info.pt_serv_buf_size = 32 * 1024; 
 	wss_info.ka_time = 30;               // Keep-alive
 	wss_info.ka_probes = 6;              // Keep-alive
 	wss_info.ka_interval = 5;            // Keep-alive
@@ -948,7 +970,7 @@ void CWebSocketServerManage::ThreadProc()
 	ws_info.pvo = &pvo;
 	ws_info.mounts = &mount;
 	ws_info.vhost_name = "0.0.0.0";
-	ws_info.pt_serv_buf_size = 32*1024;  //32k
+	ws_info.pt_serv_buf_size = 32 * 1024;  //32k
 	ws_info.ka_time = 30;
 	ws_info.ka_probes = 6;
 	ws_info.ka_interval = 5;
@@ -1475,6 +1497,131 @@ bool CWebSocketServerManage::WebSocket_Api_FaceMetaUnsubscribe(struct lws *wsi, 
 extern "C" int FaceMetaGetLastCrop(int *out6);
 #endif
 
+/*
+ * FaceMeta binary push (subscribe/push on same WS):
+ *   [32-byte LE fixed hdr][faceMax(=1) * 16-byte rect in JPEG pixels][JPEG]
+ * magic 'FMB2'=0x32424D46, cmd=822.
+ * Rects are already mapped to this JPEG; web crops without refW/refH.
+ * Web: only panorama with a valid detect box (FMB2). No box => no WS push.
+ * BSP/ONVIF face crop (255) unchanged and never pushed on this path.
+ */
+#define FACE_META_BIN_MAGIC   0x32424D46u
+#define FACE_META_BIN_FIXED   32
+#define FACE_META_BIN_FACE_MAX 1
+#define FACE_META_BIN_RECT_SZ 16
+#define FACE_META_BIN_HDR_LEN (FACE_META_BIN_FIXED + FACE_META_BIN_FACE_MAX * FACE_META_BIN_RECT_SZ)
+
+static void FaceMetaBinPutU16(unsigned char *p, unsigned v)
+{
+	p[0] = (unsigned char)(v & 0xff);
+	p[1] = (unsigned char)((v >> 8) & 0xff);
+}
+
+static void FaceMetaBinPutU32(unsigned char *p, unsigned v)
+{
+	p[0] = (unsigned char)(v & 0xff);
+	p[1] = (unsigned char)((v >> 8) & 0xff);
+	p[2] = (unsigned char)((v >> 16) & 0xff);
+	p[3] = (unsigned char)((v >> 24) & 0xff);
+}
+
+static void FaceMetaBinPutI32(unsigned char *p, int v)
+{
+	FaceMetaBinPutU32(p, (unsigned)v);
+}
+
+/* Soft-parse baseline SOF for width/height. */
+static int FaceMetaJpegSofSize(const unsigned char *jpeg, unsigned jpeg_len, int *out_w, int *out_h)
+{
+	unsigned i;
+
+	if (!jpeg || jpeg_len < 4 || !out_w || !out_h) {
+		return -1;
+	}
+	if (jpeg[0] != 0xFF || jpeg[1] != 0xD8) {
+		return -1;
+	}
+	i = 2;
+	while (i + 9 < jpeg_len) {
+		unsigned seglen;
+		unsigned char marker;
+
+		if (jpeg[i] != 0xFF) {
+			i++;
+			continue;
+		}
+		while (i < jpeg_len && jpeg[i] == 0xFF) {
+			i++;
+		}
+		if (i >= jpeg_len) {
+			break;
+		}
+		marker = jpeg[i++];
+		if (marker == 0xD9 || marker == 0xDA) {
+			break;
+		}
+		if (i + 1 >= jpeg_len) {
+			break;
+		}
+		seglen = ((unsigned)jpeg[i] << 8) | (unsigned)jpeg[i + 1];
+		if (seglen < 2 || i + seglen > jpeg_len) {
+			break;
+		}
+		if ((marker == 0xC0 || marker == 0xC1 || marker == 0xC2) && seglen >= 7) {
+			*out_h = ((int)jpeg[i + 3] << 8) | (int)jpeg[i + 4];
+			*out_w = ((int)jpeg[i + 5] << 8) | (int)jpeg[i + 6];
+			return (*out_w > 0 && *out_h > 0) ? 0 : -1;
+		}
+		i += seglen;
+	}
+	return -1;
+}
+
+/* Map main/ref crop window onto this JPEG's pixel grid. */
+static int FaceMetaMapCropToJpeg(const int crop6[6], int jpeg_w, int jpeg_h, int out_xywh[4])
+{
+	int x, y, w, h;
+	int ref_w, ref_h;
+
+	out_xywh[0] = out_xywh[1] = out_xywh[2] = out_xywh[3] = 0;
+	if (!crop6 || !out_xywh || jpeg_w < 16 || jpeg_h < 16) {
+		return 0;
+	}
+	ref_w = crop6[4];
+	ref_h = crop6[5];
+	if (ref_w <= 0 || ref_h <= 0 || crop6[2] < 8 || crop6[3] < 8) {
+		return 0;
+	}
+	x = (int)(((long long)crop6[0] * jpeg_w) / ref_w);
+	y = (int)(((long long)crop6[1] * jpeg_h) / ref_h);
+	w = (int)(((long long)crop6[2] * jpeg_w) / ref_w);
+	h = (int)(((long long)crop6[3] * jpeg_h) / ref_h);
+	if (x < 0) {
+		w += x;
+		x = 0;
+	}
+	if (y < 0) {
+		h += y;
+		y = 0;
+	}
+	if (x + w > jpeg_w) {
+		w = jpeg_w - x;
+	}
+	if (y + h > jpeg_h) {
+		h = jpeg_h - y;
+	}
+	w &= ~1;
+	h &= ~1;
+	if (w < 16 || h < 16) {
+		return 0;
+	}
+	out_xywh[0] = x;
+	out_xywh[1] = y;
+	out_xywh[2] = w;
+	out_xywh[3] = h;
+	return 1;
+}
+
 void CWebSocketServerManage::NotifyFaceMetaPush(CPacket *pPacket, const void *pFaceMetaData)
 {
 #ifdef FACE_CAPTURE
@@ -1486,6 +1633,30 @@ void CWebSocketServerManage::NotifyFaceMetaPush(CPacket *pPacket, const void *pF
 		return;
 	}
 
+	/* Web WS: panorama only. Face crop (255) stays on FaceMeta/ONVIF path. */
+	if (pData->iFaceImgType != 0xfe) {
+		return;
+	}
+
+	const unsigned char *jpeg = (const unsigned char *)pPacket->GetBuffer();
+	const unsigned jpegLen = (unsigned)pData->iImgLength;
+	int jpeg_w = 0, jpeg_h = 0;
+	int crop6[6] = {0};
+	int jpeg_xywh[4] = {0};
+
+	(void)FaceMetaGetLastCrop(crop6);
+	if (FaceMetaJpegSofSize(jpeg, jpegLen, &jpeg_w, &jpeg_h) != 0
+		|| !FaceMetaMapCropToJpeg(crop6, jpeg_w, jpeg_h, jpeg_xywh)) {
+		static int s_noRectSkip = 0;
+		++s_noRectSkip;
+		if ((s_noRectSkip % 20) == 1) {
+			printf("[FaceMeta] WS skip: panorama without detect box cnt=%d jpeg=%dx%d crop=%d,%d,%d,%d ref=%d,%d\n",
+				s_noRectSkip, jpeg_w, jpeg_h,
+				crop6[0], crop6[1], crop6[2], crop6[3], crop6[4], crop6[5]);
+		}
+		return;
+	}
+
 	std::vector<int> fds;
 	m_faceSubMutex.Enter();
 	for (std::map<int, StFaceWsSub>::iterator it = m_faceSubMap.begin(); it != m_faceSubMap.end(); ++it) {
@@ -1493,67 +1664,30 @@ void CWebSocketServerManage::NotifyFaceMetaPush(CPacket *pPacket, const void *pF
 		if (sub.chn != pData->iChannel) {
 			continue;
 		}
-		if (!sub.types.empty()) {
-			bool match = false;
-			for (size_t i = 0; i < sub.types.size(); ++i) {
-				if (sub.types[i] == (int)pData->iFaceImgType) {
-					match = true;
-					break;
-				}
-			}
-			if (!match) {
-				continue;
-			}
-		}
+		/* New web protocol: no type filter; subscribed channel gets FMB2 scene+box only. */
 		fds.push_back(sub.socket_fd);
 	}
 	m_faceSubMutex.Leave();
 
 	if (fds.empty()) {
-		/*
-		static int s_nosub = 0;
-		if ((++s_nosub % 20) == 1) {
-			printf("[FaceMeta] WS push skip: need cmd 820 subscribe first type=0x%x ch=%d (cnt=%d)\n",
-				(unsigned)pData->iFaceImgType, pData->iChannel, s_nosub);
-		}
-		*/
 		return;
 	}
 
-	/* The scene picture (type 254) is pushed right after its face picture (type 255): it follows the face's
-	 * fate instead of being rate limited on its own, otherwise the web never receives the original image. */
-	static bool s_scenePending = false;
-	const bool isScene = (pData->iFaceImgType == 0xfe);
-	if (isScene)
 	{
-		if (!s_scenePending)
-		{
-			return;
-		}
-		s_scenePending = false;
-	}
-	else
-	{
-		s_scenePending = false;
-	}
-
-	if (!isScene)
-	{
-		/* B209: 1 push per second at most */
 		static unsigned long long s_lastPushMs = 0;
 		static int s_rateSkip = 0;
 		struct timespec ts;
 		clock_gettime(CLOCK_MONOTONIC, &ts);
-		unsigned long long nowMs = (unsigned long long)ts.tv_sec * 1000ULL + (unsigned long long)(ts.tv_nsec / 1000000L);
+		unsigned long long nowMs = (unsigned long long)ts.tv_sec * 1000ULL
+			+ (unsigned long long)(ts.tv_nsec / 1000000L);
 		if (s_lastPushMs != 0 && (nowMs - s_lastPushMs) < MAX_FACE_META_PUSH_INTERVAL_MS) {
 			++s_rateSkip;
 			if ((s_rateSkip % 20) == 1) {
-				printf("[FaceMeta] WS push rate-limit skip cnt=%d interval_ms=%u\n",
+				printf("[FaceMeta] WS bin push rate-limit skip cnt=%d interval_ms=%u\n",
 					s_rateSkip, (unsigned)(nowMs - s_lastPushMs));
 			}
 			return;
 		}
-		/* B209: skip when every subscribed client already has a half-full send queue */
 		bool allBusy = true;
 		for (size_t i = 0; i < fds.size(); ++i) {
 			unsigned int msgs = 0, bytes = 0;
@@ -1566,77 +1700,58 @@ void CWebSocketServerManage::NotifyFaceMetaPush(CPacket *pPacket, const void *pF
 			static int s_busySkip = 0;
 			++s_busySkip;
 			if ((s_busySkip % 20) == 1) {
-				printf("[FaceMeta] WS push skip: client queue busy cnt=%d\n", s_busySkip);
+				printf("[FaceMeta] WS bin push skip: client queue busy cnt=%d\n", s_busySkip);
 			}
 			return;
 		}
 		s_lastPushMs = nowMs;
-		s_scenePending = true;
-	}
-
-	int base64Len = ez_base64encode_len(pData->iImgLength);
-	if (base64Len <= 0) {
-		return;
-	}
-	char *pBase64 = (char *)malloc((size_t)base64Len + 4);
-	if (!pBase64) {
-		return;
-	}
-	int off = ez_base64encode(pBase64, (const char *)pPacket->GetBuffer(), pData->iImgLength);
-	if (off > 0) {
-		pBase64[off - 1] = '\0';
-	} else {
-		pBase64[0] = '\0';
 	}
 
 	SYSTEM_TIME stTime;
 	memset(&stTime, 0, sizeof(stTime));
 	DHTIME imgTime = pData->iImgTime;
 	timedh2sys(&stTime, &imgTime);
-	char timeBuf[64];
-	snprintf(timeBuf, sizeof(timeBuf), "%d-%02d-%02d %02d:%02d:%02d",
-		stTime.year, stTime.month, stTime.day, stTime.hour, stTime.minute, stTime.second);
 
-	Json::Value data;
-	data["channel"] = pData->iChannel;
-	data["faceImageType"] = (int)pData->iFaceImgType;
-	data["faceImageLength"] = pData->iImgLength;
-	data["faceImageTime"] = timeBuf;
-	data["temperature"] = pData->itemperature;
-	if (pData->iFaceImgType == 0xff) {
-		int crop[6] = {0};
-		if (FaceMetaGetLastCrop(crop)) {
-			Json::Value rect;
-			for (int ci = 0; ci < 6; ++ci) {
-				rect.append(crop[ci]);
-			}
-			data["faceRect"] = rect;
-		}
-	}
-	data["faceImage"] = pBase64;
-	free(pBase64);
-	pBase64 = NULL;
-
-	Json::Value retJson;
-	retJson["cmd"] = WEBSOCKET_CMD_FACE_META_PUSH;
-	retJson["result"] = (int)WEB_RET_OK;
-	retJson["message"] = "";
-	retJson["data"] = data;
-
-	string rspJsonData;
-	Json::FastWriter jsonWriter(rspJsonData);
-	jsonWriter.write(retJson);
-	if (rspJsonData.empty()) {
+	const unsigned char faceCount = 1;
+	const unsigned total = FACE_META_BIN_HDR_LEN + jpegLen;
+	unsigned char *buf = (unsigned char *)malloc(total);
+	if (!buf) {
 		return;
 	}
+	memset(buf, 0, FACE_META_BIN_HDR_LEN);
+	FaceMetaBinPutU32(buf + 0, FACE_META_BIN_MAGIC);
+	FaceMetaBinPutU16(buf + 4, (unsigned)WEBSOCKET_CMD_FACE_META_PUSH);
+	FaceMetaBinPutU16(buf + 6, (unsigned)pData->iChannel);
+	FaceMetaBinPutU32(buf + 8, jpegLen);
+	FaceMetaBinPutU16(buf + 12, (unsigned)jpeg_w);
+	FaceMetaBinPutU16(buf + 14, (unsigned)jpeg_h);
+	buf[16] = faceCount;
+	buf[17] = (unsigned char)FACE_META_BIN_FACE_MAX;
+	FaceMetaBinPutI32(buf + 20, pData->itemperature);
+	FaceMetaBinPutU16(buf + 24, (unsigned)stTime.year);
+	buf[26] = (unsigned char)stTime.month;
+	buf[27] = (unsigned char)stTime.day;
+	buf[28] = (unsigned char)stTime.hour;
+	buf[29] = (unsigned char)stTime.minute;
+	buf[30] = (unsigned char)stTime.second;
+
+	FaceMetaBinPutI32(buf + FACE_META_BIN_FIXED + 0, jpeg_xywh[0]);
+	FaceMetaBinPutI32(buf + FACE_META_BIN_FIXED + 4, jpeg_xywh[1]);
+	FaceMetaBinPutI32(buf + FACE_META_BIN_FIXED + 8, jpeg_xywh[2]);
+	FaceMetaBinPutI32(buf + FACE_META_BIN_FIXED + 12, jpeg_xywh[3]);
+
+	memcpy(buf + FACE_META_BIN_HDR_LEN, jpeg, jpegLen);
 
 	for (size_t i = 0; i < fds.size(); ++i) {
-		QueueTextMessage(fds[i], rspJsonData.c_str(), (int)rspJsonData.length());
+		if (!QueueBinaryMessage(fds[i], buf, (int)total, false)) {
+			static int s_qfail = 0;
+			if ((++s_qfail % 10) == 1) {
+				printf("[FaceMeta] WS QueueBinaryMessage fail jpeg=%u total=%u fd=%d cnt=%d\n",
+					jpegLen, total, fds[i], s_qfail);
+			}
+		}
 	}
-	/*
-	printf("[FaceMeta] WS push cmd=822 type=0x%x len=%d to %u client(s)\n",
-		(unsigned)pData->iFaceImgType, pData->iImgLength, (unsigned)fds.size());
-	*/
+	free(buf);
 #else
 	(void)pPacket;
 	(void)pFaceMetaData;
@@ -1692,10 +1807,10 @@ static Em_AUDIO_FORMAT WebSocket_ws_format_to_em(int wsFormat)
 	switch (wsFormat) {
 	case 1: /* WebSocket : G711u */
 		return AUDIO_FORMAT_G711u;
-	case 2: /* WebSocket  / Em: G711a */
+	case 2: /* WebSocket : G711a */
 		return AUDIO_FORMAT_G711a;
-	case AUDIO_FORMAT_G711u: /* Em: G711u */
-		return AUDIO_FORMAT_G711u;
+	case 4: /* WebSocket : AACAUDIO_FORMAT_G711u  4 G711U */
+		return AUDIO_FORMAT_AACLC16K;
 	default:
 		return AUDIO_FORMAT_G711a;
 	}
@@ -4693,6 +4808,11 @@ int CWebSocketServerManage::PutAuidoOutData(int socket_fd, const unsigned char *
 	{
 		audioHeader = 0x0a;
 		format = AUDIO_FORMAT_G711u;
+	}
+	else if(codec_id == AUDIO_FORMAT_AACLC16K)
+	{
+		audioHeader = 0x11;
+		format = AUDIO_FORMAT_AACLC16K;
 	}
 	else
 	{
