@@ -1,3 +1,15 @@
+/************************************************************\
+* Copyright (c)2025-2028, Hi-focus Electronics India Private Limited.
+* All Rights Reserved.
+* 
+* FileName: JiMiMobileNetworkManageThread.h
+* Author: 
+* Version: 1.0
+* Date: 2025-10-25
+* Description: 
+* 
+\************************************************************/
+
 #ifndef __JUAN_MOBILE_NETWORK_MANAGE_THREAD_H__
 #define __JUAN_MOBILE_NETWORK_MANAGE_THREAD_H__
 

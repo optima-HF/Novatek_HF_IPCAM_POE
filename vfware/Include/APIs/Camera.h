@@ -1,11 +1,11 @@
 /************************************************************\
-* Copyright (c)2012-2013, Shenzhen Sworix Technology CO.LTD.
+* Copyright (c)2025-2028, Hi-focus Electronics India Private Limited.
 * All Rights Reserved.
 * 
 * FileName: Camera.h
 * Author: 
 * Version: 1.0
-* Date: 2012-09-06
+* Date: 2025-10-25
 * Description: 
 * 
 \************************************************************/

@@ -1,16 +1,15 @@
-/************************************************************************
-**GNetWork Modularization
-*************************************************************************
-**		(C)Copyright 2008, Shenzhen Sworix Technology Co., Ltd.
-**							All Rights Reserved
-**File Name:	GNetDataType.h
-**Version:		Version 0.01
-**Purpose:		//
-**Author:		
-**Created:		2008-2-26	9:45
-**Modified:		None
-**Modify Reason:None
-*************************************************************************/
+/************************************************************\
+* Copyright (c)2025-2028, Hi-focus Electronics India Private Limited.
+* All Rights Reserved.
+* 
+* FileName: GNetDataType.h
+* Author: 
+* Version: 1.0
+* Date: 2025-10-25
+* Description: 
+* 
+\************************************************************/
+
 #pragma once
 
 #ifndef __GNET_DATA_TYPE_H__

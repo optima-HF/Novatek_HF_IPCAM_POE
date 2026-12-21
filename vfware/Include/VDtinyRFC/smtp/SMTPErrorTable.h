@@ -1,16 +1,15 @@
-/************************************************************************
-**SMTP Modularization
-*************************************************************************
-**		(C)Copyright 2008, Shenzhen Sworix Technology Co., Ltd.
-**							All Rights Reserved
-**File Name:	SMTPErrorTable.h
-**Version:		Version 1.00
-**Purpose:		SMTP
-**Author:		
-**Created:		2008-3-13	15:15
-**Modified:		cx.han
-**Modify Reason:
-*************************************************************************/
+/************************************************************\
+* Copyright (c)2025-2028, Hi-focus Electronics India Private Limited.
+* All Rights Reserved.
+* 
+* FileName: SMTPErrorTable.h
+* Author: 
+* Version: 1.0
+* Date: 2025-10-25
+* Description: 
+* 
+\************************************************************/
+
 #pragma once
 
 #ifndef _SMTP_ERROR_TABLE_H__

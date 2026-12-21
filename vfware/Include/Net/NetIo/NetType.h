@@ -1,3 +1,15 @@
+/************************************************************\
+* Copyright (c)2025-2028, Hi-focus Electronics India Private Limited.
+* All Rights Reserved.
+* 
+* FileName: NetType.h
+* Author: 
+* Version: 1.0
+* Date: 2025-10-25
+* Description: 
+* 
+\************************************************************/
+
 #ifndef NITYPE_H__
 #define NITYPE_H__
 

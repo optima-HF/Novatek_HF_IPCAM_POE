@@ -1,3 +1,15 @@
+/************************************************************\
+* Copyright (c)2025-2028, Hi-focus Electronics India Private Limited.
+* All Rights Reserved.
+* 
+* FileName: MsgQue.h
+* Author: 
+* Version: 1.0
+* Date: 2025-10-25
+* Description: 
+* 
+\************************************************************/
+
 #ifndef _MSG_QUE_H_
 #define _MSG_QUE_H_
 

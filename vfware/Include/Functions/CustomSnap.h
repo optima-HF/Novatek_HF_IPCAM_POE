@@ -1,3 +1,15 @@
+/************************************************************\
+* Copyright (c)2025-2028, Hi-focus Electronics India Private Limited.
+* All Rights Reserved.
+* 
+* FileName: CustomSnap.h
+* Author: 
+* Version: 1.0
+* Date: 2025-10-25
+* Description: 
+* 
+\************************************************************/
+
 #ifndef __Custom_Snap_H__
 #define __Custom_Snap_H__
 #ifdef ENC_SUPPORT_CUSTOMTOMSNAP

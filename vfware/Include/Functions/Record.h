@@ -1,3 +1,14 @@
+/************************************************************\
+* Copyright (c)2025-2028, Hi-focus Electronics India Private Limited.
+* All Rights Reserved.
+* 
+* FileName: Record.h
+* Author: 
+* Version: 1.0
+* Date: 2025-10-25
+* Description: 
+* 
+\************************************************************/
 
 #ifndef __RECORD_H__
 #define __RECORD_H__
@@ -42,8 +53,8 @@ typedef struct {
 enum record_control
 {
 	CLOSED_REC,						/*!<  */
-	MANUAL_REC,						/*!<  ¡ú  [H] */
-	AUTOMATIC_REC,					/*!< /(+) ¡ú  [R]  */
+	MANUAL_REC,						/*!<  â†’  [H] */
+	AUTOMATIC_REC,					/*!< /(+) â†’  [R]  */
 	EVENT_REC,						/*!< /CMOS 2bit  */
 	CONTROL_REC,					/*!<  CMOS 2bit */
 };

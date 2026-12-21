@@ -1,17 +1,3 @@
-/*-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-*/
-/*
- * InterVideo.cpp - E:\dev\mnt\src\P_2008.04.18_intervideo_2600\Intervideo\
- *
- * Copyright (C) 2008 Shenzhen Sworix Technology Co., Ltd, All Rights Reserved.
- *
- * $Id: InterVideo.cpp 0001 2008-08-25 05:24:37 WuJunjie Exp $
- *
- * explain
- *
- * Update:
- *     2008-08-25 05:24 WuJunjie 10221 Create
- */
-/*-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-*/
 #ifdef __INTERVIDEO_
 
 #ifdef WIN32

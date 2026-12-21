@@ -1,3 +1,14 @@
+/************************************************************\
+* Copyright (c)2025-2028, Hi-focus Electronics India Private Limited.
+* All Rights Reserved.
+* 
+* FileName: ZipFile.h
+* Author: 
+* Version: 1.0
+* Date: 2025-10-25
+* Description: 
+* 
+\************************************************************/
 
 #ifndef __ZIP_FILE_H__
 #define __ZIP_FILE_H__

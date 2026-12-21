@@ -1,18 +1,15 @@
-/************************************************************************
-**SMTP Modularization
-*************************************************************************
-**		(C)Copyright 2008, Shenzhen Sworix Technology Co., Ltd
-**							All Rights Reserved
-**File Name:	DHSmtpApi.h
-**Version:		Version 1.00
-**Purpose:		SMTPSMTP
-**Author:		
-**Created:		2008-3-13	15:15
-**Modified:		
-**Modify Reason:1
-				2MatchVersion:
-								 TestSetting:SMTP
-*************************************************************************/
+/************************************************************\
+* Copyright (c)2025-2028, Hi-focus Electronics India Private Limited.
+* All Rights Reserved.
+* 
+* FileName: DHSmtpApi.h
+* Author: 
+* Version: 1.0
+* Date: 2025-10-25
+* Description: 
+* 
+\************************************************************/
+
 #ifndef __DHSMTPAPI_H__
 #define __DHSMTPAPI_H__
 

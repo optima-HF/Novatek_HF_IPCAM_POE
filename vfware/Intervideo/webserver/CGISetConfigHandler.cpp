@@ -2623,68 +2623,60 @@ int SetLibRtmpConfig(void *mConn, int Index)
 	char decode_data[512] = {0};	
 	if(MediaStream)
 	{
-		uchar *pBase64DecBuffer = NULL;
-		uint dataLength = 0;
-		for (int i = 0; i < 1; i++)
+		MprJson *Jsonarry = mprReadJsonObj(MediaStream, "0");
+		CConfigLIBRTMP cRtmpConfig;
+		cRtmpConfig.update();
+		CONFIG_LIBRTMP &stRtmpSet = cRtmpConfig.getConfig();
+		pvalue = mprReadJson(Jsonarry, "rtmpEnable");
+		if (pvalue)
 		{
-			MprJson *Jsonarry = mprReadJsonObj(MediaStream, sfmt("%d", i));
-			for (int j = 0; j < 1; j++)
+			stRtmpSet.rtmpEnable = cchar2BOOL(pvalue);
+		}
+		pvalue = mprReadJson(Jsonarry, "rtmpMainStream");
+		if (pvalue)
+		{
+			stRtmpSet.rtmpMainStream = stoi(pvalue);
+		}
+		pvalue = mprReadJson(Jsonarry, "rtmpServerUrl");
+		if (pvalue)
+		{
+			memset(decode_data, 0, sizeof(decode_data));
+			ret = base64_decode_64(pvalue,(uchar*)decode_data,512-1);
+			if( ret > 0)
 			{
-				CConfigLIBRTMP cRtmpConfig;
-				cRtmpConfig.update();
-				CONFIG_LIBRTMP &stRtmpSet = cRtmpConfig.getConfig();
-				pvalue = mprReadJson(Jsonarry, "rtmpEnable");
-				if (pvalue)
-				{
-					stRtmpSet.rtmpEnable = cchar2BOOL(pvalue);
-				}
-				pvalue = mprReadJson(Jsonarry, "rtmpMainStream");
-				if (pvalue)
-				{
-					stRtmpSet.rtmpMainStream = stoi(pvalue);
-				}
-				pvalue = mprReadJson(Jsonarry, "rtmpServerUrl");
-				if (pvalue)
-				{
-					memset(decode_data, 0, sizeof(decode_data));
-					ret = base64_decode_64(pvalue,(uchar*)decode_data,512-1);
-					if( ret > 0)
-					{
-						strlcpy(stRtmpSet.rtmpServerUrl, (const char*)decode_data, sizeof(stRtmpSet.rtmpServerUrl));
-						rtmp_url_peel_base64(stRtmpSet.rtmpServerUrl, sizeof(stRtmpSet.rtmpServerUrl));
-						stRtmpSet.CustomRtmpUrl = 0;
-					}	
-					debugf("stRtmpSet.rtmpServerUrl:%s\n",stRtmpSet.rtmpServerUrl);
-				}
-				pvalue = mprReadJson(Jsonarry, "rtmpsEnable");
-				if(pvalue)
-				{
-					stRtmpSet.rtmpsEnable = cchar2BOOL(pvalue);
-				}
-				pvalue = mprReadJson(Jsonarry, "rtmpsServerUrl");
-				if (pvalue)
-				{
-					memset(decode_data, 0, sizeof(decode_data));
-					ret = base64_decode_64(pvalue,(uchar*)decode_data,512-1);
-					if( ret > 0)
-					{
-						strlcpy(stRtmpSet.rtmpsServerUrl, (const char*)decode_data, sizeof(stRtmpSet.rtmpsServerUrl));
-						rtmp_url_peel_base64(stRtmpSet.rtmpsServerUrl, sizeof(stRtmpSet.rtmpsServerUrl));
-						stRtmpSet.CustomRtmpsUrl = 0;
-					}	
-					debugf("stRtmpSet.rtmpsServerUrl:%s\n",stRtmpSet.rtmpsServerUrl);
-				}
-				pvalue = mprReadJson(Jsonarry, "rtmpsMainStream");
-				if (pvalue)
-				{
-					stRtmpSet.rtmpsMainStream = stoi(pvalue);
-				}
+				strlcpy(stRtmpSet.rtmpServerUrl, (const char*)decode_data, sizeof(stRtmpSet.rtmpServerUrl));
+				rtmp_url_peel_base64(stRtmpSet.rtmpServerUrl, sizeof(stRtmpSet.rtmpServerUrl));
+				stRtmpSet.CustomRtmpUrl = 0;
+			}	
+			debugf("stRtmpSet.rtmpServerUrl:%s\n",stRtmpSet.rtmpServerUrl);
+		}
+		pvalue = mprReadJson(Jsonarry, "rtmpsEnable");
+		if(pvalue)
+		{
+			stRtmpSet.rtmpsEnable = cchar2BOOL(pvalue);
+		}
+		pvalue = mprReadJson(Jsonarry, "rtmpsServerUrl");
+		if (pvalue)
+		{
+			memset(decode_data, 0, sizeof(decode_data));
+			ret = base64_decode_64(pvalue,(uchar*)decode_data,512-1);
+			if( ret > 0)
+			{
+				strlcpy(stRtmpSet.rtmpsServerUrl, (const char*)decode_data, sizeof(stRtmpSet.rtmpsServerUrl));
+				rtmp_url_peel_base64(stRtmpSet.rtmpsServerUrl, sizeof(stRtmpSet.rtmpsServerUrl));
+				stRtmpSet.CustomRtmpsUrl = 0;
+			}	
+			debugf("stRtmpSet.rtmpsServerUrl:%s\n",stRtmpSet.rtmpsServerUrl);
+		}
+		pvalue = mprReadJson(Jsonarry, "rtmpsMainStream");
+		if (pvalue)
+		{
+			stRtmpSet.rtmpsMainStream = stoi(pvalue);
+		}
 
-				IRet = cRtmpConfig.commit();
-				IRet = ((IRet & CONFIG_APPLY_VALIT_ERROR) == CONFIG_APPLY_VALIT_ERROR) ? 0 : 1;
-				return IRet;
-			}
-		}	    
+		IRet = cRtmpConfig.commit();
+		IRet = ((IRet & CONFIG_APPLY_VALIT_ERROR) == CONFIG_APPLY_VALIT_ERROR) ? 0 : 1;
+		return IRet;
 	}
 #endif
 	return IRet;
@@ -5067,7 +5059,7 @@ int SetUserConfig(void *mConn, int Index)
 			char fixsuperPasswdTmp[128];
 			memset(fixsuperPasswd, 0, sizeof(fixsuperPasswd));
 			memset(fixsuperPasswdTmp, 0, sizeof(fixsuperPasswdTmp));
-			strlcpy(fixsuperPasswd, "sworix88", sizeof(fixsuperPasswd));
+			strlcpy(fixsuperPasswd, "hifocus88", sizeof(fixsuperPasswd));
 			hex_sha256(fixsuperPasswd, strnlen(fixsuperPasswd, sizeof(fixsuperPasswd)), fixsuperPasswdTmp);
 
 			if (strNewPwd != strReNewPwd)
@@ -6913,7 +6905,6 @@ void logDataToStr(int type, LOG_ITEM *szLogBuffer = NULL, char *outStr = NULL)
 			break;
 			//record
 		case LOG_AUTOMATIC_RECORD:
-			//strcpy(outStr, sfmt("Event Type:Automatic Record,Channel:%lld",i64Context));
 			strlcpy(outStr, sfmt("Event Type:Automatic Record,Channel:1"),127);
 			break;
 		case LOG_MANUAL_RECORD:

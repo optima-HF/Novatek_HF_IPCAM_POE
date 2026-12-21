@@ -1,3 +1,14 @@
+/************************************************************\
+* Copyright (c)2025-2028, Hi-focus Electronics India Private Limited.
+* All Rights Reserved.
+* 
+* FileName: FtpServerWQ.h
+* Author: 
+* Version: 1.0
+* Date: 2025-10-25
+* Description: 
+* 
+\************************************************************/
 
 #ifndef _FTPSERVERWQ_H
 #define _FTPSERVERWQ_H

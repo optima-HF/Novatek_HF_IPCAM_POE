@@ -58,7 +58,7 @@
 //
 #define LWS_PLUGIN_PROTOCOL_MINIMAL_SERVER_ECHO \
 { \
-	"lws-minimal-server-echo", \ 
+	"lws-minimal-server-echo", \
 	CWebSocketServerManage::callback_minimal_server_echo, \
 	sizeof(struct per_session_data__minimal_server_echo), \
 	1024, \
@@ -67,7 +67,7 @@
 
 #define LWS_PLUGIN_PROTOCOL_MINIMAL_SERVER_WEB \
 { \
-	"lws-minimal", \  
+	"lws-minimal", \
 	CWebSocketServerManage::callback_minimal_server_echo, \
 	sizeof(struct per_session_data__minimal_server_echo), \
 	512*1024, \
@@ -77,7 +77,7 @@
 //,
 #define LWS_PLUGIN_PROTOCOL_MINIMAL_SERVER_HTTP \
 { \
-	"http", \  
+	"http", \
 	lws_callback_http_dummy, \
 	0, \
 	0, \
@@ -134,7 +134,7 @@ static void GetWebSessionID(struct lws *wsi, char *sessionId, size_t sessionIdSi
 	{
 		length++;
 	}
-	memcpy(sessionId, begin, length);
+	memcpy_s(sessionId, length, begin, length);
 	sessionId[length] = '\0';
 }
 
@@ -1126,7 +1126,7 @@ bool CWebSocketServerManage::OnMessageProcess(struct lws *wsi, string &reqData)
 				size_t len = sep ? (size_t)(sep - p) : strnlen(p, sizeof(auth));
 				if (len > 0 && len < sizeof(auth))
 				{
-					memcpy(auth, p, len);
+					memcpy_s(auth, len, p, len);
 					hasAuthority = g_userManager.hasAuthorityOf(userName, auth);
 				}
 				if (!sep)
@@ -1664,7 +1664,6 @@ void CWebSocketServerManage::NotifyFaceMetaPush(CPacket *pPacket, const void *pF
 		if (sub.chn != pData->iChannel) {
 			continue;
 		}
-		/* New web protocol: no type filter; subscribed channel gets FMB2 scene+box only. */
 		fds.push_back(sub.socket_fd);
 	}
 	m_faceSubMutex.Leave();
@@ -1740,7 +1739,7 @@ void CWebSocketServerManage::NotifyFaceMetaPush(CPacket *pPacket, const void *pF
 	FaceMetaBinPutI32(buf + FACE_META_BIN_FIXED + 8, jpeg_xywh[2]);
 	FaceMetaBinPutI32(buf + FACE_META_BIN_FIXED + 12, jpeg_xywh[3]);
 
-	memcpy(buf + FACE_META_BIN_HDR_LEN, jpeg, jpegLen);
+	memcpy_s(buf + FACE_META_BIN_HDR_LEN, jpegLen, jpeg, jpegLen);
 
 	for (size_t i = 0; i < fds.size(); ++i) {
 		if (!QueueBinaryMessage(fds[i], buf, (int)total, false)) {
@@ -1926,7 +1925,7 @@ static int websocket_append_pcm16k_to_aac_adts(CABuffer *out_buf,
 		return -1;
 	if (websocket_ensure_s16_buffer(aac_fifo_buf, aac_fifo_buf_len, *aac_fifo_samples + pcm_samples) != 0)
 		return -1;
-	memcpy((*aac_fifo_buf) + (*aac_fifo_samples), pcm_data, pcm_samples * sizeof(short));
+	memcpy_s((*aac_fifo_buf) + (*aac_fifo_samples), pcm_samples * sizeof(short), pcm_data, pcm_samples * sizeof(short));
 	*aac_fifo_samples += pcm_samples;
 	while (*aac_fifo_samples >= *pfaac_in_samples) {
 		bytes_encoded = faacEncEncode(*pfaac_handle,
@@ -4455,15 +4454,7 @@ StOverlayRect CWebSocketServerManage::_getCameraOverlayDevToWebMappingRange(StOv
 	
 	printf("DevToWeb rect.x = %d, rect.y = %d, rect.w = %d, rect.h = %d\n", rect.x, rect.y, rect.w, rect.h );
 
-	float maxWith = 0, maxHeight = 0;
-	if(isTimeSet)
-	{
-		maxWith = 8192.0;
-		maxHeight = 8192.0;
-	}else{
-		maxWith = 8192.0;
-		maxHeight = 8192.0;
-	}
+	float maxWith = 8192.0, maxHeight = 8192.0;
 
 	if(rect.x == maxWith)
 		tmp.x = 450;
@@ -4520,16 +4511,8 @@ StOverlayRect CWebSocketServerManage::_getCameraOverlayWebToDevMappingRange(StOv
 	if(rect.w >= 440)	rect.w = 450;
 	if(rect.h >= 248)	rect.h = 253;
 
-	float maxWith = 0, maxHeight = 0;
-	if(isTimeSet)
-	{
-		maxWith = 8192.0;
-		maxHeight = 8192.0;
-	}else{
-		maxWith = 8192.0;
-		maxHeight = 8192.0;
-	}
-	
+	float maxWith = 8192.0, maxHeight = 8192.0;
+
 	int x_diff = (maxWith/450.0), y_diff = (maxHeight/253.0);
 	printf("x_diff = %d, y_diff = %d\n", x_diff, y_diff);
 	
@@ -4712,8 +4695,6 @@ int CWebSocketServerManage::UpgradeSystem(string &filepath)
 					printf("mkfifo failed ...\n");
 					goto err;
 				}
-				if (access(SEND_PIPE_PATH, F_OK) == -1)
-					goto err;
 				printf("%s,%d\n",__func__,__LINE__);
 				
 				FILE *pfd = fopen(filepath.c_str(), "rb");
@@ -4828,7 +4809,7 @@ int CWebSocketServerManage::PutAuidoOutData(int socket_fd, const unsigned char *
 	VoiceBuf[3]=0xF0;
 	VoiceBuf[4]=audioHeader;
 	VoiceBuf[5]=0x02;
-	memcpy(VoiceBuf + 8, buf, len);
+	memcpy_s(VoiceBuf + 8, len, buf, len);
 
 	int iRet = g_AudioManager.PlayVoice(VoiceBuf, len + 8, AUDIO_TALK_TYPE, format);
 	if (-1 == iRet)
@@ -5684,7 +5665,7 @@ int WebSocketVideoMonitor::BuildWebSocketAacAudioPacket(const unsigned char *pDa
 				printf("%s:%d alloc websocket PCM8K buffer fail\n", __func__, __LINE__);
 				return -1;
 			}
-			memcpy(m_WebAudioPcmInBuff, pData, iLen);
+			memcpy_s(m_WebAudioPcmInBuff, iLen, pData, iLen);
 			websocket_resample_8k_to_16k(m_WebAudioPcmInBuff, m_WebAudioPcm16kBuff, pcm_samples);
 			send_count = websocket_append_pcm16k_to_aac_adts(&m_ptkBufAudio,
 				&m_WebAudioFaacHandle, &m_WebAudioFaacInSamples, &m_WebAudioFaacMaxOutBytes,
@@ -5707,7 +5688,7 @@ int WebSocketVideoMonitor::BuildWebSocketAacAudioPacket(const unsigned char *pDa
 				printf("%s:%d alloc websocket PCM16K buffer fail\n", __func__, __LINE__);
 				return -1;
 			}
-			memcpy(m_WebAudioPcmInBuff, pData, iLen);
+			memcpy_s(m_WebAudioPcmInBuff, iLen, pData, iLen);
 			send_count = websocket_append_pcm16k_to_aac_adts(&m_ptkBufAudio,
 				&m_WebAudioFaacHandle, &m_WebAudioFaacInSamples, &m_WebAudioFaacMaxOutBytes,
 				&m_WebAudioFaacBuff, &m_WebAudioFaacBuffLen,
@@ -7615,7 +7596,7 @@ void WebSocketRecordDownloadCli::OnPlayback(int iCMD, CPacket *pPacket, int iCh)
 static long long DownloadIFrameSeconds(const uchar *head)
 {
 	unsigned int dt = 0;
-	memcpy(&dt, head + (head[3] == 0xAD ? 12 : 8), sizeof(dt));
+	memcpy_s(&dt, sizeof(dt), head + (head[3] == 0xAD ? 12 : 8), sizeof(dt));
 	int sec = dt & 0x3f;
 	int min = (dt >> 6) & 0x3f;
 	int hour = (dt >> 12) & 0x1f;

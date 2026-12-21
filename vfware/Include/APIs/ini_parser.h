@@ -1,15 +1,14 @@
 /************************************************************\
-* Copyright (c)2012-2021, Shenzhen Sworix Technology Co., Ltd
+* Copyright (c)2025-2028, Hi-focus Electronics India Private Limited.
 * All Rights Reserved.
 * 
 * FileName: ini_parser.h
-* Author: huangguoju
+* Author: 
 * Version: 1.0
-* Date: 2022-11-26
+* Date: 2025-10-25
 * Description: 
 * 
 \************************************************************/
-
 
 #ifndef __PAL_INI_PARSER_H__
 #define __PAL_INI_PARSER_H__

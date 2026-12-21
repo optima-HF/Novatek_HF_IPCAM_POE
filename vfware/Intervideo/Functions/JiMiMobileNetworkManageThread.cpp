@@ -1,5 +1,4 @@
 
-
 #include "Functions/JiMiMobileNetworkManageThread.h"
 #include "APIs/Lte.h"
 #include "APIs/ttyusb.h"
@@ -3106,7 +3105,7 @@ int JiMiMobileNetworkManageThread::Huasim_Query_AT_COPS_V1(void)
 				strlcpy(oper_code, code_start, sizeof(oper_code));
 				oper_code[code_len] = '\0';
 				printf("%s:%d oper_code[%s]\n",__func__,__LINE__,oper_code);
-				return atoi(oper_code);
+				return (int)strtol(oper_code, NULL, 10);
 			}
 			
 			p = end + 1;

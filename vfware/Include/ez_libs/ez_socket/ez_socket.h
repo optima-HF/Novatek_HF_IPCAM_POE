@@ -1,23 +1,14 @@
-/*-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-*/
-/*
- * ez_socket.h - socket API
- *
- * Copyright (C) 2005 Shenzhen Sworix Technology Co., All Rights Reserved.
- *
- * $Id: ez_socket.h 16364 2008-04-25 03:59:51Z guan_shiyong $
- *
- * socket api, fit for the past and the future.
- * Platform:
- * 		linux+gcc / win32+vc6 / cygwin
- *  Explain:
- *     -explain-
- *
- *  Update:
- *     2005-04-02 17:19:24 WuJunjie 10221 Create
- *		wjj 2005-04-02 15:16:48
- *			Create
- */
-/*-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-*/
+/************************************************************\
+* Copyright (c)2025-2028, Hi-focus Electronics India Private Limited.
+* All Rights Reserved.
+* 
+* FileName: ez_socket.h
+* Author: 
+* Version: 1.0
+* Date: 2025-10-25
+* Description: 
+* 
+\************************************************************/
 
 #ifndef	__EZ_SOCKET_H
 #define	__EZ_SOCKET_H

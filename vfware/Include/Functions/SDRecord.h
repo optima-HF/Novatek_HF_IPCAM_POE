@@ -1,3 +1,14 @@
+/************************************************************\
+* Copyright (c)2025-2028, Hi-focus Electronics India Private Limited.
+* All Rights Reserved.
+* 
+* FileName: SDRecord.h
+* Author: 
+* Version: 1.0
+* Date: 2025-10-25
+* Description: 
+* 
+\************************************************************/
 
 #ifndef __SD_RECORD_H__
 #define __SD_RECORD_H__
@@ -125,6 +136,8 @@ public:
     //! RECORD
     void OnRecord(int iChannel, CPacket *pPacket, STM_ATT *pAttr, int RecFlag);
     uint GetQueueDepth() const { return m_onRecCount; }
+	/*  */
+	void ShedForPacketPool(int usedKB, int totalKB);
 
 	int SdSearchFileByMonth(uint iYear, uint iMonth, uint *dayMask);
 
@@ -149,7 +162,7 @@ public:
 	
 	int SdRead(unsigned char *inBuffer, int size, FILE *fpR);
 	
-	int SdWrite(char *outBuffer, int size, FILE *fpW);
+	int SdWrite(char *outBuffer, int size, FILE *fpW, CPacket *hold = NULL);
 
 	int ClearCaches();
 
@@ -189,6 +202,7 @@ private:
 	int getSdDirInfo(SD_DIR_INFO *pInfo);
 
 	void CheckAndDeleteFile();
+	void CloseAbandonedFd();
 	
     int checkUPgradeSD();
 

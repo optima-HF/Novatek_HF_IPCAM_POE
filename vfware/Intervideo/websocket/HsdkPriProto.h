@@ -1,3 +1,15 @@
+/************************************************************\
+* Copyright (c)2025-2028, Hi-focus Electronics India Private Limited.
+* All Rights Reserved.
+* 
+* FileName: HsdkPriProto.h
+* Author: 
+* Version: 1.0
+* Date: 2025-10-25
+* Description: 
+* 
+\************************************************************/
+
 /************************************************************
  * HSDK private header (36 bytes) + payload ¡ª shared by preview & playback WS.
  * Must match hsdk-player PriProtoDemux (NVR/IPC) and browser lsPriProto path.

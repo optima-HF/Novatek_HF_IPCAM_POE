@@ -1,11 +1,11 @@
 /************************************************************\
-* Copyright (c)2012-2015, Shenzhen Sworix Technology CO.LTD.
+* Copyright (c)2025-2028, Hi-focus Electronics India Private Limited.
 * All Rights Reserved.
 * 
 * FileName: IntercomServer.h
 * Author: 
 * Version: 1.0
-* Date: 2024-03-20
+* Date: 2025-10-25
 * Description: 
 * 
 \************************************************************/

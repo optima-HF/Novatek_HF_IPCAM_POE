@@ -1,15 +1,14 @@
 /************************************************************\
-* Copyright (c)2012-2021, Shenzhen Sworix Technology CO.LTD.
+* Copyright (c)2025-2028, Hi-focus Electronics India Private Limited.
 * All Rights Reserved.
 * 
 * FileName: Lte.h
 * Author: 
 * Version: 1.0
-* Date: 2021-07-30
+* Date: 2025-10-25
 * Description: 
 * 
 \************************************************************/
-
 
 #ifndef __PAL_LTE_H__
 #define __PAL_LTE_H__

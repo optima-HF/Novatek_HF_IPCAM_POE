@@ -1,15 +1,14 @@
 /************************************************************\
-* Copyright (c)2012-2013, Shenzhen Sworix Technology CO.LTD.
+* Copyright (c)2025-2028, Hi-focus Electronics India Private Limited.
 * All Rights Reserved.
 * 
-* FileName: Merory.h
+* FileName: Memory.h
 * Author: 
 * Version: 1.0
-* Date: 2012-09-06
+* Date: 2025-10-25
 * Description: 
 * 
 \************************************************************/
-
 
 #ifndef __PAL_MEMORY_H__
 #define __PAL_MEMORY_H__
@@ -101,8 +100,14 @@ int MemoryAddRef(void *hMemory);
 /// \retval <0  
 int MemoryRelease(void * hMemory);
 
+/// PKT_OWN_*
+void MemorySetOwner(void * hMemory, int owner);
+
 /// Packet 1  = 1KB Packet usage 
 unsigned int MemoryGetUsedKB(void);
+
+/// Packet 1  = 1KB
+unsigned int MemoryGetFreeKB(void);
 
 
 /// malloc

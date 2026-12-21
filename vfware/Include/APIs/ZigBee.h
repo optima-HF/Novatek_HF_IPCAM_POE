@@ -1,15 +1,14 @@
 /************************************************************\
-* Copyright (c)2012-2016, Shenzhen Sworix Technology CO.LTD.
+* Copyright (c)2025-2028, Hi-focus Electronics India Private Limited.
 * All Rights Reserved.
 * 
 * FileName: ZigBee.h
 * Author: 
 * Version: 1.0
-* Date: 2016-07-15
+* Date: 2025-10-25
 * Description: 
 * 
 \************************************************************/
-
 
 #ifndef __PAL_ZIGBEE_H__
 #define __PAL_ZIGBEE_H__

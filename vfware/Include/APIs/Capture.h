@@ -1,16 +1,14 @@
 /************************************************************\
-* Copyright (c)2012-2013, Shenzhen Sworix Technology CO.LTD.
+* Copyright (c)2025-2028, Hi-focus Electronics India Private Limited.
 * All Rights Reserved.
 * 
 * FileName: Capture.h
 * Author: 
 * Version: 1.0
-* Date: 2012-09-06
+* Date: 2025-10-25
 * Description: 
 * 
 \************************************************************/
-
-
 
 #ifndef __PAL_CAPTURE_H__
 #define __PAL_CAPTURE_H__
@@ -506,6 +504,13 @@ int CaptureSetLivePreview(int channel, int on);
 /// \retval 0  
 /// \retval 0  
 int CaptureGetBuffer(int *pchannel, unsigned int *pdwType, void* *phMemory);
+
+/// nodes/bytes  NULL
+int CaptureListHold(int *nodes, int *bytes);
+/// 
+void CaptureListDump(void);
+/// 
+int CaptureShedLists(void);
 
 
 /// 

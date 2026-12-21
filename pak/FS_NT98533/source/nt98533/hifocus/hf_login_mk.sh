@@ -1,1 +1,0 @@
-arm-ca32-linux-uclibcgnueabihf-gcc  hf_login.c -O2 -fPIE -fstack-protector -ffunction-sections -fdata-sections -pie -Wl,--gc-sections -Xlinker -z -Xlinker noexecstack -Xlinker -z -Xlinker relro -Xlinker -z -Xlinker now  -o login_hf

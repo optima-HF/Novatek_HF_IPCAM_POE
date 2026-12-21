@@ -1,4 +1,5 @@
 #include "Functions/SecureBootManager.h"
+#include "safec.h"
 
 // -------------------- SecureBootManager 类实现 --------------------
 SecureBootManager::SecureBootManager() : fd(-1) {}
@@ -56,7 +57,7 @@ bool SecureBootManager::writeRandomOtpKey(int id) {
     OTP_KEY_S otp_key;
     memset(&otp_key, 0, sizeof(otp_key));
     otp_key.id = id;
-    memcpy(otp_key.key, aesKey, sizeof(otp_key.key));
+    memcpy_s(otp_key.key, sizeof(otp_key.key), aesKey, sizeof(otp_key.key));
 
     int pwrOn = 1;
     int pwrOff = 0;
@@ -107,7 +108,7 @@ bool SecureBootManager::readOtpKey(int id, OTP_KEY_S *out) {
         return false;
     }
 
-    memcpy(out, &otp_key, sizeof(otp_key));
+    memcpy_s(out, sizeof(otp_key), &otp_key, sizeof(otp_key));
     if (localFd != fd) close(localFd);
     return true;
 }

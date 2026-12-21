@@ -61,6 +61,7 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#include <fcntl.h>
 #include "APIs/WatchDog.h"
 #include "Functions/Rijndael.h"
 #include "Functions/MbedtlsTool.h"
@@ -621,8 +622,14 @@ void CChallenger::Initialize(int argc, char * argv[])
 	}
 #else
 	#if defined(HIFOCUS)
+	int fdWebKeyFlag = open("/mnt/mtd/WebKeyFlag", O_RDONLY);
+	int webKeyFlagMissing = (fdWebKeyFlag < 0);
+	if (fdWebKeyFlag >= 0)
+	{
+		close(fdWebKeyFlag);
+	}
 	if((access("/mnt/mtd/web.crt", F_OK) != 0) || (access("/mnt/mtd/web.key", F_OK) != 0) || (access("/mnt/mtd/ca.crt", F_OK) != 0)
-	   || (access("/mnt/mtd/WebKeyFlag", F_OK) != 0))
+	   || webKeyFlagMissing)
 	{
 		// 
 		std::string CaCertFile = "/var/ca.crt";
@@ -953,7 +960,9 @@ void CChallenger::WriteAesKeyToOTP()
     const char *kOtpMarkFile = "/mnt/mtd/CheckOTP";
     const int kOtpSlotId = 3;
 
-    if (access(kOtpMarkFile, F_OK) == 0) {
+    int fdOtp = open(kOtpMarkFile, O_RDONLY);
+    if (fdOtp >= 0) {
+        close(fdOtp);
         printf("[OTP] mark %s exists, skip otp write\n", kOtpMarkFile);
         return;
     }

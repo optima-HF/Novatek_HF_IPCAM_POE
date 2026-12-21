@@ -1,12 +1,12 @@
 /************************************************************\
-* Copyright (c)2012-2017, Shenzhen Sworix Technology CO.,LTD.
+* Copyright (c)2025-2028, Hi-focus Electronics India Private Limited.
 * All Rights Reserved.
 * 
 * FileName: hicap_isp.h
 * Author: 
 * Version: 1.0
-* Date: 2017-01-17
-* Description: .
+* Date: 2025-10-25
+* Description: 
 * 
 \************************************************************/
 

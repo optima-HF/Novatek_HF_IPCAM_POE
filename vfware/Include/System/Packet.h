@@ -1,3 +1,14 @@
+/************************************************************\
+* Copyright (c)2025-2028, Hi-focus Electronics India Private Limited.
+* All Rights Reserved.
+* 
+* FileName: Packet.h
+* Author: 
+* Version: 1.0
+* Date: 2025-10-25
+* Description: 
+* 
+\************************************************************/
 
 #ifndef __PACKET_H__
 #define __PACKET_H__
@@ -79,6 +90,23 @@ typedef struct
 
 #define PKT_HDR_SIZE sizeof(PKT_HEAD_INFO)
 
+/* AddRef(owner) 0  */
+enum
+{
+	PKT_OWN_NONE = 0,
+	PKT_OWN_CAP  = 1,	/*  CapList */
+	PKT_OWN_SD   = 2,	/* SD  /  */
+	PKT_OWN_PRE  = 3,	/*  */
+	PKT_OWN_NET  = 4,	/*  */
+	PKT_OWN_WEB  = 5,	/* WebSocket  */
+	PKT_OWN_RTSP = 6,	/* RTSP / ONVIF / HK */
+	PKT_OWN_FTP  = 7,
+	PKT_OWN_NUM  = 8
+};
+
+/*  >=95%  GetPacket/PrintfPacketUsage  */
+typedef void (*PacketStallFn)(int usedKB, int totalKB);
+void PacketSetStallHook(PacketStallFn fn);
 
 class CPacketManager;
 ////////////////////////////////////////////////////////////////////////////////////
@@ -98,6 +126,8 @@ public:
 	uint	Release(int iId=-1);
 	uint	AddRef(int iId=-1);
 	uint	GetRef();
+	void	SetOwner(int owner);
+	int		GetOwner();
 	void	GetSysTime(SYSTEM_TIME *time);
 	void	SetSysTime(SYSTEM_TIME *time);
 
@@ -112,6 +142,8 @@ private:
 	SYSTEM_TIME  m_SysTime;  //
 	uchar	m_Header[PKT_HDR_SIZE];
 	CPacket *m_pNext;
+	int		m_owner;
+	int		m_inUse;
 
 private:
 	CPacket();
@@ -186,6 +218,11 @@ private:
 	static	int	m_totalSize;
 	static bool s_bMemeoryDelay;
 	CTimer		m_Timer;
+	enum		{ PKT_OBJ_POOLS = 8 };
+	CPacket*	m_objPool[PKT_OBJ_POOLS];
+	int			m_objPoolCnt[PKT_OBJ_POOLS];
+	int			m_objPoolNum;
+	void		TrackPacketShells(CPacket *q, int n);
 };
 
 #define g_PacketManager (*CPacketManager::instance())

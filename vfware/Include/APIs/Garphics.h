@@ -1,15 +1,14 @@
 /************************************************************\
-* Copyright (c)2012-2013, Shenzhen Sworix Technology CO.LTD.
+* Copyright (c)2025-2028, Hi-focus Electronics India Private Limited.
 * All Rights Reserved.
 * 
 * FileName: Garphics.h
 * Author: 
 * Version: 1.0
-* Date: 2012-09-06
+* Date: 2025-10-25
 * Description: 
 * 
 \************************************************************/
-
 
 #ifndef __PAL_GRAPHICS_H__
 #define __PAL_GRAPHICS_H__

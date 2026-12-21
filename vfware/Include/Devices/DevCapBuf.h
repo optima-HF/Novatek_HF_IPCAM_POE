@@ -1,3 +1,14 @@
+/************************************************************\
+* Copyright (c)2025-2028, Hi-focus Electronics India Private Limited.
+* All Rights Reserved.
+* 
+* FileName: DevCapBuf.h
+* Author: 
+* Version: 1.0
+* Date: 2025-10-25
+* Description: 
+* 
+\************************************************************/
 
 #ifndef __DEV_CAPBUF_H__
 #define __DEV_CAPBUF_H__
@@ -34,6 +45,11 @@ public:
 	void FreeBuf();
 	
 	void dump();
+
+	uint GetUsedBytes();
+	uint GetCapBytes();
+	/* / keepBytes */
+	int Shed(uint keepBytes);
 
 private:
 	CDevBufManager();

@@ -21,21 +21,17 @@ must not be misrepresented as being the original software.
 3. This notice may not be removed or altered from any source
 distribution.
 */
-/*
-**  ************************************************************************
-**                             xml
-** 
-**
-**         (c) Copyright 1992-2006, Shenzhen Sworix Technology Co.Ltd.
-**                            All Rights Reserved
-**
-**	File  Name	: tinyxml.cpp
-**	Description	: docxml
-**
-**	Modification	: 2006/6/10	
-**					add DocToString(), Printe(), SaveString()
-**  ************************************************************************
-*/
+/************************************************************\
+* Copyright (c)2025-2028, Hi-focus Electronics India Private Limited.
+* All Rights Reserved.
+* 
+* FileName: tinyxml.h
+* Author: 
+* Version: 1.0
+* Date: 2025-10-25
+* Description: 
+* 
+\************************************************************/
 
 #ifndef TINYXML_INCLUDED
 #define TINYXML_INCLUDED

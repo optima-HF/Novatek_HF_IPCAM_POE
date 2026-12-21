@@ -1,7 +1,20 @@
+/************************************************************\
+* Copyright (c)2025-2028, Hi-focus Electronics India Private Limited.
+* All Rights Reserved.
+* 
+* FileName: GMsgQueue.h
+* Author: 
+* Version: 1.0
+* Date: 2025-10-25
+* Description: 
+* 
+\************************************************************/
+
 #ifndef _GMSGQUEUE_H
 #define _GMSGQUEUE_H
 
 #include <list>
+#include <new>
 #include "APIs/System.h"
 #include "MultiTask/Mutex.h"
 #include "MultiTask/Semaphore.h"
@@ -31,7 +44,7 @@ public:
 		{		
 			m_msg_queue.push_back(*msg_tmp);
 		}
-		catch( std::bad_alloc   a)     
+		catch (const std::bad_alloc &a)
 		{   
 			tracepoint();
 			printf("SendMessage error : %s !!!\n", a.what());

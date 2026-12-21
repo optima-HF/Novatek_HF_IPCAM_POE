@@ -1,21 +1,14 @@
-/*-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-*/
-/*
- * ez_config_linux.h - _explain_
- *
- * Copyright (C) 2005 Shenzhen Sworix Technology, All Rights Reserved.
- *
- * $Id: ez_config_psos.h 1881 2006-09-22 01:39:05Z wanghf $
- *
- *  Explain:
- *     -explain-
- *
- *  Update:
- *     2005-04-02 17:19:24 WuJunjie 10221 Create
- *		wjj 2005-04-02 15:16:48
- *			Create
- * 
- */
-/*-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-*/
+/************************************************************\
+* Copyright (c)2025-2028, Hi-focus Electronics India Private Limited.
+* All Rights Reserved.
+* 
+* FileName: ez_config_psos.h
+* Author: 
+* Version: 1.0
+* Date: 2025-10-25
+* Description: 
+* 
+\************************************************************/
 
 #ifndef __EZ_CONFIG_PSOS_H
 #define __EZ_CONFIG_PSOS_H

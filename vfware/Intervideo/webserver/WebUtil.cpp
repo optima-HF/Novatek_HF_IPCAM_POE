@@ -150,18 +150,6 @@ void SetWidgetPos(VIDEO_WIDGET *attribute,MprJson *Jsonattribute)
 
 void SetOnvifInfo(OnvifUserInfo *attribute,MprJson *Jsonattribute)
 {	
-	// const char* p  = mprReadJson(Jsonattribute, "Username");
-	// if(p)
-	// {
-	// 	strncpy(attribute->Username, p, 64);
-	// }
-	// p  = mprReadJson(Jsonattribute, "Password");
-	// if(p)
-	// {
-	// 	strncpy(attribute->Password, p, 64);
-	// }
-	// attribute->UserLevel=stoi(mprReadJson(Jsonattribute,"UserLevel"));
-
 }
 
 MprJson * GetOnvifInfo(OnvifUserInfo *attribute)
@@ -970,7 +958,6 @@ int str_Des_base64(char *inStr, char *outStr, char *DESKey, bool type)
 
     //char DESKey[16] = "nTBCS19C"; 
     //memset(DESKey, 0, sizeof(DESKey));
-    //hex_md5(userPass, strlen(userPass), DESKey);
 
     char inStrBuf[4096];
     char outStrBuf[4096];
@@ -1129,7 +1116,6 @@ int str_AES_base64(char *inStr, char *outStr, unsigned char *AESKey, bool type)
   
     int inStrlen = 0;
     if (type){
-        //memcpy(inStrBuf, inStr, sizeof(inStrBuf));
         strlcpy(inStrBuf, inStr, sizeof(inStrBuf));
         inStrlen = strnlen(inStrBuf,sizeof(inStrBuf)); 
     }

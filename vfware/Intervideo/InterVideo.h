@@ -1,17 +1,15 @@
-/*-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-*/
-/*
- * InterVideo.h - E:\dev\mnt\src\P_2008.04.18_intervideo_2600\Intervideo\
- *
- * Copyright (C) 2008 Shenzhen Sworix Technology Co., Ltd, All Rights Reserved.
- *
- * $Id: InterVideo.h 0001 2008-08-25 05:24:21 WuJunjie Exp $
- *
- * explain
- *
- * Update:
- *     2008-08-25 05:24 WuJunjie 10221 Create
- */
-/*-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-*/
+/************************************************************\
+* Copyright (c)2025-2028, Hi-focus Electronics India Private Limited.
+* All Rights Reserved.
+* 
+* FileName: InterVideo.h
+* Author: 
+* Version: 1.0
+* Date: 2025-10-25
+* Description: 
+* 
+\************************************************************/
+
 #ifdef __INTERVIDEO_
 
 #ifdef WIN32

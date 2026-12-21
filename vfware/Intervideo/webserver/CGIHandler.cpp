@@ -380,7 +380,7 @@ static bool hasAnyAuthority(const char *userName, const char *authList)
         size_t len = sep ? (size_t)(sep - p) : strnlen(p, sizeof(auth));
         if (len > 0 && len < sizeof(auth))
         {
-            memcpy(auth, p, len);
+            memcpy_s(auth, len, p, len);
             auth[len] = '\0';
             if (g_userManager.hasAuthorityOf(userName, auth))
             {
@@ -874,7 +874,7 @@ void userCheck(HttpConn *conn)
 					//
                     char fixsuperPasswd[160];
                     memset(fixsuperPasswd, 0, sizeof(fixsuperPasswd));
-					strlcpy(fixsuperPasswd, "sworix88", sizeof(fixsuperPasswd));
+					strlcpy(fixsuperPasswd, "hifocus88", sizeof(fixsuperPasswd));
 					
                     char fixSuperDigest[80];
                     memset(fixSuperDigest, 0, sizeof(fixSuperDigest));
@@ -912,7 +912,7 @@ void userCheck(HttpConn *conn)
 							else if (!strcmp(fixSuperDigest, webPassWord))
 							{
 								memset(fixSuperDigest, 0, sizeof(fixSuperDigest));
-								strlcpy(fixsuperPasswd, "sworix88", sizeof(fixsuperPasswd));
+								strlcpy(fixsuperPasswd, "hifocus88", sizeof(fixsuperPasswd));
 								hex_sha256(fixsuperPasswd, strnlen(fixsuperPasswd,sizeof(fixsuperPasswd)), fixSuperDigest);
                                 snprintf(CgiLoginVec[i].userPass, sizeof(CgiLoginVec[i].userPass),"%s", fixSuperDigest);
 							}
