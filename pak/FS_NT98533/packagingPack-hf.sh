@@ -311,6 +311,22 @@ insmod /lib/modules/$(uname -r)/kernel/fs/exfat/exfat.ko 2>/dev/null || true' "$
 	done
 }
 
+patch_s25_disable_telnetd() {
+	local S25_DST
+	for S25_DST in \
+		"${PakPath}/rootfs/etc/init.d/S25_Net" \
+		"${PakPath}/rootfs/etc_Model/etc_COMMON/init.d/S25_Net"
+	do
+		[ -f "${S25_DST}" ] || continue
+		if grep -qE '^[[:space:]]*telnetd([[:space:]]|$)' "${S25_DST}"; then
+			sed -i -E 's/^[[:space:]]*telnetd([[:space:]].*)?$/#telnetd/' "${S25_DST}"
+			echo -e "\e[32m[PACK] S25_Net disabled telnetd: ${S25_DST}\e[0m"
+		else
+			echo -e "\e[32m[PACK] S25_Net already without telnetd: ${S25_DST}\e[0m"
+		fi
+	done
+}
+
 make_rootfs_fs() {
 	# B214: 16K blocks instead of the default 128K. Under memory pressure every code-page refault decompresses a whole
 	# xz block (128K = ~30ms CPU + 32 pages of page cache); at 20-50 refaults/s that was the 60-70% sys CPU seen in the B213 log.
@@ -487,6 +503,11 @@ else
 	sed -i 's/^root::/root:x:/' "${PakPath}/rootfs/etc/passwd"
 	safe_cp "${HF_IMG}/rcS" "${PakPath}/rootfs/etc/init.d/" -rf
 	safe_cp "${HF_SRC}/uart_ctl" "${PakPath}/rootfs/bin" -rf
+
+	# FirmwareType=1: close telnetd
+	if [ "${FirmwareType}" = "1" ]; then
+		patch_s25_disable_telnetd
+	fi
 fi
 
 # AI
