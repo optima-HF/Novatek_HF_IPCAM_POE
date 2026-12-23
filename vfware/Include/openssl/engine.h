@@ -432,7 +432,7 @@ OSSL_DEPRECATEDIN_3_0 int ENGINE_ctrl(ENGINE *e, int cmd, long i, void *p,
 
 /*
  * This function tests if an ENGINE-specific command is usable as a
- * "setting". Eg. in an application's config file that gets processed through
+ * "setting". Eg. in an application's config file that is processed through
  * ENGINE_ctrl_cmd_string(). If this returns zero, it is not available to
  * ENGINE_ctrl_cmd_string(), only ENGINE_ctrl().
  */
@@ -776,7 +776,7 @@ typedef unsigned long (*dynamic_v_check_fn) (unsigned long ossl_version);
  * This function is passed the ENGINE structure to initialise with its own
  * function and command settings. It should not adjust the structural or
  * functional reference counts. If this function returns zero, (a) the load
- * will be aborted, (b) the previous ENGINE state will be memcpy'd back onto
+ * will be aborted, (b) the previous ENGINE state will be copied back onto
  * the structure, and (c) the shared library will be unloaded. So
  * implementations should do their own internal cleanup in failure
  * circumstances otherwise they could leak. The 'id' parameter, if non-NULL,
@@ -811,7 +811,7 @@ typedef int (*dynamic_bind_engine) (ENGINE *e, const char *id,
  * share the same static data (eg. they're both dynamically linked to the
  * same libcrypto.so) we need a way to avoid trying to set system callbacks -
  * this would fail, and for the same reason that it's unnecessary to try. If
- * the loaded ENGINE has (or gets from through the loader) its own copy of
+ * the loaded ENGINE has (or obtains from the loader) its own copy of
  * the libcrypto static data, we will need to set the callbacks. The easiest
  * way to detect this is to have a function that returns a pointer to some
  * static data and let the loading application and loaded ENGINE compare

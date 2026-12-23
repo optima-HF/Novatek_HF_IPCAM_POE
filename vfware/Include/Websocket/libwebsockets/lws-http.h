@@ -747,7 +747,7 @@ lws_http_get_uri_and_method(struct lws *wsi, char **puri_ptr, int *puri_len);
 //@{
 
 /**
- * lws_urlencode() - like strncpy but with urlencoding
+ * lws_urlencode() - like a bounded string copy but with urlencoding
  *
  * \param escaped: output buffer
  * \param string: input buffer ('/0' terminated)
@@ -766,7 +766,7 @@ lws_urlencode(char *escaped, const char *string, int len);
  * data to exist all at once
  */
 /**
- * lws_urldecode() - like strncpy but with urldecoding
+ * lws_urldecode() - like a bounded string copy but with urldecoding
  *
  * \param string: output buffer
  * \param escaped: input buffer ('\0' terminated)

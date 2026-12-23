@@ -31,7 +31,7 @@
 //@{
 
 /**
- * lws_sql_purify() - like strncpy but with escaping for sql quotes
+ * lws_sql_purify() - like a bounded string copy but with escaping for sql quotes
  *
  * \param escaped: output buffer
  * \param string: input buffer ('/0' terminated)
@@ -55,7 +55,7 @@ int
 lws_sql_purify_len(const char *p);
 
 /**
- * lws_json_purify() - like strncpy but with escaping for json chars
+ * lws_json_purify() - like a bounded string copy but with escaping for json chars
  *
  * \param escaped: output buffer
  * \param string: input buffer ('/0' terminated)

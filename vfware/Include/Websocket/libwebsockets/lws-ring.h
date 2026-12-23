@@ -62,7 +62,7 @@
  *  an intermediate bounce buffer.
  *
  *  The accessors understand that the ring wraps, and optimizes insertion and
- *  consumption into one or two memcpy()s depending on if the head or tail
+ *  consumption into one or two memory copies depending on if the head or tail
  *  wraps.
  *
  *  lws_ring only supports a single head, but optionally multiple tails with

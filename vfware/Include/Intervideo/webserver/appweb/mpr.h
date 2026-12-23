@@ -1291,7 +1291,7 @@ PUBLIC int mprMemcmp(cvoid *b1, size_t b1Len, cvoid *b2, size_t b2Len);
 /**
     Safe copy for a block of data.
     @description Safely copy a block of data into an existing memory block. The call ensures the destination
-        block is not overflowed and returns the size of the block actually copied. This is similar to memcpy, but
+        block is not overflowed and returns the size of the block actually copied. This is a bounded memory copy, and
         is a safer alternative.
     @param dest Pointer to the destination block.
     @param destMax Maximum size of the destination block.
@@ -1887,9 +1887,9 @@ PUBLIC char *scontains(cchar *str, cchar *pattern);
 
 /**
     Copy a string.
-    @description Safe replacement for strcpy. Copy a string and ensure the destination buffer is not overflowed.
+    @description Safe string copy. Copy a string and ensure the destination buffer is not overflowed.
         The call returns the length of the resultant string or an error code if it will not fit into the target
-        string. This is similar to strcpy, but it will enforce a maximum size for the copied string and will
+        string. This copy enforces a maximum size for the copied string and will
         ensure it is always terminated with a null.
     @param dest Pointer to a pointer that will hold the address of the allocated block.
     @param destMax Maximum size of the target string in characters.
@@ -1921,7 +1921,7 @@ PUBLIC void serase(char *str);
 /**
     Format a string. This is a secure verion of printf that can handle null args.
     @description Format the given arguments according to the printf style format. See mprPrintf for a full list of the
-        format specifies. This is a secure replacement for sprintf, it can handle null arguments without crashes.
+        format specifies. This is a secure formatter and can handle null arguments without crashes.
     @param fmt Printf style format string
     @param ... Variable arguments for the format string
     @return Returns a newly allocated string
@@ -1933,7 +1933,7 @@ PUBLIC char *sfmt(cchar *fmt, ...) PRINTF_ATTRIBUTE(1,2);
 /**
     Format a string. This is a secure verion of printf that can handle null args.
     @description Format the given arguments according to the printf style format. See mprPrintf for a full list of the
-        format specifies. This is a secure replacement for sprintf, it can handle null arguments without crashes.
+        format specifies. This is a secure formatter and can handle null arguments without crashes.
     @param fmt Printf style format string
     @param args Varargs argument obtained from va_start.
     @return Returns a newly allocated string
@@ -2002,7 +2002,7 @@ PUBLIC cchar *sjoinArgs(int argc, cchar **argv, cchar *sep);
 
 /**
     Return the length of a string.
-    @description Safe replacement for strlen. This call returns the length of a string and tests if the length is
+    @description Bounded string length. This call returns the length of a string and tests if the length is
         less than a given maximum. It will return zero for NULL args.
     @param str String to measure.
     @return Returns the length of the string
@@ -2085,9 +2085,9 @@ PUBLIC char *sncontains(cchar *str, cchar *pattern, ssize limit);
 
 /**
     Copy characters from a string.
-    @description Safe replacement for strncpy. Copy bytes from a string and ensure the target string is not overflowed.
+    @description Bounded string copy. Copy bytes from a string and ensure the target string is not overflowed.
         The call returns the length of the resultant string or an error code if it will not fit into the target
-        string. This is similar to strcpy, but it will enforce a maximum size for the copied string and will
+        string. This copy enforces a maximum size for the copied string and will
         ensure it is terminated with a null.
     @param dest Pointer to a pointer that will hold the address of the allocated block.
     @param destMax Maximum size of the target string in characters.
@@ -2522,7 +2522,7 @@ PUBLIC wchar    *mtrim(wchar *str, cchar *set, int where);
 /************************************ Formatting ******************************/
 /**
     Print a formatted message to the standard error channel
-    @description This is a secure replacement for fprintf(stderr).
+    @description This is a secure write to the standard error channel.
     @param fmt Printf style format string
     @param ... Variable arguments to format
     @return Returns the number of bytes written
@@ -2533,7 +2533,7 @@ PUBLIC ssize mprEprintf(cchar *fmt, ...) PRINTF_ATTRIBUTE(1,2);
 
 /**
     Print a formatted message to a file descriptor
-    @description This is a replacement for fprintf as part of the safe string MPR library. It minimizes
+    @description This is a formatted file write as part of the safe string MPR library. It minimizes
         memory use and uses a file descriptor instead of a File pointer.
     @param file MprFile object returned via #mprOpenFile.
     @param fmt Printf style format string

@@ -389,7 +389,7 @@ lws_lec_setbuf(lws_lec_pctx_t *ctx, uint8_t *buf, size_t len);
  * \param format: a printf style argument map
  * \param args: the va args
  *
- * CBOR-aware vsprintf which pauses output when it fills the output buffer.  You
+ * CBOR-aware vsnprintf which pauses output when it fills the output buffer.  You
  * can call it again with the same args and same lws_lex_pctx to resume filling
  *
  * Returns either LWS_LECPCTX_RET_FINISHED if we have nothing left over that we

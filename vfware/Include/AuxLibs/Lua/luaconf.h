@@ -590,14 +590,10 @@
 */
 
 /*
-@@ l_sprintf is equivalent to 'snprintf' or 'sprintf' in C89.
+@@ l_sprintf is equivalent to 'snprintf'.
 ** (All uses in Lua have only one format item.)
 */
-#if !defined(LUA_USE_C89)
 #define l_sprintf(s,sz,f,i)	snprintf(s,sz,f,i)
-#else
-#define l_sprintf(s,sz,f,i)	((void)(sz), sprintf(s,f,i))
-#endif
 
 
 /*
@@ -620,7 +616,7 @@
 
 /*
 @@ lua_number2strx converts a float to a hexadecimal numeral.
-** In C99, 'sprintf' (with format specifiers '%a'/'%A') does that.
+** In C99, formatted conversion (with format specifiers '%a'/'%A') does that.
 ** Otherwise, you can leave 'lua_number2strx' undefined and Lua will
 ** provide its own implementation.
 */

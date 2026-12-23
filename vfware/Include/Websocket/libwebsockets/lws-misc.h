@@ -208,7 +208,7 @@ LWS_VISIBLE LWS_EXTERN int
 lws_snprintf(char *str, size_t size, const char *format, ...) LWS_FORMAT(3);
 
 /**
- * lws_strncpy(): strncpy that guarantees NUL on truncated copy
+ * lws_strncpy(): bounded copy that guarantees NUL on truncated copy
  *
  * \param dest: destination buffer
  * \param src: source buffer
@@ -296,7 +296,7 @@ lws_json_simple_strcmp(const char *buf, size_t len, const char *name, const char
  * \param h: incoming NUL-terminated hex string
  * \param dest: array to fill with binary decodes of hex pairs from h
  * \param max: maximum number of bytes dest can hold, must be at least half
- *		the size of strlen(h)
+ *		the size of the hex string h
  *
  * This converts hex strings into an array of 8-bit representations, ie the
  * input "abcd" produces two bytes of value 0xab and 0xcd.

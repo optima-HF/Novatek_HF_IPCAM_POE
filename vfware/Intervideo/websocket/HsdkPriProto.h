@@ -19,9 +19,11 @@
 
 #include <vector>
 #include <cstring>
+#include "safec.h"
 
 static const unsigned int HSDK_PRI_STREAM_HEAD = 1;
 static const unsigned int HSDK_PRI_STREAM_TYPE = 36;
+static const size_t HSDK_PRI_HEADER_LEN = 36;
 
 /** byte 28: H.264 = 0, HEVC = 1 (matches WebsocketVideoMonitor comment). */
 inline unsigned char HsdkPriVideoEncodeType(int nEncodeType, unsigned char negotiated)
@@ -39,6 +41,7 @@ inline unsigned char HsdkPriVideoEncodeType(int nEncodeType, unsigned char negot
 
 inline void FillHsdkPriVideoHeader(
 	unsigned char *pkt,
+	size_t destLen,
 	unsigned int ts,
 	unsigned int fps,
 	unsigned int width,
@@ -46,16 +49,20 @@ inline void FillHsdkPriVideoHeader(
 	unsigned char encodeType,
 	unsigned char frameFlag)
 {
-	memcpy(pkt, &HSDK_PRI_STREAM_HEAD, 4);
+	if(!pkt || destLen < HSDK_PRI_HEADER_LEN)
+	{
+		return;
+	}
+	memcpy_s(pkt, destLen, &HSDK_PRI_STREAM_HEAD, 4);
 	pkt[4] = 1; // mediaType: video
 	pkt[5] = 0; // motion
-	memcpy(pkt + 12, &ts, 4);
-	memcpy(pkt + 16, &fps, 4);
-	memcpy(pkt + 20, &width, 4);
-	memcpy(pkt + 24, &height, 4);
+	memcpy_s(pkt + 12, destLen - 12, &ts, 4);
+	memcpy_s(pkt + 16, destLen - 16, &fps, 4);
+	memcpy_s(pkt + 20, destLen - 20, &width, 4);
+	memcpy_s(pkt + 24, destLen - 24, &height, 4);
 	pkt[28] = encodeType;
 	pkt[29] = frameFlag;
-	memcpy(pkt + 32, &HSDK_PRI_STREAM_TYPE, 4);
+	memcpy_s(pkt + 32, destLen - 32, &HSDK_PRI_STREAM_TYPE, 4);
 }
 
 inline bool BuildHsdkPriVideoPacket(
@@ -73,16 +80,17 @@ inline bool BuildHsdkPriVideoPacket(
 	{
 		return false;
 	}
-	out.resize(36 + (size_t)rawLen, 0);
+	out.resize(HSDK_PRI_HEADER_LEN + (size_t)rawLen, 0);
 	FillHsdkPriVideoHeader(
 		&out[0],
+		out.size(),
 		ts,
 		fps,
 		width,
 		height,
 		encodeType,
 		isIFrame ? (unsigned char)0 : (unsigned char)1);
-	memcpy(&out[36], raw, (size_t)rawLen);
+	memcpy_s(&out[HSDK_PRI_HEADER_LEN], out.size() - HSDK_PRI_HEADER_LEN, raw, (size_t)rawLen);
 	return true;
 }
 

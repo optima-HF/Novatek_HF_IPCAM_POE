@@ -91,7 +91,6 @@ MprJson* GetEventHandler(EVENT_HANDLER &hEvent,CONFIG_WORKSHEET *Worksheet);
 
 void SetEventHandler(MprJson *mJson,EVENT_HANDLER &hEvent,CONFIG_WORKSHEET *Worksheet);
 
-/* src  dst strlcpy/strncpy  */
 void copy_json_str(char *dst, size_t n, cchar *src);
 /*  value  NULL */
 cchar *json_named_value(MprJson *obj, cchar *name);

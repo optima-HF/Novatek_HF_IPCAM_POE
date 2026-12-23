@@ -4660,12 +4660,6 @@ bool CWebSocketServerManage::WebSocket_Binary_UpgradeIPCSystem(struct lws *wsi, 
 
 int CWebSocketServerManage::UpgradeSystem(string &filepath)
 {
-	if(access(filepath.c_str(), F_OK) != 0)
-	{
-		trace("%s not exist!!!", filepath.c_str());
-		return -2;
-	}
-
 	trace("Upgrade FileName:%s\n", filepath.c_str());
 
 	CPacket *packet;
@@ -4674,8 +4668,16 @@ int CWebSocketServerManage::UpgradeSystem(string &filepath)
 	bool headValid = false;
 	packet = g_PacketManager.GetPacket(bufSize);
 
+	//  access()  Open()  TOCTOU 
+	if (packet && !file.Open(filepath.c_str(), CFile::modeRead))
+	{
+		trace("%s not exist!!!", filepath.c_str());
+		packet->Release();
+		return -2;
+	}
+
 	//
-	if (packet && file.Open(filepath.c_str(), CFile::modeRead))
+	if (packet)
 	{
 		int nReaded = 0;
 		nReaded = file.Read(packet->GetBuffer(), bufSize);
