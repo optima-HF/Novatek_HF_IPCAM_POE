@@ -1,0 +1,94 @@
+/*
+ * Novatek Ltd. NS02501 BSP part of dts
+ */
+
+/ {
+	nvtvos {
+		bIstrylock = <1>;
+		trylock_timeout = <5000>;
+	};
+
+	nvtmpp {
+		compatible = "nvt,nvtmpp";
+	};
+
+	isf_stream {
+		compatible = "nvt,isf_stream";
+	};
+
+	isf_flow {
+		compatible = "nvt,isf_flow";
+	};
+
+	isf_vdocap {
+		compatible = "nvt,isf_vdocap";
+	};
+
+	isf_vdoprc {
+		compatible = "nvt,isf_vdoprc";
+	};
+
+	isf_dummy {
+		compatible = "nvt,isf_dummy";
+	};
+
+	isf_vdoenc {
+		compatible = "nvt,isf_vdoenc";
+	};
+
+	isf_vdodec {
+		compatible = "nvt,isf_vdodec";
+	};
+
+	isf_vdoout {
+		compatible = "nvt,isf_vdoout";
+	};
+
+	dispobj {
+		compatible = "nvt,nvt_dispobj";
+	};
+
+	dispdev {
+		compatible = "nvt,nvt_dispdev";
+	};
+
+	audio {
+		compatible = "nvt,nvt_audio";
+	};
+
+	wavstudio {
+		compatible = "nvt,wavstudio";
+	};
+
+	isf_audenc {
+		compatible = "nvt,isf_audenc";
+	};
+
+	isf_auddec {
+		compatible = "nvt,isf_auddec";
+	};
+
+	isf_audcap {
+		compatible = "nvt,isf_audcap";
+	};
+
+	isf_audout {
+		compatible = "nvt,isf_audout";
+	};
+
+	nvt_ipc {
+		compatible = "nvt,nvt_ipc";
+	};
+
+	nvt_eis {
+		compatible = "nvt,nvt_eis";
+	};
+
+	nvt_gyro_common {
+		compatible = "nvt,nvt_gyro_comm";
+	};
+
+	nvt_gfx {
+		compatible = "nvt,nvt_gfx";
+	};
+};

@@ -1,0 +1,94 @@
+/*
+ * Novatek Ltd. BSP part of dts
+ */
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+
+/ {
+	model = "Novatek NS02501";
+	compatible = "novatek,ns02501", "nvt,ca32";
+	interrupt-parent = <&gic>;
+	#address-cells = <1>;
+	#size-cells = <1>;
+
+	cpu_opp_table: opp_table {
+		compatible = "operating-points-v2";
+		opp-shared;
+
+		opp-80000000 {
+			opp-hz = /bits/ 64 <80000000>;
+		};
+
+		opp-240000000 {
+			opp-hz = /bits/ 64 <240000000>;
+		};
+
+		opp-480000000 {
+			opp-hz = /bits/ 64 <480000000>;
+		};
+
+		opp-800000000 {
+			opp-hz = /bits/ 64 <800000000>;
+		};
+	};
+
+	cpus {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		cpu0: cpu@0 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a32";
+			reg = <0x0>;
+			clock-frequency = <800000000>;
+			operating-points-v2 = <&cpu_opp_table>;
+		};
+
+		cpu1: cpu@1 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a32";
+			reg = <0x1>;
+			cpu-release-addr = <0xF0090100>;
+			clock-frequency = <800000000>;
+			operating-points-v2 = <&cpu_opp_table>;
+		};
+
+	};
+
+	cg@f0020000 {
+		compatible = "nvt,core_clk";
+		reg = <0xf0020000 0x10000>;
+	};
+
+	timer {
+		compatible = "arm,armv8-timer";
+		interrupts = <GIC_PPI 13 (GIC_CPU_MASK_SIMPLE(2) | IRQ_TYPE_LEVEL_LOW)>,
+			<GIC_PPI 14 (GIC_CPU_MASK_SIMPLE(2) | IRQ_TYPE_LEVEL_LOW)>,
+			<GIC_PPI 11 (GIC_CPU_MASK_SIMPLE(2) | IRQ_TYPE_LEVEL_LOW)>,
+			<GIC_PPI 10 (GIC_CPU_MASK_SIMPLE(2) | IRQ_TYPE_LEVEL_LOW)>;
+		clock-frequency = <12000000>;
+		arm,cpu-registers-not-fw-configured;//PHY timer
+		always-on;  //c3stop
+	};
+
+	pmu {
+		compatible = "arm,cortex-a7-pmu";
+		interrupts = <GIC_SPI 116 4>,
+			<GIC_SPI 117 4>;
+		interrupt-affinity = <&cpu0>, <&cpu1>;
+	};
+
+	gic: interrupt-controller@0xfff00000 {
+		compatible = "arm,cortex-a7-gic";
+		#interrupt-cells = <3>;
+		interrupt-controller;
+		reg =	<0xfff01000 0x1000>,	/* GIC Dist */
+			<0xfff02000 0x1000>;	/* GIC CPU */
+	};
+
+	scu: snoop-control-unit@0xf0620000 {
+		compatible = "arm,cortex-a7-scu";
+		reg = <0xf0620000 0x100>;
+	};
+};

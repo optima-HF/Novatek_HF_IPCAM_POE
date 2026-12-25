@@ -1,0 +1,53 @@
+/*
+ * Novatek Ltd. BSP part of dts
+ */
+#define SENSOR_COMMON_NODE0(name) \
+	name { \
+		pinctrl = < \
+			PIN_FUNC_CSI        PIN_CSI_CFG_CSI_1C4D \
+			PIN_FUNC_I2C        PIN_I2C_CFG_I2C_1 \
+			PIN_FUNC_SENSORMISC PIN_SENSORMISC_CFG_SN_MCLK_1 \
+		>; \
+	};
+
+#define SENSOR_COMMON_NODE1(name) \
+	name { \
+		pinctrl = < \
+			PIN_FUNC_SENSORMISC PIN_SENSORMISC_CFG_SN2_MCLK_1 \
+			PIN_FUNC_CSI        PIN_CSI_CFG_CSI_1C4D \
+			PIN_FUNC_I2C        PIN_I2C_CFG_I2C_1 \
+		>; \
+	};
+
+&top {
+	//SENSOR_COMMON_NODE0(nvt_sen_os02h10@0)
+	//SENSOR_COMMON_NODE0(nvt_sen_os02k10@0)
+	//SENSOR_COMMON_NODE0(nvt_sen_os03b10@0)
+	//SENSOR_COMMON_NODE0(nvt_sen_os04a10@0)
+	//SENSOR_COMMON_NODE0(nvt_sen_os04c10@0)
+	//SENSOR_COMMON_NODE0(nvt_sen_os04d10@0)
+	//SENSOR_COMMON_NODE0(nvt_sen_os04e10@0)
+	//SENSOR_COMMON_NODE0(nvt_sen_os05a10@0)
+	//SENSOR_COMMON_NODE1(nvt_sen_os05a10@1)
+	//SENSOR_COMMON_NODE0(nvt_sen_os12a10@0)
+	//SENSOR_COMMON_NODE0(nvt_sen_os02d10@0)
+	//SENSOR_COMMON_NODE0(nvt_sen_ov13855@0)
+	//SENSOR_COMMON_NODE0(nvt_sen_ov64b_pdaf@0)
+
+	//SENSOR_COMMON_NODE0(nvt_sen_sc4336p@0)
+	//SENSOR_COMMON_NODE0(nvt_sen_sc450ai@0)
+	//SENSOR_COMMON_NODE0(nvt_sen_sc5336p@0)
+	SENSOR_COMMON_NODE0(nvt_sen_sc485sl@0)
+	SENSOR_COMMON_NODE0(nvt_sen_sc635hai@0)
+	SENSOR_COMMON_NODE0(nvt_sen_sc835hai@0)
+	//SENSOR_COMMON_NODE0(nvt_sen_sc850sl@0)
+
+	//SENSOR_COMMON_NODE0(nvt_sen_nt99436@0)
+	//SENSOR_COMMON_NODE0(nvt_sen_gc4103@0)
+	//SENSOR_COMMON_NODE0(nvt_sen_imx123@0)
+	//SENSOR_COMMON_NODE0(nvt_sen_imx290@0)
+	//SENSOR_COMMON_NODE0(nvt_sen_imx415@0)
+	//SENSOR_COMMON_NODE0(nvt_sen_imx678@0)
+};
+
+

@@ -1,0 +1,12 @@
+/*
+ * Novatek Ltd. NA51089 BSP part of dts
+ *
+ * Cortex-A9
+ *
+ */
+
+/ {
+	i2c: i2c@f0220000 {  compatible = "nvt,nvt_i2c"; reg = <0xf0220000 0x100>; interrupts = <GIC_SPI 10 IRQ_TYPE_LEVEL_HIGH>; clock-frequency = <400000>; id = <0>; clocks = <&clk_i2c>; clock-names = "f0220000.i2c"; /* gsr = <2>; */ /* tsr = <1>; */ auto_rst = <1>;};
+	i2c2: i2c2@f0350000 { compatible = "nvt,nvt_i2c"; reg = <0xf0350000 0x100>; interrupts = <GIC_SPI 41 IRQ_TYPE_LEVEL_HIGH>; clock-frequency = <400000>; id = <1>; clocks = <&clk_i2c2>; clock-names = "f0350000.i2c2"; /* gsr = <2>; */ /* tsr = <1>; */ auto_rst = <1>;};
+	i2c3: i2c3@f0360000 { compatible = "nvt,nvt_i2c"; reg = <0xf0360000 0x100>; interrupts = <GIC_SPI 42 IRQ_TYPE_LEVEL_HIGH>; clock-frequency = <400000>; id = <2>; clocks = <&clk_i2c3>; clock-names = "f0360000.i2c3"; /* gsr = <2>; */ /* tsr = <1>; */ auto_rst = <1>;};
+};

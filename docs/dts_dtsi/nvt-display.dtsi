@@ -1,0 +1,8 @@
+/*
+ * Novatek Ltd. BSP part of dts
+ */
+
+/ {
+	display { type = "lcd"; lcd_ctrl = <1>; sif_channel = <2>; gpio_cs = <P_GPIO(3)>; gpio_clk = <P_GPIO(4)>; gpio_data = <P_GPIO(5)>; };
+};
+
